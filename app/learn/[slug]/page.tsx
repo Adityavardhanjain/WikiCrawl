@@ -35,8 +35,20 @@ export async function generateMetadata({ params }: LearnRouteProps): Promise<Met
     title,
     description: article.description,
     alternates: { canonical },
-    openGraph: { type: 'article', siteName: 'WikiCrawl', url: `${SITE_ORIGIN}${canonical}`, title, description: article.description },
-    twitter: { card: 'summary_large_image', title, description: article.description },
+    openGraph: {
+      type: 'article',
+      siteName: 'WikiCrawl',
+      url: `${SITE_ORIGIN}${canonical}`,
+      title,
+      description: article.description,
+      images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: article.title }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description: article.description,
+      images: ['/twitter-image'],
+    },
   };
 }
 

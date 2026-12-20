@@ -156,45 +156,31 @@ function NodeDetailPanel({
     />
 
     <div
-      className="node-detail mobile-sheet reduce-effects absolute right-4 top-4 z-50 w-80 glass-strong shadow-2xl overflow-hidden border border-cyan-500/20 animate-in slide-in-from-right"
+      className="node-detail mobile-sheet"
       role="dialog"
       aria-modal="true"
       aria-label={`${node.title} page details`}
     >
-    {/* Header */}
-      <div className="flex items-center justify-between p-4 border-b border-white/10 bg-gradient-to-r from-cyan-500/10 to-purple-500/10">
-        <div className="flex items-center gap-3 flex-1 min-w-0">
-          <div className="node-detail-mark flex-shrink-0">
-            <div className="w-full h-full flex items-center justify-center">
-              <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg>
-            </div>
-          </div>
-          <h3 className="text-lg font-bold text-white truncate">
-            {node.title}
-          </h3>
-        </div>
+      {/* Header */}
+      <div className="node-detail-head">
+        <h3>{node.title}</h3>
         <button
           type="button"
           onClick={onClose}
           aria-label="Close node details"
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-slate-400 transition-all hover:bg-white/10 hover:text-white"        >
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          className="btn btn-ghost btn-icon"
+        >
+          <svg className="h-5 w-5" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
 
       <section className="node-explore" aria-label="Explore this page">
-        <div className="node-explore-heading">
-          <h4>Explore</h4>
-          <span>from this page</span>
-        </div>
         <div className="node-explore-toolbelt">
           <button
             type="button"
-            className="node-explore-action"
+            className="btn btn-sm btn-secondary"
             aria-controls={connectedNodes.length > 0 ? 'node-connections' : undefined}
             onClick={() => connectionSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })}
             disabled={connectedNodes.length === 0}
@@ -207,7 +193,7 @@ function NodeDetailPanel({
             aria-expanded={pathPickerOpen}
             aria-controls="node-path-picker"
             onClick={() => setPathPickerOpen((open) => !open)}
-            className="node-explore-action"
+            className="btn btn-sm btn-secondary"
           >
             Find a path
           </button>
@@ -215,10 +201,10 @@ function NodeDetailPanel({
             type="button"
             onClick={() => onExpand(node.id)}
             disabled={isExpanding || isExpanded}
-            className="node-explore-action node-explore-action-primary"
+            className="btn btn-sm btn-primary"
           >
             {isExpanding ? (
-              <><span className="node-action-spinner" aria-hidden="true" /> Exploring</>
+              <><span className="spinner" aria-hidden="true" /> Exploring</>
             ) : isExpanded ? (
               <>Explored <span aria-hidden="true">✓</span></>
             ) : (
@@ -260,9 +246,9 @@ function NodeDetailPanel({
                 }
               }}
               placeholder="Search crawled nodes"
-              className="w-full rounded-lg border border-white/10 bg-slate-950/80 px-3 py-2 text-sm text-white outline-none ring-cyan-400 placeholder:text-slate-500 focus:ring-2"
+              className="field"
             />
-            <div id="path-target-list" role="listbox" className="mt-1 max-h-40 overflow-y-auto rounded-lg border border-white/10 bg-slate-950 shadow-xl">
+            <div id="path-target-list" role="listbox" className="path-options">
               {pathOptions.length > 0 ? pathOptions.map((candidate, index) => (
                 <button
                   key={candidate.id}
@@ -272,12 +258,12 @@ function NodeDetailPanel({
                   aria-selected={index === highlightedPathOption}
                   onMouseEnter={() => setHighlightedPathOption(index)}
                   onClick={() => choosePathTarget(candidate)}
-                  className={`block w-full truncate px-3 py-2 text-left text-xs ${index === highlightedPathOption ? 'bg-cyan-400/15 text-cyan-100' : 'text-slate-300 hover:bg-white/5'}`}
+                  className="row"
                 >
                   {candidate.title}
                 </button>
               )) : (
-                <p className="px-3 py-2 text-xs text-slate-500">No matching crawled nodes</p>
+                <p className="px-2 py-2 text-xs text-paper-dim">No matching crawled nodes</p>
               )}
             </div>
           </div>
@@ -285,10 +271,10 @@ function NodeDetailPanel({
       </section>
 
       {/* Content */}
-      <div className="node-detail-content p-4 space-y-4 max-h-96 overflow-y-auto">
+      <div className="node-detail-content">
         {/* Summary: thumbnail, description, extract */}
         {(summaryLoading || summary?.thumbnail) && (
-          <div data-testid="node-summary-thumbnail" className="relative w-full aspect-[16/9] overflow-hidden rounded-xl bg-slate-800/60">
+          <div data-testid="node-summary-thumbnail" className="node-thumb">
             {summary?.thumbnail ? (
               <Image
                 src={summary.thumbnail.source}
@@ -300,58 +286,61 @@ function NodeDetailPanel({
                 className="h-full w-full object-cover"
               />
             ) : (
-              <div data-testid="node-summary-thumbnail-skeleton" className="h-full w-full animate-pulse bg-slate-700/40" />
+              <div data-testid="node-summary-thumbnail-skeleton" className="skeleton h-full w-full" />
             )}
           </div>
         )}
 
         {summaryLoading ? (
           <div data-testid="node-summary-skeleton" className="space-y-2">
-            <div className="h-3 w-1/2 animate-pulse rounded bg-slate-700/40" />
-            <div className="h-3 w-full animate-pulse rounded bg-slate-700/40" />
-            <div className="h-3 w-full animate-pulse rounded bg-slate-700/40" />
-            <div className="h-3 w-2/3 animate-pulse rounded bg-slate-700/40" />
+            <div className="skeleton h-3 w-1/2" />
+            <div className="skeleton h-3 w-full" />
+            <div className="skeleton h-3 w-full" />
+            <div className="skeleton h-3 w-2/3" />
           </div>
         ) : summaryError ? (
-          <p data-testid="node-summary-error" className="text-sm text-amber-400/90 italic">Couldn&apos;t load a preview for this page.</p>
+          <p data-testid="node-summary-error" className="text-sm text-coral-light">
+            <span className="notice-label text-coral-light">Unavailable</span>
+            Couldn&apos;t load a preview for this page.
+          </p>
         ) : (
-          <>
+          <div className="space-y-2">
             {summary?.description && (
-              <p className="text-xs uppercase tracking-wide text-cyan-400/80">{summary.description}</p>
+              <p className="eyebrow text-teal">{summary.description}</p>
             )}
-            <p data-testid="node-summary-extract" className="text-sm text-slate-300 leading-relaxed">
+            <p data-testid="node-summary-extract" className="text-sm leading-relaxed text-paper-muted">
               {summary?.extract || 'No preview available for this page.'}
             </p>
-          </>
+          </div>
         )}
 
-        <div className="flex items-center gap-3 border-y border-white/10 py-3 text-xs text-slate-400">
-          <span><strong className="text-white">{connectedNodes.length}</strong> connections</span>
-          <span><strong className="text-white">{node.depth >= 0 ? node.depth : '?'}</strong> depth</span>
+        <div className="flex items-center gap-4 text-xs text-paper-dim">
+          <span><strong className="font-mono font-medium text-paper">{connectedNodes.length}</strong> connections</span>
+          <span><strong className="font-mono font-medium text-paper">{node.depth >= 0 ? node.depth : '?'}</strong> depth</span>
         </div>
 
         {/* Metrics */}
-        <div className="grid grid-cols-2 gap-2">
-          <MetricCard label="PageRank" value={node.pagerank.toFixed(4)} color="cyan" />
-          <MetricCard label="Cluster" value={community?.label?.slice(0, 18) || 'Unclustered'} color="yellow" />
+        <div className="metric-grid">
+          <MetricCard label="PageRank" value={node.pagerank.toFixed(4)} isNumber />
+          <MetricCard label="Cluster" value={community?.label?.slice(0, 18) || 'Unclustered'} />
         </div>
 
         {pathSelection && (
-          <div className="space-y-3 rounded-xl border border-cyan-400/25 bg-cyan-400/5 p-3" aria-live="polite">
-            <div className="flex items-center justify-between gap-2">
-              <h4 className="text-xs font-semibold uppercase tracking-wide text-cyan-200">Shortest path</h4>
-              <button type="button" onClick={onClearPath} className="text-xs text-slate-400 underline hover:text-white">Clear</button>
+          <div className="callout" aria-live="polite">
+            <div className="callout-head">
+              <h4 className="eyebrow text-teal-light">Shortest path</h4>
+              <button type="button" onClick={onClearPath} className="link-button">Clear</button>
             </div>
             {pathSelection.result ? (
               <>
-                <p className="text-xs text-slate-400">{pathSelection.result.length} {pathSelection.result.length === 1 ? 'hop' : 'hops'}</p>
+                <p className="font-mono text-xs text-paper-dim">{pathSelection.result.length} {pathSelection.result.length === 1 ? 'hop' : 'hops'}</p>
                 <ol className="space-y-1">
                   {pathSelection.result.path.map((nodeId, index) => {
                     const pathNode = data.nodes.find((candidate) => candidate.id === nodeId);
                     return (
                       <li key={nodeId} className="flex items-center gap-2 text-xs">
-                        <span className="w-4 shrink-0 text-right text-slate-500">{index + 1}.</span>
-                        <button type="button" onClick={() => onPathNodeClick(nodeId)} className="truncate text-left text-cyan-200 hover:text-white hover:underline">
+                        <span className="w-4 shrink-0 text-right font-mono text-paper-dim">{index + 1}.</span>
+                        <button type="button" onClick={() => onPathNodeClick(nodeId)} className="truncate text-left text-teal-light hover:text-paper hover:underline">
                           {pathNode?.title ?? nodeId}
                         </button>
                       </li>
@@ -360,7 +349,8 @@ function NodeDetailPanel({
                 </ol>
               </>
             ) : (
-              <p className="text-xs leading-relaxed text-amber-200">
+              <p className="text-xs leading-relaxed text-coral-light">
+                <span className="notice-label text-coral-light">No path</span>
                 No path within the crawled graph. Try Expand on a node or increase depth.
               </p>
             )}
@@ -369,8 +359,8 @@ function NodeDetailPanel({
 
         {connectedNodes.length > 0 && (
           <div id="node-connections" ref={connectionSectionRef}>
-            <h4 className="text-xs font-semibold text-slate-400 uppercase mb-2 tracking-wide">Connections</h4>
-            <div className="space-y-1">
+            <h4 className="section-label">Connections</h4>
+            <div className="space-y-0.5">
               {(showAllConnections ? connectionEdges : connectionEdges.slice(0, 6)).map((edge) => {
                 const source = data.nodes.find((candidate) => candidate.id === edge.source);
                 const target = data.nodes.find((candidate) => candidate.id === edge.target);
@@ -384,20 +374,18 @@ function NodeDetailPanel({
                     aria-label={`Explain connection: ${source.title} to ${target.title}${count === undefined ? '' : `, ${count.toLocaleString()} visits`}`}
                     aria-pressed={isSelected}
                     onClick={() => setSelectedConnection(edge)}
-                    className={`block min-h-11 w-full truncate rounded-lg px-2 py-2 text-left text-xs transition ${
-                      isSelected ? 'bg-cyan-400/15 text-cyan-100' : 'text-slate-300 hover:bg-white/5 hover:text-white'
-                    }`}
+                    className="row connection-row"
                   >
                     <span className="font-medium">{source.title}</span>
-                    <span className="px-1.5 text-slate-500" aria-hidden="true">→</span>
+                    <span className="connection-arrow" aria-hidden="true">→</span>
                     <span className="font-medium">{target.title}</span>
-                    {count !== undefined && <span className="ml-2 text-cyan-200">{count.toLocaleString()}</span>}
+                    {count !== undefined && <span className="connection-count">{count.toLocaleString()}</span>}
                   </button>
                 );
               })}
             </div>
             {connectionEdges.length > 6 && (
-              <button type="button" className="min-h-11 px-2 text-xs text-cyan-200 underline" onClick={() => setShowAllConnections((shown) => !shown)}>
+              <button type="button" className="link-button" onClick={() => setShowAllConnections((shown) => !shown)}>
                 {showAllConnections ? 'Show fewer connections' : `Show all ${connectionEdges.length} connections`}
               </button>
             )}
@@ -408,7 +396,7 @@ function NodeDetailPanel({
           <summary>Clickstream data {activeClickstream ? <span>Loaded</span> : null}</summary>
           <p>Import an English Wikipedia monthly clickstream TSV or TSV.GZ. The file stays in your browser.</p>
           <a href="https://dumps.wikimedia.org/other/clickstream/" target="_blank" rel="noopener noreferrer">Wikimedia clickstream downloads</a>
-          <label className="clickstream-file-label">
+          <label className="btn btn-sm btn-secondary clickstream-file-label">
             {clickstreamLoading ? 'Reading file...' : activeClickstream ? 'Replace file' : 'Choose file'}
             <input
               type="file"
@@ -422,7 +410,12 @@ function NodeDetailPanel({
             />
           </label>
           <div aria-live="polite">
-            {clickstreamError && <p className="clickstream-error">{clickstreamError}</p>}
+            {clickstreamError && (
+              <p className="clickstream-error">
+                <span className="notice-label text-coral-light">Error</span>
+                {clickstreamError}
+              </p>
+            )}
             {activeClickstream && (
               <p>{activeClickstream.name}: {Object.keys(activeClickstream.counts).length.toLocaleString()} matching directed links.
                 {data.edges.some((edge) => !activeClickstream.edgeKeys.has(clickstreamEdgeKey(edge.source, edge.target))) && ' Reimport to include newly added links.'}
@@ -434,16 +427,16 @@ function NodeDetailPanel({
 
         {selectedConnection && (
           <section
-            className="space-y-3 rounded-xl border border-cyan-400/20 bg-cyan-400/5 p-3"
+            className="callout"
             aria-label="Connection details"
             aria-live="polite"
           >
-            <div className="flex items-center justify-between gap-2">
-              <h4 className="text-xs font-semibold uppercase tracking-wide text-cyan-200">How they connect</h4>
+            <div className="callout-head">
+              <h4 className="eyebrow text-teal-light">How they connect</h4>
               <button
                 type="button"
                 onClick={() => setSelectedConnection(null)}
-                className="min-h-11 px-2 text-xs text-slate-400 underline hover:text-white"
+                className="link-button"
               >
                 Back to connections
               </button>
@@ -451,83 +444,86 @@ function NodeDetailPanel({
             {activeClickstream && (
               <div className="clickstream-count">
                 <h5>Monthly page-to-page visits</h5>
-                <p>{selectedConnection && !activeClickstream.edgeKeys.has(clickstreamEdgeKey(selectedConnection.source, selectedConnection.target))
+                <p className="font-mono">{selectedConnection && !activeClickstream.edgeKeys.has(clickstreamEdgeKey(selectedConnection.source, selectedConnection.target))
                   ? 'Not included in this import; reimport to check'
                   : selectedCount === undefined ? 'Not reported in this file' : selectedCount.toLocaleString()}</p>
                 <span>{activeClickstream.name}</span>
               </div>
             )}
             {relationshipQuery.isLoading ? (
-              <p className="text-xs text-slate-400">Checking the Wikipedia passage…</p>
+              <p className="text-xs text-paper-dim">Checking the Wikipedia passage…</p>
             ) : relationshipQuery.isError ? (
               <div className="space-y-2">
-                <p className="text-xs text-amber-200">Couldn&apos;t load the source context for this connection.</p>
+                <p className="text-xs text-coral-light">
+                  <span className="notice-label text-coral-light">Error</span>
+                  Couldn&apos;t load the source context for this connection.
+                </p>
                 <button
                   type="button"
                   onClick={() => void relationshipQuery.refetch()}
-                  className="min-h-11 text-xs text-cyan-200 underline hover:text-white"
+                  className="link-button"
                 >
                   Try again
                 </button>
               </div>
             ) : relationshipQuery.data ? (
               <>
-                <div className="space-y-1 text-center text-xs">
-                  <p className="font-medium text-white">{relationshipQuery.data.source}</p>
-                  <p className="text-slate-500" aria-hidden="true">↓</p>
-                  <p className="font-semibold text-cyan-100">{relationshipQuery.data.relation}</p>
-                  <p className="text-slate-500" aria-hidden="true">↓</p>
-                  <p className="font-medium text-white">{relationshipQuery.data.target}</p>
+                <div className="relation-chain">
+                  <p className="font-medium text-paper">{relationshipQuery.data.source}</p>
+                  <p className="relation-step" aria-hidden="true">↓</p>
+                  <p className="relation">{relationshipQuery.data.relation}</p>
+                  <p className="relation-step" aria-hidden="true">↓</p>
+                  <p className="font-medium text-paper">{relationshipQuery.data.target}</p>
                 </div>
                 <div>
-                  <h5 className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-slate-400">Connection context</h5>
-                  <p data-testid="relationship-context" className="text-xs text-slate-200">{contextLabel ?? 'Unavailable'}</p>
+                  <h5 className="section-label">Connection context</h5>
+                  <p data-testid="relationship-context" className="text-xs text-paper">{contextLabel ?? 'Unavailable'}</p>
                 </div>
                 <div>
-                  <h5 className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-slate-400">Why</h5>
-                  <p className="text-xs leading-relaxed text-slate-300">{relationshipQuery.data.explanation}</p>
+                  <h5 className="section-label">Why</h5>
+                  <p className="text-xs leading-relaxed text-paper-muted">{relationshipQuery.data.explanation}</p>
                 </div>
                 {relationshipQuery.data.evidence ? (
                   <details className="text-xs">
-                    <summary className="min-h-11 cursor-pointer py-3 font-semibold uppercase tracking-wide text-cyan-200 hover:text-white">
+                    <summary className="min-h-11 cursor-pointer py-3 font-medium uppercase tracking-wide text-teal-light hover:text-paper">
                       Source evidence{relationshipQuery.data.section ? ` · ${relationshipQuery.data.section}` : ''}
                     </summary>
-                    <blockquote className="border-l-2 border-cyan-300/30 pl-3 leading-relaxed text-slate-300">
+                    <blockquote className="quote ml-2">
                       {relationshipQuery.data.evidence}
                     </blockquote>
                     <a
                       href={sourceSectionUrl ?? relationshipQuery.data.sourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-2 inline-flex min-h-11 items-center text-cyan-200 underline hover:text-white"
+                      className="link-button mt-2"
                     >
                       Open source{relationshipQuery.data.context === 'article' ? ' section' : ' article'} on Wikipedia
                     </a>
                   </details>
                 ) : relationshipQuery.data.context === 'see_also' ? (
                   <div className="space-y-1">
-                    <h5 className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Source evidence</h5>
-                    <p className="text-xs text-slate-300">Wikipedia lists this topic in the See also section.</p>
+                    <h5 className="section-label">Source evidence</h5>
+                    <p className="text-xs text-paper-muted">Wikipedia lists this topic in the See also section.</p>
                     <a
                       href={sourceSectionUrl ?? relationshipQuery.data.sourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-11 items-center text-cyan-200 underline hover:text-white"
+                      className="link-button"
                     >
                       Open See also section on Wikipedia
                     </a>
                   </div>
                 ) : (
                   <div className="space-y-1">
-                    <h5 className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Source evidence</h5>
-                    <p className="text-xs leading-relaxed text-slate-400">
+                    <h5 className="section-label">Source evidence</h5>
+                    <p className="text-xs leading-relaxed text-paper-dim">
                       No matching passage was found in the source article. WikiCrawl leaves this as “Related to”.
                     </p>
                     <a
                       href={sourceSectionUrl ?? relationshipQuery.data.sourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-11 items-center text-cyan-200 underline hover:text-white"
+                      className="link-button"
                     >
                       Open source article on Wikipedia
                     </a>
@@ -541,24 +537,18 @@ function NodeDetailPanel({
         {/* Community Members */}
         {community && community.size > 1 && (
           <div>
-            <h4 className="text-xs font-semibold text-slate-400 uppercase mb-2 tracking-wide">
-              Cluster Members
-            </h4>
-            <div className="flex flex-wrap gap-1.5">
+            <h4 className="section-label">Cluster Members</h4>
+            <div className="chip-list">
               {community.topPages.map(title => (
                 <span
                   key={title}
-                  className={`text-xs px-2.5 py-1 rounded-lg font-medium ${
-                    title === node.title
-                      ? 'bg-gradient-to-r from-cyan-500 to-purple-500 text-white'
-                      : 'bg-slate-800/80 text-slate-300 border border-white/5'
-                  }`}
+                  className={`chip ${title === node.title ? 'is-current' : ''}`}
                 >
                   {title}
                 </span>
               ))}
               {community.size > 3 && (
-                <span className="text-xs px-2.5 py-1 text-slate-500">
+                <span className="px-1.5 py-1 text-xs text-paper-dim">
                   +{community.size - 3} more
                 </span>
               )}
@@ -567,19 +557,17 @@ function NodeDetailPanel({
         )}
 
         {/* Actions */}
-        <div className="node-detail-actions pt-2">
+        <div>
           <a
             href={node.url}
             target="_blank"
             rel="noopener noreferrer"
             className="node-wikipedia-link"
           >
-            <span className="flex items-center justify-center gap-2">
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-              </svg>
-              Wikipedia
-            </span>
+            <svg className="h-4 w-4" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+            Wikipedia
           </a>
         </div>
       </div>
@@ -590,18 +578,11 @@ function NodeDetailPanel({
 
 export const MemoizedNodeDetailPanel = memo(NodeDetailPanel);
 
-function MetricCard({ label, value, color }: { label: string; value: string; color?: string }) {
-  const colorClasses: Record<string, string> = {
-    cyan: 'text-cyan-400',
-    purple: 'text-purple-400',
-    pink: 'text-pink-400',
-    yellow: 'text-yellow-400',
-  };
-  
+function MetricCard({ label, value, isNumber = false }: { label: string; value: string; isNumber?: boolean }) {
   return (
-    <div className="glass rounded-xl p-3">
-      <div className="text-[10px] text-slate-500 uppercase tracking-wider mb-1">{label}</div>
-      <div className={`text-sm font-semibold truncate ${color ? colorClasses[color] : 'text-white'}`} title={value}>
+    <div className="min-w-0">
+      <div className="eyebrow">{label}</div>
+      <div className={`metric-value mt-1 ${isNumber ? 'is-number text-teal' : ''}`} title={value}>
         {value}
       </div>
     </div>

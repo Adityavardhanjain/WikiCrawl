@@ -18,14 +18,14 @@ import { exploreTopics } from '@/lib/exploreTopics';
 // Dynamically import GraphCanvas to avoid SSR issues with WebGL/Sigma
 const GraphCanvas = dynamic(
   () => import('./components/GraphCanvas').then(mod => mod.GraphCanvas),
-  { 
+  {
     ssr: false,
     loading: () => (
-      <div className="flex items-center justify-center h-full bg-gradient-to-b from-gray-950 to-slate-950">
-        <div className="loading-spinner" />
+      <div className="flex h-full items-center justify-center bg-ink">
+        <span className="spinner text-teal" aria-hidden="true" />
       </div>
-    )
-  }
+    ),
+  },
 );
 
 type ColorMode = 'community' | 'depth';
@@ -192,15 +192,6 @@ async function readCrawlResponse(
 
   if (!finalResult) throw new Error('Crawl stream ended without a final result');
   return finalResult;
-}
-
-// Animated background particles
-function AnimatedBackground() {
-  return (
-    <div className="animated-bg">
-      <div className="grid-overlay" />
-    </div>
-  );
 }
 
 export default function Home() {
@@ -715,15 +706,13 @@ const handleCloseSelection = useCallback(() => {
   }, [data]);
 
   return (
-    <div className={`app-shell h-screen flex flex-col relative overflow-hidden ${reduceEffects ? 'reduce-effects' : ''}`}>
-      <AnimatedBackground />
-      
+    <div className={`app-shell ${reduceEffects ? 'reduce-effects' : ''}`}>
       {/* Header */}
-      <header className="app-header relative z-40 flex-shrink-0 glass border-b border-white/10 px-6 py-4">
-        <div className="header-inner max-w-7xl mx-auto">
+      <header className="app-header">
+        <div className="mx-auto w-full max-w-[90rem]">
           {isLoading && !displayData && (
-            <div className="mb-4">
-              <div className="mb-2 flex items-center justify-between text-xs text-slate-300">
+            <div className="header-progress">
+              <div className="header-progress-label">
                 <span>Crawling Wikipedia</span>
                 <span>Still working</span>
               </div>
@@ -732,50 +721,42 @@ const handleCloseSelection = useCallback(() => {
               </div>
             </div>
           )}
-          <div className="header-topline flex items-center justify-between mb-4">
-            <div className="app-brand flex items-center gap-4">
-              {/* Animated logo */}
+          <div className="header-topline">
+            <div className="app-brand">
               <Link href="/" className="app-home-link" aria-label="Return to WikiCrawl home" onNavigate={handleReturnHome}>
-                <span className="relative">
-                <div className="app-brand-mark w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 via-purple-500 to-pink-500 p-[2px]">
-                  <div className="w-full h-full bg-slate-900 rounded-[10px] flex items-center justify-center">
-                    <svg className="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
-                    </svg>
-                  </div>
-                </div>
+                <span className="app-brand-mark" aria-hidden="true">
+                  <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                  </svg>
                 </span>
               </Link>
-              <div>
-                <p className="app-brand-title text-2xl font-bold">
+              <div className="min-w-0">
+                <p className="app-brand-title">
                   <Link href="/" onNavigate={handleReturnHome}>
-                    <span className="gradient-text">WikiCrawl</span>
-                    <span className="text-white/90"> / field notes</span>
+                    WikiCrawl<span className="app-brand-tagline"> · Wikipedia, mapped</span>
                   </Link>
                 </p>
-                <p className="text-sm text-cyan-400/80">A visual index of unexpected connections</p>
-                <p className="text-xs text-slate-400">
-                  Created by{' '}
-                  <a href="https://www.linkedin.com/in/adityavardhan-jain/" target="_blank" rel="noopener noreferrer" className="text-slate-300 hover:text-white">
-                    Adityavardhan Jain
-                  </a>
-                </p>
-                <nav className="home-discovery-nav" aria-label="WikiCrawl guides">
-                  <Link href="/explore">Explore topics</Link>
-                  <Link href="/learn">Learn how it works</Link>
-                </nav>
+                <div className="app-brand-meta">
+                  <span className="app-brand-byline">
+                    By{' '}
+                    <a href="https://www.linkedin.com/in/adityavardhan-jain/" target="_blank" rel="noopener noreferrer">
+                      Adityavardhan Jain
+                    </a>
+                  </span>
+                  <nav className="flex items-center gap-3" aria-label="WikiCrawl guides">
+                    <Link href="/explore">Explore topics</Link>
+                    <Link href="/learn">Learn how it works</Link>
+                  </nav>
+                </div>
               </div>
             </div>
-            
-            {/* Color mode toggle with animated background */}
-            <div className="mode-switch relative flex items-center gap-1 bg-slate-800/50 rounded-xl p-1.5 border border-white/10" role="group" aria-label="Graph color mode">
+
+            <div className="mode-switch" role="group" aria-label="Graph color mode">
               <button
                 type="button"
                 aria-pressed={colorMode === 'community'}
                 onClick={() => setColorMode('community')}
-                className={`mode-switch-button relative z-10 px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                  colorMode === 'community' ? 'is-active text-white' : 'text-slate-400 hover:text-white'
-                }`}
+                className="mode-switch-button"
               >
                 Community
               </button>
@@ -783,24 +764,22 @@ const handleCloseSelection = useCallback(() => {
                 type="button"
                 aria-pressed={colorMode === 'depth'}
                 onClick={() => setColorMode('depth')}
-                className={`mode-switch-button relative z-10 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                  colorMode === 'depth' ? 'is-active text-white' : 'text-slate-400 hover:text-white'
-                }`}
+                className="mode-switch-button"
               >
                 Depth
               </button>
             </div>
           </div>
-          
+
           {/* Search and controls */}
           <div className="header-search-controls">
-            <div className="flex-1">
+            <div className="min-w-0">
               <SeedSearch onSearch={handleSearch} isLoading={isLoading} />
             </div>
             <div className="header-crawl-controls">
               <button
                 type="button"
-                className="options-toggle atlas-mobile-button"
+                className="btn btn-sm btn-secondary options-toggle"
                 aria-expanded={optionsOpen}
                 aria-controls="crawl-options"
                 onClick={() => setOptionsOpen((open) => !open)}
@@ -808,18 +787,18 @@ const handleCloseSelection = useCallback(() => {
                 Options <span aria-hidden="true">{optionsOpen ? '−' : '+'}</span>
               </button>
               <div id="crawl-options" className={`crawl-options ${optionsOpen ? 'crawl-options-open' : ''}`}>
-              <CrawlControls
-                depth={depth}
-                maxNodes={maxNodes}
-                onDepthChange={setDepth}
-                onMaxNodesChange={setMaxNodes}
-                onGoDeeper={handleGoDeeper}
-                canGoDeeper={Boolean(submittedRequest && submittedRequest.depth < 3)}
-                nextDepth={Math.min(3, Math.max(depth, (submittedRequest?.depth ?? depth) + 1))}
-                isAtMaxDepth={submittedRequest?.depth === 3}
-                isLoading={isLoading}
-                disabled={isLoading}
-              />
+                <CrawlControls
+                  depth={depth}
+                  maxNodes={maxNodes}
+                  onDepthChange={setDepth}
+                  onMaxNodesChange={setMaxNodes}
+                  onGoDeeper={handleGoDeeper}
+                  canGoDeeper={Boolean(submittedRequest && submittedRequest.depth < 3)}
+                  nextDepth={Math.min(3, Math.max(depth, (submittedRequest?.depth ?? depth) + 1))}
+                  isAtMaxDepth={submittedRequest?.depth === 3}
+                  isLoading={isLoading}
+                  disabled={isLoading}
+                />
               </div>
             </div>
           </div>
@@ -828,14 +807,13 @@ const handleCloseSelection = useCallback(() => {
       </header>
 
       {/* Main content */}
-      <div className="flex-1 min-h-0 min-w-0 flex overflow-hidden relative z-30">
+      <div className="relative z-30 flex min-h-0 min-w-0 flex-1 overflow-hidden">
         {/* Graph area */}
-        <div className="flex-1 min-h-0 min-w-0 relative">
+        <div className="relative min-h-0 min-w-0 flex-1">
           {isLoading && !displayData && (
-            <div className="creation-stage absolute inset-0 flex items-center justify-center px-6 z-50">
-              <div className="creation-card w-full max-w-lg" role="status" aria-live="polite" aria-busy="true">
-                <div className="creation-card-mark" aria-hidden="true">{'///'}</div>
-                <p className="creation-kicker">New field note</p>
+            <div className="creation-stage">
+              <div className="creation-card" role="status" aria-live="polite" aria-busy="true">
+                <p className="eyebrow">Crawling Wikipedia</p>
                 <h3>Building your map</h3>
                 <p className="creation-stage-label">{creationStage}</p>
                 <div
@@ -857,12 +835,12 @@ const handleCloseSelection = useCallback(() => {
           )}
 
           {isLoading && displayData && (
-            <div className="absolute inset-x-4 top-4 z-30 flex justify-center">
-              <div className="streaming-status flex items-center gap-3 rounded-full border border-cyan-500/30 bg-slate-950/80 px-4 py-2 text-xs text-cyan-200 shadow-lg backdrop-blur-md" role="status" aria-live="polite">
+            <div className="pointer-events-none absolute inset-x-4 top-4 z-30 flex justify-center">
+              <div className="streaming-status pointer-events-auto" role="status" aria-live="polite">
                 <span className="streaming-indicator" aria-hidden="true" />
                 <span>{creationStage}</span>
-                <span className="min-w-24 text-right tabular-nums">{streamingPageLabel}</span>
-                <span className="creation-progress is-indeterminate h-1.5 w-24" aria-hidden="true">
+                <span className="streaming-count">{streamingPageLabel}</span>
+                <span className="creation-progress is-indeterminate" aria-hidden="true">
                   <span />
                 </span>
               </div>
@@ -870,17 +848,18 @@ const handleCloseSelection = useCallback(() => {
           )}
 
           {notFound && (
-            <div className="absolute inset-0 z-40 flex items-center justify-center px-6">
-              <div className="glass-strong w-full max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl border border-cyan-500/30 p-8 text-center">
-                <p className="mb-2 text-lg font-semibold text-cyan-300">No Wikipedia article named &quot;{notFound.title}&quot;</p>
-                <p className="mb-5 text-sm text-slate-400">Try one of these related articles:</p>
-                <div className="flex flex-wrap justify-center gap-2">
+            <div className="absolute inset-0 z-40 flex items-center justify-center p-6">
+              <div className="state-card">
+                <p className="eyebrow text-coral-light">Not found</p>
+                <h2>No Wikipedia article named &ldquo;{notFound.title}&rdquo;</h2>
+                <p>Try one of these related articles instead:</p>
+                <div className="mt-5 flex flex-wrap gap-2">
                   {notFound.suggestions.map((suggestion) => (
                     <button
                       key={suggestion}
                       type="button"
                       onClick={() => handleSearch(suggestion)}
-                      className="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-2 text-sm text-cyan-200 transition hover:bg-cyan-400/20 hover:text-white"
+                      className="btn btn-sm btn-secondary"
                     >
                       {suggestion}
                     </button>
@@ -891,24 +870,23 @@ const handleCloseSelection = useCallback(() => {
           )}
 
           {error && !notFound && !displayData && (
-            <div className="absolute inset-0 z-40 flex items-center justify-center">
-              <div className="text-center p-8 glass-strong rounded-2xl max-w-md border border-red-500/30">
-                <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-red-500/20 flex items-center justify-center">
-                  <svg className="w-8 h-8 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                  </svg>
-                </div>
-                <p className="text-red-400 text-lg font-semibold mb-2">Connection Lost</p>
-                <p className="text-slate-400 text-sm mb-6">
-                  {String(error).includes('429') 
-                    ? 'Wikipedia rate limit reached. Please wait a moment and try again.' 
+            <div className="absolute inset-0 z-40 flex items-center justify-center p-6">
+              <div className="state-card" role="alert">
+                <p className="eyebrow text-coral">
+                  {String(error).includes('429') ? 'Rate limited · Wait a moment' : 'Error · Connection lost'}
+                </p>
+                <h2>Connection Lost</h2>
+                <p>
+                  {String(error).includes('429')
+                    ? 'Wikipedia rate limit reached. Please wait a moment and try again.'
                     : String(error)}
                 </p>
                 <button
+                  type="button"
                   onClick={() => refetch()}
-                  className="btn-primary ripple px-6 py-3 text-white font-medium rounded-xl"
+                  className="btn btn-primary mt-6"
                 >
-                  <span>Try Again</span>
+                  Try Again
                 </button>
               </div>
             </div>
@@ -924,13 +902,14 @@ const handleCloseSelection = useCallback(() => {
                 focusedNode={focusedNode}
                 isStreaming={isLoading}
                 reduceEffects={reduceEffects}
+                onLowFrameRate={() => setReduceEffects(true)}
                 focusedCommunityId={focusedCommunityId}
                 path={pathSelection?.result ?? null}
                 isExpanded={expandedNodeIds.size > 0}
                 isExpanding={Boolean(expandingNodeId)}
                 shareSettings={submittedRequest && data && !error ? { depth: submittedRequest.depth, maxNodes: submittedRequest.maxNodes } : undefined}
               />
-              
+
               <MemoizedNodeDetailPanel
                 node={selectedNode}
                 data={displayData}
@@ -943,15 +922,17 @@ const handleCloseSelection = useCallback(() => {
                 onPathNodeClick={handlePathNodeClick}
                 onClearPath={() => setPathSelection(null)}
               />
-
             </>
           )}
 
           {graphError && displayData && (
-            <div className="absolute inset-x-0 bottom-6 z-30 flex justify-center px-4">
-              <div className="flex max-w-lg items-center gap-4 rounded-2xl border border-amber-500/30 bg-slate-950/85 px-4 py-3 text-sm text-amber-200 shadow-xl backdrop-blur-md">
-                <span>{graphError}</span>
-                <button type="button" onClick={() => refetch()} className="shrink-0 text-xs font-semibold uppercase tracking-wide text-cyan-300 hover:text-white">
+            <div className="pointer-events-none absolute inset-x-0 bottom-6 z-30 flex justify-center px-4">
+              <div className="notice notice-error pointer-events-auto" role="alert">
+                <span className="notice-body">
+                  <span className="notice-label">Error</span>
+                  {graphError}
+                </span>
+                <button type="button" onClick={() => refetch()} className="btn btn-sm btn-ghost">
                   Retry
                 </button>
               </div>
@@ -959,10 +940,13 @@ const handleCloseSelection = useCallback(() => {
           )}
 
           {expandNotice && displayData && (
-            <div className="absolute inset-x-0 bottom-6 z-30 flex justify-center px-4">
-              <div className="flex max-w-lg items-center gap-4 rounded-2xl border border-cyan-500/30 bg-slate-950/85 px-4 py-3 text-sm text-cyan-200 shadow-xl backdrop-blur-md">
-                <span>{expandNotice}</span>
-                <button type="button" aria-label="Dismiss notice" onClick={() => setExpandNotice(null)} className="shrink-0 text-lg leading-none text-slate-400 hover:text-white">
+            <div className="pointer-events-none absolute inset-x-0 bottom-6 z-30 flex justify-center px-4">
+              <div className="notice notice-info pointer-events-auto" role="status" aria-live="polite">
+                <span className="notice-body">
+                  <span className="notice-label">Notice</span>
+                  {expandNotice}
+                </span>
+                <button type="button" aria-label="Dismiss notice" onClick={() => setExpandNotice(null)} className="notice-dismiss">
                   ×
                 </button>
               </div>
@@ -970,13 +954,16 @@ const handleCloseSelection = useCallback(() => {
           )}
 
           {crawlWarning !== null && displayData && (
-            <div className="absolute inset-x-0 top-16 z-30 flex justify-center px-4">
-              <div className="crawl-warning flex max-w-xl items-center gap-4 px-4 py-3 text-sm" role="status" aria-live="polite">
-                <span>Map ready to explore. {crawlWarning} {crawlWarning === 1 ? 'page was' : 'pages were'} unavailable, so some links may be missing.</span>
-                <button type="button" onClick={() => refetch()} className="shrink-0 text-xs font-semibold uppercase tracking-wide text-cyan-300 hover:text-white">
+            <div className="pointer-events-none absolute inset-x-0 top-16 z-30 flex justify-center px-4">
+              <div className="notice notice-warning pointer-events-auto" role="status" aria-live="polite">
+                <span className="notice-body">
+                  <span className="notice-label">Partial map</span>
+                  Map ready to explore. {crawlWarning} {crawlWarning === 1 ? 'page was' : 'pages were'} unavailable, so some links may be missing.
+                </span>
+                <button type="button" onClick={() => refetch()} className="btn btn-sm btn-ghost">
                   Retry crawl
                 </button>
-                <button type="button" aria-label="Dismiss warning" onClick={() => setCrawlWarning(null)} className="shrink-0 text-lg leading-none text-slate-400 hover:text-white">
+                <button type="button" aria-label="Dismiss warning" onClick={() => setCrawlWarning(null)} className="notice-dismiss">
                   ×
                 </button>
               </div>
@@ -984,43 +971,46 @@ const handleCloseSelection = useCallback(() => {
           )}
 
           {sharedGraphError && !displayData && (
-            <div className="absolute inset-0 flex items-center justify-center px-5" role="alert">
-              <p className="text-center text-amber-200">{sharedGraphError}</p>
+            <div className="absolute inset-0 flex items-center justify-center p-6">
+              <div className="state-card" role="alert">
+                <p className="eyebrow text-coral">Error · Shared link</p>
+                <h2>Could not open graph link</h2>
+                <p>{sharedGraphError}</p>
+              </div>
             </div>
           )}
 
           {!displayData && !isLoading && !error && !notFound && !sharedGraphLoading && !sharedGraphError && (
-            <div className="home-empty-scroll absolute inset-0 flex items-center justify-center overflow-y-auto px-5 py-8">
+            <div className="home-empty-scroll">
               <section className="atlas-empty-state" aria-labelledby="welcome-title">
-                <div className="landing-index-line">
-                  <span>FIELD NOTE 001</span>
-                  <span>WIKIPEDIA, MAPPED</span>
-                </div>
+                <p className="eyebrow">Wikipedia, mapped</p>
                 <h1 id="welcome-title">Explore Wikipedia as a knowledge graph.</h1>
                 <p>WikiCrawl follows article links from a topic you choose, then maps the pages and connections in an interactive graph. Follow an idea beyond its first link and find a Wikipedia rabbit hole of your own.</p>
                 <div className="landing-examples" role="group" aria-label="Example topics">
-                  <span className="landing-examples-label">Start with</span>
+                  <span className="eyebrow">Start with</span>
                   {exampleTopics.map((topic) => (
-                    <button key={topic} type="button" onClick={() => handleSearch(topic)}>{topic}</button>
+                    <button key={topic} type="button" className="btn btn-sm btn-secondary" onClick={() => handleSearch(topic)}>
+                      {topic}
+                    </button>
                   ))}
                 </div>
-                <div className="landing-footnote"><span aria-hidden="true">↗</span> Search above to map any article</div>
-                <section className="home-discovery-content" aria-labelledby="popular-explorations-heading">
-                  <div>
-                    <p className="landing-examples-label">A quick tour</p>
-                    <h3>How the map takes shape</h3>
-                    <p>Choose an article, set a crawl depth, and WikiCrawl gathers a bounded sample of linked pages. The map preserves link direction and adds graph metrics for the pages in that sample.</p>
-                  </div>
-                  <div>
-                    <h3 id="popular-explorations-heading">Popular starting points</h3>
-                    <ul>
-                      {exploreTopics.slice(0, 6).map((topic) => (
-                        <li key={topic.slug}><Link href={`/explore/${topic.slug}`}>{topic.title}<span aria-hidden="true"> ↗</span></Link></li>
-                      ))}
-                    </ul>
-                    <Link className="home-all-topics" href="/explore">Browse all curated explorations ↗</Link>
-                  </div>
-                  <p className="home-rabbit-hole">Start with a <Link href="/learn/what-is-a-wikipedia-rabbit-hole">Wikipedia rabbit hole</Link>, or read <Link href="/learn/how-wikicrawl-works">how WikiCrawl works</Link>.</p>
+                <section className="landing-section" aria-labelledby="popular-explorations-heading">
+                  <p className="eyebrow">Curated starting points</p>
+                  <h2 id="popular-explorations-heading">Popular explorations</h2>
+                  <p>Choose an article, set a crawl depth, and WikiCrawl gathers a bounded sample of linked pages while preserving link direction and graph metrics.</p>
+                  <ul className="landing-links">
+                    {exploreTopics.slice(0, 6).map((topic) => (
+                      <li key={topic.slug}>
+                        <Link href={`/explore/${topic.slug}`}>{topic.title}<span aria-hidden="true"> ↗</span></Link>
+                      </li>
+                    ))}
+                    <li>
+                      <Link href="/explore">Browse all topics ↗</Link>
+                    </li>
+                  </ul>
+                  <p className="mt-4">
+                    Read about <Link href="/learn/what-is-a-wikipedia-rabbit-hole">Wikipedia rabbit holes</Link> or <Link href="/learn/how-wikicrawl-works">how WikiCrawl works</Link>.
+                  </p>
                 </section>
               </section>
             </div>
@@ -1030,14 +1020,19 @@ const handleCloseSelection = useCallback(() => {
         {/* Sidebar */}
         {displayData && (
           <>
-            <button type="button" className="mobile-sidebar-toggle atlas-mobile-button" aria-expanded={sidebarVisible && sidebarOpen} onClick={() => {
-              if (!sidebarVisible) {
-                setSidebarVisible(true);
-                setSidebarOpen(true);
-              } else {
-                setSidebarOpen((open) => !open);
-              }
-            }}>
+            <button
+              type="button"
+              className="btn btn-sm btn-secondary mobile-sidebar-toggle"
+              aria-expanded={sidebarVisible && sidebarOpen}
+              onClick={() => {
+                if (!sidebarVisible) {
+                  setSidebarVisible(true);
+                  setSidebarOpen(true);
+                } else {
+                  setSidebarOpen((open) => !open);
+                }
+              }}
+            >
               {sidebarOpen ? 'Close atlas' : 'Open atlas'}
             </button>
             {!sidebarVisible && (
@@ -1045,7 +1040,18 @@ const handleCloseSelection = useCallback(() => {
                 Open Atlas <span aria-hidden="true">←</span>
               </button>
             )}
-            {sidebarVisible && <MemoizedSidebar data={displayData} onNodeSelect={handleNodeSelect} onCommunitySelect={handleCommunitySelect} focusedNode={focusedNode} focusedCommunityId={focusedCommunityId} isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} onDesktopClose={() => setSidebarVisible(false)} />}
+            {sidebarVisible && (
+              <MemoizedSidebar
+                data={displayData}
+                onNodeSelect={handleNodeSelect}
+                onCommunitySelect={handleCommunitySelect}
+                focusedNode={focusedNode}
+                focusedCommunityId={focusedCommunityId}
+                isOpen={sidebarOpen}
+                onClose={() => setSidebarOpen(false)}
+                onDesktopClose={() => setSidebarVisible(false)}
+              />
+            )}
           </>
         )}
       </div>

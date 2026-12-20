@@ -14,11 +14,13 @@ export const metadata: Metadata = {
     url: `${SITE_ORIGIN}/explore`,
     title: 'Explore Wikipedia Topics | WikiCrawl',
     description: 'Choose a curated Wikipedia topic and follow its connections through an interactive knowledge graph.',
+    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Explore curated Wikipedia topic graphs on WikiCrawl' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Explore Wikipedia Topics | WikiCrawl',
     description: 'Choose a curated Wikipedia topic and follow its connections through an interactive knowledge graph.',
+    images: ['/twitter-image'],
   },
 };
 

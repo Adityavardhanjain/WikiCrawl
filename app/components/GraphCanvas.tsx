@@ -7,7 +7,8 @@ import { EdgeArrowProgram, EdgeLineProgram } from 'sigma/rendering';
 import { Download, Link as LinkIcon } from 'lucide-react';
 import type { CrawlResult, WikiNode, PathResult } from '@/types/graph';
 import { getFocusCameraTarget } from '@/lib/cameraFocus';
-import { getCommunityColor, getNodeSize, hslToRgbColor } from '@/lib/graphAnalysis';
+import { mixOver, oklch } from '@/lib/color';
+import { getCommunityColor, getNodeSize } from '@/lib/graphAnalysis';
 import { syncGraphData } from '@/lib/graphSync';
 import { computeRobustBounds } from '@/lib/layoutMetrics';
 import { seedInitialPositions } from '@/lib/layoutSeed';
@@ -18,6 +19,27 @@ import { useNodeSummary, usePrefetchNodeSummary } from './useNodeSummary';
 const HOVER_PREFETCH_DWELL_MS = 300;
 const NODE_ARRIVAL_DURATION_MS = 240;
 const NODE_ARRIVAL_STAGGER_MS = 32;
+const MIN_FRAME_BUDGET_MS = 1000 / 24;
+
+/* Palette derived from the same OKLCH hues as globals.css. Overlapping dimmed
+   items are pre-mixed over GRAPH_BG so they fade as one group instead of
+   stacking darker at crossings. */
+const GRAPH_BG = oklch(0.205, 0.012, 150);
+const NODE_PAPER = oklch(0.95, 0.01, 150);
+const NODE_NEUTRAL = oklch(0.7, 0.014, 150);
+const NODE_ROOT = oklch(0.72, 0.14, 35);
+const NODE_LIME = oklch(0.92, 0.15, 122);
+const NODE_TEAL = oklch(0.78, 0.08, 182);
+const NODE_TEAL_LIGHT = oklch(0.86, 0.06, 182);
+
+const DIM_NODE_PATH = mixOver(GRAPH_BG, NODE_NEUTRAL, 0.22);
+const DIM_NODE = mixOver(GRAPH_BG, NODE_NEUTRAL, 0.28);
+const DIM_EDGE_PATH = mixOver(GRAPH_BG, NODE_NEUTRAL, 0.14);
+const DIM_EDGE = mixOver(GRAPH_BG, NODE_NEUTRAL, 0.16);
+const EDGE_NORMAL = mixOver(GRAPH_BG, NODE_NEUTRAL, 0.24);
+const EDGE_INTER_COMMUNITY = mixOver(GRAPH_BG, NODE_NEUTRAL, 0.16);
+const EDGE_FOCUSED = mixOver(GRAPH_BG, NODE_TEAL, 0.85);
+const EDGE_HOVERED = mixOver(GRAPH_BG, NODE_LIME, 0.65);
 
 interface NodeArrival {
   startedAt: number;
@@ -35,6 +57,7 @@ interface GraphCanvasProps {
   isExpanded?: boolean;
   focusedCommunityId?: number | null;
   reduceEffects?: boolean;
+  onLowFrameRate?: () => void;
   shareSettings?: { depth: number; maxNodes: number };
   isExpanding?: boolean;
 }
@@ -50,6 +73,7 @@ export function GraphCanvas({
   isExpanded = false,
   focusedCommunityId = null,
   reduceEffects = false,
+  onLowFrameRate,
   shareSettings,
   isExpanding = false,
 }: GraphCanvasProps) {
@@ -58,6 +82,10 @@ export function GraphCanvas({
   const sigmaRef = useRef<Sigma | null>(null);
   const onNodeClickRef = useRef(onNodeClick);
   const onStageClickRef = useRef(onStageClick);
+  const onLowFrameRateRef = useRef(onLowFrameRate);
+  const reduceEffectsRef = useRef(reduceEffects);
+  onLowFrameRateRef.current = onLowFrameRate;
+  reduceEffectsRef.current = reduceEffects;
   const dataRef = useRef(data);
   const [hoveredNode, setHoveredNode] = useState<WikiNode | null>(null);
   const hoveredSummary = useNodeSummary(hoveredNode?.id ?? null, { enabled: false });
@@ -193,12 +221,12 @@ export function GraphCanvas({
       renderLabels: true,
       labelFont: 'var(--font-display)',
       labelSize: 12,
-      labelColor: { color: '#e2e8f0' },
+      labelColor: { color: NODE_PAPER },
       labelWeight: '600',
       labelDensity: compactLabels ? 0.008 : 0.08,
       labelGridCellSize: compactLabels ? 220 : 90,
-      defaultEdgeColor: 'rgba(148, 163, 184, 0.2)',
-      defaultNodeColor: '#67e8f9',
+      defaultEdgeColor: EDGE_NORMAL,
+      defaultNodeColor: NODE_TEAL,
       minCameraRatio: 0.22,
       maxCameraRatio: 4,
       hideLabelsOnMove: true,
@@ -231,7 +259,7 @@ export function GraphCanvas({
           return {
             ...nodeAttributes,
             size: Math.max(4, (Number(nodeAttributes.size) || 8) * 0.62),
-            color: 'rgba(100, 116, 139, 0.18)',
+            color: DIM_NODE_PATH,
             label: '',
             forceLabel: false,
             zIndex: 1,
@@ -242,7 +270,7 @@ export function GraphCanvas({
           return {
             ...nodeAttributes,
             size: (Number(nodeAttributes.size) || 8) + 3,
-            color: '#77c9bd',
+            color: NODE_TEAL,
             label: nodeData.title,
             forceLabel: true,
             zIndex: 12,
@@ -253,7 +281,7 @@ export function GraphCanvas({
           return {
             ...nodeAttributes,
             size: Math.max(5, (Number(nodeAttributes.size) || 8) * 0.76),
-            color: 'rgba(100, 116, 139, 0.24)',
+            color: DIM_NODE,
             label: '',
             forceLabel: false,
             zIndex: 1,
@@ -264,7 +292,7 @@ export function GraphCanvas({
           return {
             ...nodeAttributes,
             size: (Number(nodeAttributes.size) || 10) + 4,
-            color: '#f08a70',
+            color: NODE_ROOT,
             label: nodeData.title,
             forceLabel: true,
             zIndex: 10,
@@ -275,7 +303,7 @@ export function GraphCanvas({
           return {
             ...nodeAttributes,
             size: Math.max(5, (Number(nodeAttributes.size) || 8) * 0.76),
-            color: 'rgba(100, 116, 139, 0.24)',
+            color: DIM_NODE,
             label: '',
             forceLabel: false,
             zIndex: 1,
@@ -286,7 +314,7 @@ export function GraphCanvas({
           return {
             ...nodeAttributes,
             size: (Number(nodeAttributes.size) || 8) + 3,
-            color: '#edf0e7',
+            color: NODE_PAPER,
             label: nodeData.title,
             forceLabel: true,
             zIndex: 8,
@@ -297,7 +325,7 @@ export function GraphCanvas({
           return {
             ...nodeAttributes,
             size: (Number(nodeAttributes.size) || 8) + 1.5,
-            color: '#72c9c0',
+            color: NODE_TEAL,
             label: nodeData.title,
             forceLabel: false,
             zIndex: 5,
@@ -308,7 +336,7 @@ export function GraphCanvas({
           return {
             ...nodeAttributes,
             size: (Number(nodeAttributes.size) || 8) + 2,
-            color: '#d8f27a',
+            color: NODE_LIME,
             label: nodeData.title,
             forceLabel: true,
             zIndex: 6,
@@ -318,7 +346,7 @@ export function GraphCanvas({
         if (isHoverNeighbor) {
           return {
             ...nodeAttributes,
-            color: '#9adbd3',
+            color: NODE_TEAL_LIGHT,
             label: nodeData.title,
             forceLabel: false,
           };
@@ -338,10 +366,10 @@ export function GraphCanvas({
         const hasPath = pathNodeIdsRef.current.size > 0;
         const isPathEdge = pathEdgeKeysRef.current.has(pathEdgeKey);
         if (hasPath && !isPathEdge) {
-          return { ...edgeAttributes, hidden: false, type: showArrowsRef.current ? 'arrow' : 'line', color: 'rgba(100, 116, 139, 0.08)', size: 0.35 };
+          return { ...edgeAttributes, hidden: false, type: showArrowsRef.current ? 'arrow' : 'line', color: DIM_EDGE_PATH, size: 0.35 };
         }
         if (isPathEdge) {
-          return { ...edgeAttributes, type: showArrowsRef.current ? 'arrow' : 'line', color: '#77c9bd', size: 3 };
+          return { ...edgeAttributes, type: showArrowsRef.current ? 'arrow' : 'line', color: NODE_TEAL, size: 3 };
         }
         const isFocusedEdge = focusId === source || focusId === target;
         const isHoveredEdge = hoverId === source || hoverId === target;
@@ -358,24 +386,26 @@ export function GraphCanvas({
 
         const sourceData = graph.getNodeAttributes(source).raw as WikiNode;
         const targetData = graph.getNodeAttributes(target).raw as WikiNode;
-        const edgeAlpha = 0.06 + 0.22 * Math.sqrt(
-          Math.max(sourceData.inDegree + sourceData.outDegree, targetData.inDegree + targetData.outDegree) / maxDegreeRef.current,
-        );
-        const normalEdgeAlpha = sourceData.communityId === targetData.communityId ? edgeAlpha : edgeAlpha * 0.5;
+        const sameCommunity = sourceData.communityId === targetData.communityId;
 
         if (isFocusedEdge) {
-          return { ...edgeAttributes, type: showArrowsRef.current ? 'arrow' : 'line', color: 'rgba(119, 201, 189, 0.86)', size: 1.6 };
+          return { ...edgeAttributes, type: showArrowsRef.current ? 'arrow' : 'line', color: EDGE_FOCUSED, size: 1.6 };
         }
 
         if (isHoveredEdge) {
-          return { ...edgeAttributes, type: showArrowsRef.current ? 'arrow' : 'line', color: 'rgba(216, 242, 122, 0.54)', size: 1.1 };
+          return { ...edgeAttributes, type: showArrowsRef.current ? 'arrow' : 'line', color: EDGE_HOVERED, size: 1.1 };
         }
 
         if (focusId) {
-          return { ...edgeAttributes, type: showArrowsRef.current ? 'arrow' : 'line', color: `rgba(148, 163, 184, ${edgeAlpha * 0.4})`, size: 0.45 };
+          return { ...edgeAttributes, type: showArrowsRef.current ? 'arrow' : 'line', color: DIM_EDGE, size: 0.45 };
         }
 
-        return { ...edgeAttributes, type: showArrowsRef.current ? 'arrow' : 'line', color: `rgba(148, 163, 184, ${normalEdgeAlpha})`, size: 0.8 };
+        return {
+          ...edgeAttributes,
+          type: showArrowsRef.current ? 'arrow' : 'line',
+          color: sameCommunity ? EDGE_NORMAL : EDGE_INTER_COMMUNITY,
+          size: 0.8,
+        };
       },
       edgeProgramClasses: {
         line: EdgeLineProgram,
@@ -505,7 +535,7 @@ export function GraphCanvas({
       return { x: Number(attributes.x), y: Number(attributes.y) };
     });
     sigma.setCustomBBox(computeRobustBounds(points));
-    if (fitCamera) sigma.getCamera().animatedReset({ duration: 420 });
+    if (fitCamera) sigma.getCamera().animatedReset({ duration: reduceEffectsRef.current ? 0 : 420 });
   }, []);
 
   useEffect(() => {
@@ -538,11 +568,26 @@ export function GraphCanvas({
       });
       if (nodeArrivalsRef.current.size > 0 && nodeArrivalFrameRef.current === null) {
         setArrivalsActive(true);
+        let lastFrameAt = performance.now();
+        let slowFrames = 0;
         const refreshArrivals = () => {
           const now = performance.now();
-          for (const [nodeId, arrival] of nodeArrivalsRef.current) {
-            if (now - arrival.startedAt >= arrival.delay + NODE_ARRIVAL_DURATION_MS) {
-              nodeArrivalsRef.current.delete(nodeId);
+          if (now - lastFrameAt > MIN_FRAME_BUDGET_MS) {
+            slowFrames += 1;
+          } else {
+            slowFrames = 0;
+          }
+          lastFrameAt = now;
+
+          // If arrivals drop below 24 fps, finish them immediately and switch to reduced motion.
+          if (slowFrames >= 3) {
+            nodeArrivalsRef.current.clear();
+            onLowFrameRateRef.current?.();
+          } else {
+            for (const [nodeId, arrival] of nodeArrivalsRef.current) {
+              if (now - arrival.startedAt >= arrival.delay + NODE_ARRIVAL_DURATION_MS) {
+                nodeArrivalsRef.current.delete(nodeId);
+              }
             }
           }
           sigmaRef.current?.refresh();
@@ -613,13 +658,13 @@ export function GraphCanvas({
     if (!cameraReturnStateRef.current) cameraReturnStateRef.current = camera.getState();
     const display = sigmaRef.current.getNodeDisplayData(focusedNode);
     const target = getFocusCameraTarget(display);
-    if (target) camera.animate(target, { duration: 300 });
+    if (target) camera.animate(target, { duration: reduceEffectsRef.current ? 0 : 300 });
   }, [focusedNode]);
 
   useEffect(() => {
     if (focusedNode || path || !cameraReturnStateRef.current || !sigmaRef.current) return;
     const camera = sigmaRef.current.getCamera();
-    camera.animate(cameraReturnStateRef.current, { duration: 300 });
+    camera.animate(cameraReturnStateRef.current, { duration: reduceEffectsRef.current ? 0 : 300 });
     cameraReturnStateRef.current = null;
   }, [focusedNode, path]);
 
@@ -654,7 +699,7 @@ export function GraphCanvas({
     const fitWidth = Math.max(width, height * viewportAspect);
     const ratio = Math.min(4, Math.max(0.22, fitWidth * 1.35));
 
-    camera.animate({ x: centerX, y: centerY, ratio }, { duration: 420 });
+    camera.animate({ x: centerX, y: centerY, ratio }, { duration: reduceEffectsRef.current ? 0 : 420 });
   }, [path]);
 
   useEffect(() => {
@@ -686,7 +731,7 @@ export function GraphCanvas({
       x: (bounds.minX + bounds.maxX) / 2,
       y: (bounds.minY + bounds.maxY) / 2,
       ratio,
-    }, { duration: 420 });
+    }, { duration: reduceEffectsRef.current ? 0 : 420 });
   }, [data.nodes, focusedCommunityId]);
 
   const resetLayout = () => {
@@ -751,7 +796,7 @@ export function GraphCanvas({
       canvas.height = source.height;
       const context = canvas.getContext('2d');
       if (!context) throw new Error('Could not create a screenshot.');
-      context.fillStyle = '#121a16';
+      context.fillStyle = GRAPH_BG;
       context.fillRect(0, 0, canvas.width, canvas.height);
       for (const layer of orderedLayers) {
         if (layers[layer]) context.drawImage(layers[layer], 0, 0, canvas.width, canvas.height);
@@ -774,25 +819,27 @@ export function GraphCanvas({
     }
   };
 
+  const cameraMs = (ms: number) => (reduceEffects ? 0 : ms);
+
   return (
-    <div className="relative w-full h-full min-h-[320px]">
-      <div ref={containerRef} className="graph-surface absolute inset-0 w-full h-full" />
+    <div className="relative h-full w-full min-h-[320px]">
+      <div ref={containerRef} className="graph-surface absolute inset-0 h-full w-full" />
 
       <div
-        className="graph-toolbar absolute top-4 right-4 flex gap-1 graph-overlay rounded-lg p-1 z-10"
+        className="graph-toolbar graph-overlay"
         onPointerDown={(event) => event.stopPropagation()}
         onWheel={(event) => event.stopPropagation()}
       >
-        <button className="graph-control" onClick={() => sigmaRef.current?.getCamera().animatedZoom({ duration: 180 })} aria-label="Zoom in">+</button>
-        <button className="graph-control" onClick={() => sigmaRef.current?.getCamera().animatedUnzoom({ duration: 180 })} aria-label="Zoom out">-</button>
-        <button aria-label="Fit graph to view" className="graph-control graph-control-wide" onClick={() => sigmaRef.current?.getCamera().animatedReset({ duration: 220 })}>Fit</button>
-        <button aria-label="Reset graph layout" className="graph-control graph-control-wide" onClick={resetLayout}>Reset</button>
+        <button type="button" className="graph-control" onClick={() => sigmaRef.current?.getCamera().animatedZoom({ duration: cameraMs(180) })} aria-label="Zoom in">+</button>
+        <button type="button" className="graph-control" onClick={() => sigmaRef.current?.getCamera().animatedUnzoom({ duration: cameraMs(180) })} aria-label="Zoom out">-</button>
+        <button type="button" aria-label="Fit graph to view" className="graph-control" onClick={() => sigmaRef.current?.getCamera().animatedReset({ duration: cameraMs(220) })}>Fit</button>
+        <button type="button" aria-label="Reset graph layout" className="graph-control" onClick={resetLayout}>Reset</button>
         {denseEdges && (
-          <button aria-label={showAllEdges ? 'Show graph hubs' : 'Show all graph edges'} className="graph-control graph-control-wide" onClick={() => setShowAllEdges((visible) => !visible)}>
+          <button type="button" aria-label={showAllEdges ? 'Show graph hubs' : 'Show all graph edges'} className="graph-control" onClick={() => setShowAllEdges((visible) => !visible)}>
             {showAllEdges ? 'Hubs' : 'All edges'}
           </button>
         )}
-        <button aria-label={showArrows ? 'Hide edge arrows' : 'Show edge arrows'} className="graph-control graph-control-wide" onClick={() => setShowArrows((visible) => !visible)}>
+        <button type="button" aria-label={showArrows ? 'Hide edge arrows' : 'Show edge arrows'} className="graph-control" onClick={() => setShowArrows((visible) => !visible)}>
           {showArrows ? 'Arrows on' : 'Arrows'}
         </button>
       </div>
@@ -810,100 +857,81 @@ export function GraphCanvas({
 
       {(arranging || paused) && (
         <div
-          className="absolute top-16 right-4 graph-overlay rounded-lg px-3 py-2 text-xs text-cyan-200 z-10"
+          className="graph-status graph-overlay"
           onPointerDown={(event) => event.stopPropagation()}
           onWheel={(event) => event.stopPropagation()}
         >
           <span>{paused ? 'Paused' : 'Arranging...'}</span>
-          <button className="ml-3 text-white underline" onClick={togglePause}>
+          <button type="button" className="link-button min-h-0" onClick={togglePause}>
             {paused ? 'Resume' : 'Pause'}
           </button>
         </div>
       )}
 
       <div
-        className="graph-legend absolute top-4 left-4 graph-overlay rounded-xl p-4 text-xs z-10 max-w-xs"
+        className="graph-legend graph-overlay"
         onPointerDown={(event) => event.stopPropagation()}
         onWheel={(event) => event.stopPropagation()}
       >
-        <div className="text-white font-semibold mb-3 flex items-center gap-2">
-          <svg className="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-          <span>Exploration map</span>
-        </div>
-        <div className="flex items-center gap-2 mb-2">
-          <div className="w-3 h-3 rounded-full bg-[#f08a70] border border-[#ffd1c2]/70" />
-          <span className="text-slate-300">Root</span>
+        <div className="legend-title">Exploration map</div>
+        <div className="legend-row">
+          <span className="legend-swatch legend-swatch-root" aria-hidden="true" />
+          <span>Root</span>
         </div>
         {colorMode === 'community' ? (
-          <div className="graph-legend-community-list space-y-1.5">
+          <div className="graph-legend-detail mt-1 space-y-0.5">
             {data.communities.slice(0, 8).map((community) => {
               const topNode = data.nodes.find((node) => node.id === community.topPages[0]);
               return (
                 <button
                   key={community.id}
                   type="button"
-                  className="flex w-full items-center gap-2 text-left text-slate-300 hover:text-white"
+                  className="row legend-row"
                   onClick={() => topNode && onNodeClick(topNode)}
                 >
                   <span
-                    className="h-3 w-3 flex-shrink-0 rounded-full"
+                    className="legend-swatch"
                     style={{ backgroundColor: getCommunityColor(community.id, Math.max(data.communities.length, 1)) }}
                   />
-                  <span className="truncate">{community.label}</span>
-                  <span className="ml-auto text-slate-500">{community.size}</span>
+                  <span className="min-w-0 truncate">{community.label}</span>
+                  <span className="legend-count">{community.size}</span>
                 </button>
               );
             })}
           </div>
         ) : (
-          <div className="space-y-1.5">
-            <div className="h-2 w-40 rounded-full bg-gradient-to-r from-red-400 via-yellow-300 to-emerald-400" />
-            <div className="flex w-40 justify-between text-slate-500"><span>3 hops</span><span>1 hop</span></div>
+          <div className="graph-legend-detail my-2">
+            <div className="depth-ramp" aria-hidden="true" />
+            <div className="depth-ramp-scale"><span>1 hop</span><span>3 hops</span></div>
           </div>
         )}
-        <div className="mt-3 flex items-center gap-2">
-          <div className="w-3 h-3 rounded-full bg-[#f4f1ea] border border-white/70" />
-          <span className="text-slate-300">Focus</span>
+        <div className="legend-row mt-1">
+          <span className="legend-swatch legend-swatch-focus" aria-hidden="true" />
+          <span>Focus</span>
         </div>
       </div>
 
       {communityLabels.map((community) => (
         <div
           key={community.id}
-          className="pointer-events-none absolute z-[5] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10 bg-slate-950/65 px-2 py-1 text-[10px] text-slate-200 shadow-lg backdrop-blur-sm"
+          className="community-label"
           style={{ left: community.x, top: community.y }}
         >
-          <span className="mr-1 inline-block h-1.5 w-1.5 rounded-full" style={{ backgroundColor: community.color }} />
-          {community.label} <span className="text-slate-500">({community.size})</span>
+          <span className="legend-swatch" style={{ backgroundColor: community.color }} />
+          {community.label} <span className="legend-count font-mono">({community.size})</span>
         </div>
       ))}
 
       <div
-        className="graph-gesture-key absolute bottom-4 left-4 graph-overlay rounded-xl p-4 text-xs z-10 max-sm:hidden"
+        className="graph-gesture-key graph-overlay max-sm:hidden"
         onPointerDown={(event) => event.stopPropagation()}
         onWheel={(event) => event.stopPropagation()}
       >
-        <div className="text-white font-semibold mb-3 flex items-center gap-2">
-          <svg className="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122" />
-          </svg>
-          Explore
-        </div>
-        <div className="text-slate-400 space-y-1.5">
-          <p className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-            Hover for context
-          </p>
-          <p className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-purple-400" />
-            Click to focus
-          </p>
-          <p className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-pink-400" />
-            Scroll to zoom
-          </p>
+        <div className="legend-title">Controls</div>
+        <div className="space-y-1 text-paper-muted">
+          <p>Hover for summary</p>
+          <p>Click to inspect</p>
+          <p>Scroll to zoom</p>
         </div>
       </div>
 
@@ -919,11 +947,11 @@ export function GraphCanvas({
           {hoveredSummary.data?.extract ? (
             <p>{hoveredSummary.data.extract.slice(0, 200)}...</p>
           ) : (
-            <p className="text-gray-400 italic">Click for details</p>
+            <p className="text-paper-dim">Click for details</p>
           )}
-          <div className="mt-2 pt-2 border-t border-gray-700 flex gap-4 text-xs">
-            <span>Depth: {hoveredNode.depth >= 0 ? hoveredNode.depth : '?'}</span>
-            <span>PageRank: {hoveredNode.pagerank.toFixed(4)}</span>
+          <div className="node-tooltip-meta">
+            <span>Depth {hoveredNode.depth >= 0 ? hoveredNode.depth : '?'}</span>
+            <span>PageRank {hoveredNode.pagerank.toFixed(4)}</span>
           </div>
         </div>
       )}
@@ -932,10 +960,12 @@ export function GraphCanvas({
 }
 
 function getDepthColor(depth: number, maxDepth: number): string {
-  if (depth < 0) return '#94a3b8';
-  const ratio = depth / Math.max(maxDepth, 1);
-  const hue = 178 - ratio * 22;
-  return hslToRgbColor(hue, 52, 58);
+  if (depth < 0) return NODE_NEUTRAL;
+  const ratio = Math.min(1, Math.max(0, depth / Math.max(maxDepth, 1)));
+  // One teal hue (182), moving lightness from light (near root) to deep.
+  const lightness = 0.86 - ratio * 0.31;
+  const chroma = 0.06 + Math.sin(ratio * Math.PI) * 0.025;
+  return oklch(lightness, chroma, 182);
 }
 
 function getNodeColor(
@@ -945,7 +975,7 @@ function getNodeColor(
   communityCount: number,
   maxDepth: number,
 ): string {
-  if (node.id === seedId) return '#f08a70';
+  if (node.id === seedId) return NODE_ROOT;
   return colorMode === 'community'
     ? getCommunityColor(node.communityId, Math.max(communityCount, 1))
     : getDepthColor(node.depth, maxDepth);

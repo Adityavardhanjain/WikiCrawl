@@ -42,15 +42,17 @@ export function ExploreGraph({ data, topicTitle }: { data: ExploreGraphData | nu
         <desc id="graph-description">A graph made from {data.nodes.length} Wikipedia article pages and {data.edges.length} directed links. The linked page list follows.</desc>
         <defs>
           <marker id="explore-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto" markerUnits="strokeWidth">
-            <path d="M0,0 L7,3.5 L0,7 z" fill="#8f9186" />
+            <path d="M0,0 L7,3.5 L0,7 z" fill="#99a19a" />
           </marker>
         </defs>
-        {data.edges.map((edge) => {
-          const source = positions.get(edge.source);
-          const target = positions.get(edge.target);
-          if (!source || !target) return null;
-          return <line key={`${edge.source}-${edge.target}`} x1={source.x} y1={source.y} x2={target.x} y2={target.y} markerEnd="url(#explore-arrow)" />;
-        })}
+        <g className="explore-graph-edges">
+          {data.edges.map((edge) => {
+            const source = positions.get(edge.source);
+            const target = positions.get(edge.target);
+            if (!source || !target) return null;
+            return <line key={`${edge.source}-${edge.target}`} x1={source.x} y1={source.y} x2={target.x} y2={target.y} markerEnd="url(#explore-arrow)" />;
+          })}
+        </g>
         {data.nodes.map((node) => {
           const position = positions.get(node.id);
           if (!position) return null;

@@ -1,9 +1,16 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { Providers } from './providers';
 import { Analytics } from '@vercel/analytics/next';
 import { SITE_ORIGIN, SITE_URL } from '@/lib/site';
 import { siteStructuredData } from '@/lib/siteStructuredData';
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#111812',
+  colorScheme: 'dark',
+};
 
 export const metadata: Metadata = {
   title: 'WikiCrawl — Explore Wikipedia as an Interactive Knowledge Graph',
@@ -81,7 +88,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="app-fonts">
+      <body>
         <Providers>
           {children}
         </Providers>

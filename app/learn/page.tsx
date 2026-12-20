@@ -14,11 +14,13 @@ export const metadata: Metadata = {
     url: `${SITE_ORIGIN}/learn`,
     title: 'Learn About Wikipedia’s Hidden Connections | WikiCrawl',
     description: 'Short, practical guides to Wikipedia rabbit holes, article-link graphs, and how WikiCrawl explores them.',
+    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'WikiCrawl guides to Wikipedia knowledge graphs' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Learn About Wikipedia’s Hidden Connections | WikiCrawl',
     description: 'Short, practical guides to Wikipedia rabbit holes, article-link graphs, and how WikiCrawl explores them.',
+    images: ['/twitter-image'],
   },
 };
 

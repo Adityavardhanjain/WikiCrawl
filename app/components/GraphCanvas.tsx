@@ -13,6 +13,7 @@ import { syncGraphData } from '@/lib/graphSync';
 import { computeRobustBounds } from '@/lib/layoutMetrics';
 import { seedInitialPositions } from '@/lib/layoutSeed';
 import { encodeSharedGraph } from '@/lib/shareGraph';
+import { createShortLink } from '@/lib/shortLink';
 import { trackEvent } from '@/lib/track';
 import { getRememberedPositions, useForceLayout } from './useForceLayout';
 import { useNodeSummary, usePrefetchNodeSummary } from './useNodeSummary';
@@ -764,14 +765,17 @@ export function GraphCanvas({
         return [id, { x: Number(attributes.x), y: Number(attributes.y) }];
       }));
       const encoded = await encodeSharedGraph({ graph: { ...data, positions }, ...shareSettings, colorMode });
+      // Prefer a short link (with a preview card). If the service is unavailable for any
+      // reason, the long link below always works because the graph lives inside it.
+      const shortLink = await createShortLink(encoded, window.location.origin);
       const url = new URL(window.location.pathname, window.location.origin);
       url.hash = `graph=${encoded}`;
-      const link = url.toString();
+      const link = shortLink ?? url.toString();
       try {
         if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
         await navigator.clipboard.writeText(link);
-        setShareMessage('Graph link copied.');
-        trackEvent('graph_shared');
+        setShareMessage(shortLink ? 'Short link copied.' : 'Graph link copied.');
+        trackEvent('graph_shared', { short: Boolean(shortLink) });
       } catch {
         setManualLink(link);
         setShareMessage('Copy the graph link below.');

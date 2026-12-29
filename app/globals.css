@@ -324,6 +324,10 @@
     flex: 1 1 auto;
   }
 
+  /* Buttons keep their natural width; the text gives way. */
+  .notice > .btn,
+  .notice > .notice-dismiss { flex: 0 0 auto; }
+
   .notice-label {
     margin-right: var(--space-2);
     font: 600 0.6875rem/1 var(--font-mono);
@@ -476,6 +480,7 @@
   .app-brand-meta a {
     color: oklch(var(--paper-muted));
     text-decoration: none;
+    white-space: nowrap;
   }
 
   .app-brand-meta a:hover { color: oklch(var(--lime)); }
@@ -1203,6 +1208,19 @@
 
   .atlas-related .row { padding-block: var(--space-1); font-size: 0.8125rem; overflow: hidden; text-overflow: ellipsis; }
 
+  .atlas-export {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    border-top: 1px solid oklch(var(--line));
+  }
+
+  .atlas-export .eyebrow { margin-right: var(--space-1); }
+
+  .atlas-attribution { flex-basis: 100%; }
+
   .atlas-footer {
     display: flex;
     flex-wrap: wrap;
@@ -1521,6 +1539,16 @@
   }
 
   .landing-examples .eyebrow { flex-basis: 100%; margin-bottom: var(--space-1); }
+
+  .landing-note {
+    margin-top: var(--space-4);
+    color: oklch(var(--paper-dim));
+    font-size: 0.8125rem;
+  }
+
+  /* Sits between the Controls card (left) and the share buttons (right). */
+  .snapshot-notice { bottom: var(--space-5); padding-left: 17.5rem !important; padding-right: 8rem !important; }
+  .snapshot-notice .notice { width: 100%; }
 
   .landing-section { margin-top: var(--space-7); }
 
@@ -1876,6 +1904,11 @@
   .graph-gesture-key { display: none; }
 
   .streaming-status { max-width: 100%; gap: var(--space-2); padding: var(--space-2) var(--space-3); }
+  .snapshot-notice { bottom: 8.5rem; padding-left: 1rem !important; padding-right: 1rem !important; }
+  .notice { flex-wrap: wrap; }
+  .notice-body { flex-basis: 100%; }
+  .app-brand-meta { display: none; }
+  .atlas-footer { padding-bottom: 4.5rem; }
   .streaming-status > span:nth-child(2) { min-width: 0; flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .streaming-count { min-width: 0; }
   .streaming-status .creation-progress { width: 3.5rem; }
@@ -1950,12 +1983,15 @@
   .content-footer { align-items: flex-start; flex-direction: column; gap: var(--space-3); }
 }
 
+@media (max-width: 520px) {
+  .seed-search-submit { width: 2.75rem; padding: 0; }
+  .seed-search-submit span { display: none; }
+}
+
 @media (max-width: 380px) {
   .app-header { padding-inline: var(--space-3); }
   .app-home-link { display: none; }
   .mode-switch-button { padding-inline: var(--space-2); }
-  .seed-search-submit { width: 2.75rem; padding: 0; }
-  .seed-search-submit span { display: none; }
 }
 
 /* ==========================================================================

@@ -13,6 +13,7 @@ import { syncGraphData } from '@/lib/graphSync';
 import { computeRobustBounds } from '@/lib/layoutMetrics';
 import { seedInitialPositions } from '@/lib/layoutSeed';
 import { encodeSharedGraph } from '@/lib/shareGraph';
+import { trackEvent } from '@/lib/track';
 import { getRememberedPositions, useForceLayout } from './useForceLayout';
 import { useNodeSummary, usePrefetchNodeSummary } from './useNodeSummary';
 
@@ -770,6 +771,7 @@ export function GraphCanvas({
         if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
         await navigator.clipboard.writeText(link);
         setShareMessage('Graph link copied.');
+        trackEvent('graph_shared');
       } catch {
         setManualLink(link);
         setShareMessage('Copy the graph link below.');

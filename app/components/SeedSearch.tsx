@@ -206,7 +206,7 @@ export function SeedSearch({ onSearch, isLoading }: SeedSearchProps) {
               setShowSuggestions(false);
             }}
             onKeyDown={handleKeyDown}
-            placeholder="Search a Wikipedia article"
+            placeholder="Search any article"
             className="seed-search-input"
             disabled={isLoading}
           />

@@ -20,7 +20,7 @@ export function ContentPage({ children }: { children: React.ReactNode }) {
       </header>
       {children}
       <footer className="content-footer">
-        <span>Wikipedia, mapped by WikiCrawl</span>
+        <span>Wikipedia, mapped by WikiCrawl. Article text and links from <a href="https://www.wikipedia.org" target="_blank" rel="noopener noreferrer">Wikipedia</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>).</span>
         <nav aria-label="Footer navigation">
           <Link href="/explore">Explore topics</Link>
           <Link href="/learn">Learn</Link>

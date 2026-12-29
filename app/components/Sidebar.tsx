@@ -4,6 +4,8 @@ import { memo, useMemo, useState } from 'react';
 import type { CrawlResult } from '@/types/graph';
 import { getCommunityColor } from '@/lib/graphAnalysis';
 import { buildAdjacency } from '@/lib/adjacency';
+import { downloadText, exportFileName, graphToCsv, graphToGraphMl, graphToJson, type ExportFormat } from '@/lib/exportGraph';
+import { trackEvent } from '@/lib/track';
 
 interface SidebarProps {
   data: CrawlResult;
@@ -40,6 +42,19 @@ function Sidebar({ data, onNodeSelect, onCommunitySelect, focusedNode, focusedCo
   const maxPageRank = useMemo(() => Math.max(...data.nodes.map((node) => node.pagerank), 0), [data.nodes]);
   const maxBetweenness = useMemo(() => Math.max(...data.nodes.map((node) => node.betweenness), 0), [data.nodes]);
   const filterNodes = activeTab === 'bridges' ? bridges : topPages;
+
+  const exportGraph = (format: ExportFormat) => {
+    if (format === 'json') {
+      downloadText(graphToJson(data), exportFileName(data.seedId, 'json'), 'application/json');
+    } else if (format === 'graphml') {
+      downloadText(graphToGraphMl(data), exportFileName(data.seedId, 'graphml'), 'application/graphml+xml');
+    } else {
+      const csv = graphToCsv(data);
+      downloadText(csv.nodes, exportFileName(data.seedId, 'nodes.csv'), 'text/csv');
+      downloadText(csv.edges, exportFileName(data.seedId, 'edges.csv'), 'text/csv');
+    }
+    trackEvent('graph_exported', { format });
+  };
 
   const connectedPages = useMemo(() => {
     if (!selectedNode) return [];
@@ -212,11 +227,18 @@ function Sidebar({ data, onNodeSelect, onCommunitySelect, focusedNode, focusedCo
       )}
 
       {/* Footer */}
+      <div className="atlas-export" role="group" aria-label="Export this graph">
+        <span className="eyebrow">Export</span>
+        <button type="button" className="btn btn-sm btn-ghost" onClick={() => exportGraph('json')}>JSON</button>
+        <button type="button" className="btn btn-sm btn-ghost" onClick={() => exportGraph('csv')}>CSV</button>
+        <button type="button" className="btn btn-sm btn-ghost" onClick={() => exportGraph('graphml')}>GraphML</button>
+      </div>
       <div className="atlas-footer">
         <span className="font-mono">Crawled {new Date(data.crawledAt).toLocaleDateString()}</span>
         <a href="mailto:jainadityavardhan@gmail.com?subject=WikiCrawl%20Feedback">Feedback</a>
         <a href="https://www.linkedin.com/in/adityavardhan-jain/" target="_blank" rel="noopener noreferrer" aria-label="Adityavardhan Jain on LinkedIn">LinkedIn</a>
         <a href="https://github.com/Adityavardhanjain" target="_blank" rel="noopener noreferrer" aria-label="Adityavardhan Jain on GitHub">GitHub</a>
+        <a className="atlas-attribution" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">Wikipedia content: CC BY-SA 4.0</a>
       </div>
     </aside>
   );

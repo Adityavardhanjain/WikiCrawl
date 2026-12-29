@@ -111,7 +111,7 @@ export default async function ExploreTopicPage({ params }: TopicRouteProps) {
 
         <section className="explore-cta" aria-labelledby="cta-heading">
           <div><p className="content-kicker">YOUR TURN</p><h2 id="cta-heading">Take {topic.title} into the live graph.</h2><p>Choose how far WikiCrawl follows article links and inspect the resulting map.</p></div>
-          <Link className="primary-text-link" href={`/?seed=${encodeURIComponent(topic.wikipediaTitle)}`}>Explore this topic in WikiCrawl <span aria-hidden="true">↗</span></Link>
+          <Link className="primary-text-link" href={graph ? `/?topic=${encodeURIComponent(topic.slug)}` : `/?seed=${encodeURIComponent(topic.wikipediaTitle)}`}>Explore this topic in WikiCrawl{' '}<span aria-hidden="true">↗</span></Link>
         </section>
         <p className="content-next-step">Read more about <Link href="/learn/wikipedia-knowledge-graph">Wikipedia knowledge graphs</Link> or return to <Link href="/explore">all curated topics</Link>.</p>
       </main>

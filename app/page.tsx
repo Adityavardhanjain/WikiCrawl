@@ -5,7 +5,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import type { Community, CrawlResult, WikiEdge, WikiNode, PathResult } from '@/types/graph';
-import { createCrawlRequest, getCrawlPayload, parseCrawlParams, buildExpandRequestBody, type CrawlRequest } from '@/lib/crawlRequest';
+import { DEFAULT_DEPTH, DEFAULT_MAX_NODES, createCrawlRequest, getCrawlPayload, parseCrawlParams, buildExpandRequestBody, type CrawlRequest } from '@/lib/crawlRequest';
 import { mergeGraphData } from '@/lib/graphSync';
 import { decodeSharedGraph } from '@/lib/shareGraph';
 import { SeedSearch } from './components/SeedSearch';
@@ -13,7 +13,18 @@ import { CrawlControls } from './components/CrawlControls';
 import { MemoizedSidebar } from './components/Sidebar';
 import { MemoizedNodeDetailPanel } from './components/NodeDetailPanel';
 import { usePathfinder } from './components/usePathfinder';
-import { exploreTopics } from '@/lib/exploreTopics';
+import { exploreTopics, type ExploreTopic } from '@/lib/exploreTopics';
+import type { ExploreGraphData } from '@/lib/exploreData';
+import {
+  describeSavedGraph,
+  findSavedTopic,
+  getExploreTopic,
+  pickDailyTopic,
+  pickRandomTopic,
+  savedGraphToCrawlResult,
+} from '@/lib/savedTopics';
+import { readRecentMaps, rememberMap, type RecentMap } from '@/lib/recentMaps';
+import { trackEvent } from '@/lib/track';
 
 // Dynamically import GraphCanvas to avoid SSR issues with WebGL/Sigma
 const GraphCanvas = dynamic(
@@ -218,6 +229,12 @@ export default function Home() {
   const [sharedGraphLoading, setSharedGraphLoading] = useState(false);
   const [sharedGraphError, setSharedGraphError] = useState<string | null>(null);
   const [crawlWarning, setCrawlWarning] = useState<number | null>(null);
+  const [snapshotTitle, setSnapshotTitle] = useState<string | null>(null);
+  const [savedLoading, setSavedLoading] = useState(false);
+  const [recentMaps, setRecentMaps] = useState<RecentMap[]>([]);
+  const [currentTopicSlug, setCurrentTopicSlug] = useState<string | null>(null);
+  const [dailyTopic, setDailyTopic] = useState<ExploreTopic | null>(null);
+  const openSavedTopicRef = useRef<(slug: string, source: 'landing' | 'random' | 'daily' | 'link') => Promise<void>>(async () => undefined);
   const [notFound, setNotFound] = useState<{ title: string; suggestions: string[] } | null>(null);
   const [expandedNodeIds, setExpandedNodeIds] = useState<Set<string>>(new Set());
   const [expandingNodeId, setExpandingNodeId] = useState<string | null>(null);
@@ -478,26 +495,12 @@ export default function Home() {
     },
   });
 
-  // Handle search
-  const handleSearch = useCallback((title: string) => {
-    previousDataRef.current = data ?? liveData;
-    const request = createCrawlRequest(title, depth, maxNodes, ++requestNonceRef.current);
-    const url = new URL(window.location.href);
-    url.hash = '';
-    url.searchParams.set('seed', title);
-    url.searchParams.set('depth', request.depth.toString());
-    url.searchParams.set('nodes', request.maxNodes.toString());
-    window.history.replaceState({}, '', url.toString());
-    submittedRequestRef.current = request;
-    setSubmittedRequest(request);
+  const resetViewState = useCallback(() => {
     liveUpdateRef.current = null;
     if (liveUpdateFrameRef.current !== null) {
       window.cancelAnimationFrame(liveUpdateFrameRef.current);
       liveUpdateFrameRef.current = null;
     }
-    setLiveData(createSeedPreview(title));
-    setCrawlStage('crawling');
-    setSeedPreview(true);
     setGraphError(null);
     setCrawlWarning(null);
     setNotFound(null);
@@ -505,11 +508,90 @@ export default function Home() {
     setSharedGraphLoading(false);
     setSelectedNodeId(null);
     setFocusedNode(null);
+    setFocusedCommunityId(null);
     setPathSelection(null);
     setExpandedNodeIds(new Set());
     setExpandingNodeId(null);
     setExpandNotice(null);
-  }, [data, depth, liveData, maxNodes]);
+  }, []);
+
+  // Handle search
+  const handleSearch = useCallback((title: string) => {
+    previousDataRef.current = data ?? liveData;
+    const request = createCrawlRequest(title, depth, maxNodes, ++requestNonceRef.current);
+    const url = new URL(window.location.href);
+    url.hash = '';
+    url.searchParams.delete('topic');
+    url.searchParams.set('seed', title);
+    url.searchParams.set('depth', request.depth.toString());
+    url.searchParams.set('nodes', request.maxNodes.toString());
+    window.history.replaceState({}, '', url.toString());
+    submittedRequestRef.current = request;
+    setSubmittedRequest(request);
+    resetViewState();
+    setLiveData(createSeedPreview(title));
+    setCrawlStage('crawling');
+    setSeedPreview(true);
+    setSnapshotTitle(null);
+    setCurrentTopicSlug(null);
+    setRecentMaps(rememberMap(title));
+    trackEvent('live_crawl_started', { depth: request.depth, maxNodes: request.maxNodes });
+  }, [data, depth, liveData, maxNodes, resetViewState]);
+
+  /** Opens a pre-crawled curated topic instantly, falling back to a live crawl if it can't be loaded. */
+  const openSavedTopic = useCallback(async (slug: string, source: 'landing' | 'random' | 'daily' | 'link' = 'landing') => {
+    const topic = getExploreTopic(slug);
+    if (!topic) return;
+    const nonce = ++requestNonceRef.current;
+    setSavedLoading(true);
+    try {
+      const response = await fetch(`/api/explore/${encodeURIComponent(slug)}`);
+      if (!response.ok) throw new Error('Saved graph unavailable');
+      const saved = await response.json() as ExploreGraphData;
+      if (requestNonceRef.current !== nonce) return;
+      const graph = savedGraphToCrawlResult(saved);
+      if (validateGraphData(graph).length > 0) throw new Error('Saved graph is invalid');
+
+      const settings = describeSavedGraph(saved);
+      const request = createCrawlRequest(saved.seedId, settings.depth, settings.maxNodes, nonce);
+      queryClient.setQueryData(['crawl', request.seed, request.depth, request.maxNodes, request.nonce], graph);
+      previousDataRef.current = null;
+      submittedRequestRef.current = request;
+      resetViewState();
+      setDepth(settings.depth);
+      setMaxNodes(settings.maxNodes);
+      setLiveData(null);
+      setSeedPreview(false);
+      setCrawlStage('crawling');
+      setSubmittedRequest(request);
+      setSnapshotTitle(topic.title);
+      setCurrentTopicSlug(topic.slug);
+      setRecentMaps(rememberMap(topic.wikipediaTitle));
+
+      const url = new URL(window.location.href);
+      url.hash = '';
+      url.search = '';
+      url.searchParams.set('topic', topic.slug);
+      window.history.replaceState({}, '', url.toString());
+      trackEvent(source === 'random' ? 'random_rabbit_hole' : source === 'daily' ? 'daily_rabbit_hole' : 'saved_topic_opened', { topic: topic.slug });
+    } catch {
+      if (requestNonceRef.current === nonce) handleSearch(topic.wikipediaTitle);
+    } finally {
+      setSavedLoading(false);
+    }
+  }, [handleSearch, queryClient, resetViewState]);
+  openSavedTopicRef.current = openSavedTopic;
+
+  const openExample = useCallback((title: string) => {
+    const topic = findSavedTopic(title);
+    if (topic) void openSavedTopic(topic.slug, 'landing');
+    else handleSearch(title);
+  }, [handleSearch, openSavedTopic]);
+
+  const openRecent = useCallback((title: string) => {
+    trackEvent('recent_map_opened');
+    openExample(title);
+  }, [openExample]);
 
   const handleReturnHome = useCallback(() => {
     submittedRequestRef.current = null;
@@ -525,11 +607,17 @@ export default function Home() {
     const url = new URL(window.location.href);
     url.hash = '';
     url.searchParams.delete('seed');
+    url.searchParams.delete('topic');
     url.searchParams.delete('depth');
     url.searchParams.delete('nodes');
     window.history.replaceState({}, '', url.toString());
 
     previousDataRef.current = null;
+    setSnapshotTitle(null);
+    setCurrentTopicSlug(null);
+    setSavedLoading(false);
+    setDepth(DEFAULT_DEPTH);
+    setMaxNodes(DEFAULT_MAX_NODES);
     setSubmittedRequest(null);
     setLiveData(null);
     setSeedPreview(false);
@@ -566,6 +654,7 @@ export default function Home() {
     submittedRequestRef.current = request;
     setSubmittedRequest(request);
     setLiveData(null);
+    setSnapshotTitle(null);
     setCrawlStage('crawling');
     setExpandedNodeIds(new Set());
     setGraphError(null);
@@ -597,6 +686,7 @@ export default function Home() {
 
     setSelectedNodeId(node.id);
     setFocusedNode(node.id);
+    trackEvent('node_inspected');
     setFocusedCommunityId(null);
     setPathSelection(null);
     setGraphError(null);
@@ -685,6 +775,12 @@ const handleCloseSelection = useCallback(() => {
     setDepth(urlDepth);
     setMaxNodes(urlMaxNodes);
 
+    const topicSlug = new URLSearchParams(window.location.search).get('topic');
+    if (topicSlug && getExploreTopic(topicSlug)) {
+      void openSavedTopicRef.current(topicSlug, 'link');
+      return;
+    }
+
     if (seed) {
       setCrawlStage('crawling');
       const request = createCrawlRequest(seed, urlDepth, urlMaxNodes, ++requestNonceRef.current);
@@ -692,8 +788,15 @@ const handleCloseSelection = useCallback(() => {
       setSubmittedRequest(request);
       setLiveData(createSeedPreview(seed));
       setSeedPreview(true);
+      setRecentMaps(rememberMap(seed));
     }
   }, [queryClient]);
+
+  useEffect(() => {
+    setRecentMaps(readRecentMaps());
+    // Picked after mount so the statically built page never bakes in a stale day.
+    setDailyTopic(pickDailyTopic());
+  }, []);
 
   useEffect(() => {
     if (!data) return;
@@ -953,6 +1056,23 @@ const handleCloseSelection = useCallback(() => {
             </div>
           )}
 
+          {snapshotTitle && displayData && !isLoading && !graphError && !expandNotice && crawlWarning === null && (
+            <div className="snapshot-notice pointer-events-none absolute inset-x-0 z-30 flex justify-center px-4">
+              <div className="notice notice-info pointer-events-auto" role="status">
+                <span className="notice-body">
+                  <span className="notice-label">Saved map</span>
+                  {snapshotTitle}: saved snapshot. Crawl live for the latest links.
+                </span>
+                <button type="button" onClick={() => submittedRequest && handleSearch(submittedRequest.seed)} className="btn btn-sm btn-ghost">
+                  Crawl live
+                </button>
+                <button type="button" aria-label="Dismiss notice" onClick={() => setSnapshotTitle(null)} className="notice-dismiss">
+                  ×
+                </button>
+              </div>
+            </div>
+          )}
+
           {crawlWarning !== null && displayData && (
             <div className="pointer-events-none absolute inset-x-0 top-16 z-30 flex justify-center px-4">
               <div className="notice notice-warning pointer-events-auto" role="status" aria-live="polite">
@@ -989,11 +1109,45 @@ const handleCloseSelection = useCallback(() => {
                 <div className="landing-examples" role="group" aria-label="Example topics">
                   <span className="eyebrow">Start with</span>
                   {exampleTopics.map((topic) => (
-                    <button key={topic} type="button" className="btn btn-sm btn-secondary" onClick={() => handleSearch(topic)}>
+                    <button key={topic} type="button" className="btn btn-sm btn-secondary" disabled={savedLoading} onClick={() => openExample(topic)}>
                       {topic}
                     </button>
                   ))}
                 </div>
+                <div className="landing-examples" role="group" aria-label="Surprise me">
+                  <span className="eyebrow">Or let it pick</span>
+                  {dailyTopic && (
+                    <button
+                      type="button"
+                      className="btn btn-sm btn-primary"
+                      disabled={savedLoading}
+                      onClick={() => void openSavedTopic(dailyTopic.slug, 'daily')}
+                    >
+                      Today&apos;s rabbit hole · {dailyTopic.title}
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-secondary"
+                    disabled={savedLoading}
+                    onClick={() => void openSavedTopic(pickRandomTopic(currentTopicSlug).slug, 'random')}
+                  >
+                    Random rabbit hole
+                  </button>
+                </div>
+                {recentMaps.length > 0 && (
+                  <div className="landing-examples" role="group" aria-label="Recent maps">
+                    <span className="eyebrow">Pick up where you left off</span>
+                    {recentMaps.map((recent) => (
+                      <button key={recent.title} type="button" className="btn btn-sm btn-ghost" disabled={savedLoading} onClick={() => openRecent(recent.title)}>
+                        {recent.title}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                <p className="landing-note">
+                  Curated topics open instantly from saved maps. Search any article to crawl Wikipedia live.
+                </p>
                 <section className="landing-section" aria-labelledby="popular-explorations-heading">
                   <p className="eyebrow">Curated starting points</p>
                   <h2 id="popular-explorations-heading">Popular explorations</h2>

@@ -322,7 +322,7 @@ function NodeDetailPanel({
         {/* Metrics */}
         <div className="metric-grid">
           <MetricCard label="PageRank" value={node.pagerank.toFixed(4)} isNumber />
-          <MetricCard label="Cluster" value={community?.label?.slice(0, 18) || 'Unclustered'} />
+          <MetricCard label="Cluster" value={community?.label || 'Unclustered'} />
         </div>
 
         {pathSelection && (

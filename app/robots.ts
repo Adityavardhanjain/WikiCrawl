@@ -6,6 +6,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
+      // API routes and per-user shared maps are not useful search results.
+      disallow: ['/api/', '/g/'],
     },
     sitemap: `${SITE_ORIGIN}/sitemap.xml`,
   };

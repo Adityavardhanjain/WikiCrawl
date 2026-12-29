@@ -5,7 +5,7 @@ import { SITE_ORIGIN } from '@/lib/site';
 describe('robots.txt', () => {
   it('allows public discovery pages and points to the configured sitemap', () => {
     const value = robots();
-    expect(value.rules).toEqual({ userAgent: '*', allow: '/' });
+    expect(value.rules).toEqual({ userAgent: '*', allow: '/', disallow: ['/api/', '/g/'] });
     expect(value.sitemap).toBe(`${SITE_ORIGIN}/sitemap.xml`);
   });
 });

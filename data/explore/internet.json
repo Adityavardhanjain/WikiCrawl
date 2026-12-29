@@ -1,0 +1,375 @@
+{
+  "schemaVersion": 1,
+  "seedTitle": "Internet",
+  "seedId": "Internet",
+  "nodes": [
+    {
+      "id": "Bangkok",
+      "title": "Bangkok",
+      "url": "https://en.wikipedia.org/wiki/Bangkok",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.05742640952283791,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Chicago",
+      "title": "Chicago",
+      "url": "https://en.wikipedia.org/wiki/Chicago",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.05742640952283791,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Child pornography",
+      "title": "Child pornography",
+      "url": "https://en.wikipedia.org/wiki/Child_pornography",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.040299245988862004,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Claude Shannon",
+      "title": "Claude Shannon",
+      "url": "https://en.wikipedia.org/wiki/Claude_Shannon",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.040299245988862004,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "English Wikipedia",
+      "title": "English Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/English_Wikipedia",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.040299245988862004,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Firefox",
+      "title": "Firefox",
+      "url": "https://en.wikipedia.org/wiki/Firefox",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.040299245988862004,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Hedy Lamarr",
+      "title": "Hedy Lamarr",
+      "url": "https://en.wikipedia.org/wiki/Hedy_Lamarr",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.040299245988862004,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "HTTP",
+      "title": "HTTP",
+      "url": "https://en.wikipedia.org/wiki/HTTP",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.040299245988862004,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Internet",
+      "title": "Internet",
+      "url": "https://en.wikipedia.org/wiki/Internet",
+      "depth": 0,
+      "inDegree": 0,
+      "outDegree": 23,
+      "pagerank": 0.03886301518822115,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Los Angeles",
+      "title": "Los Angeles",
+      "url": "https://en.wikipedia.org/wiki/Los_Angeles",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 2,
+      "pagerank": 0.040299245988862004,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Microsoft",
+      "title": "Microsoft",
+      "url": "https://en.wikipedia.org/wiki/Microsoft",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.040299245988862004,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Netflix",
+      "title": "Netflix",
+      "url": "https://en.wikipedia.org/wiki/Netflix",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.040299245988862004,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Network Time Protocol",
+      "title": "Network Time Protocol",
+      "url": "https://en.wikipedia.org/wiki/Network_Time_Protocol",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.040299245988862004,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "New York City",
+      "title": "New York City",
+      "url": "https://en.wikipedia.org/wiki/New_York_City",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.040299245988862004,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Pornhub",
+      "title": "Pornhub",
+      "url": "https://en.wikipedia.org/wiki/Pornhub",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.040299245988862004,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Pornographic film",
+      "title": "Pornographic film",
+      "url": "https://en.wikipedia.org/wiki/Pornographic_film",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.040299245988862004,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Pornography",
+      "title": "Pornography",
+      "url": "https://en.wikipedia.org/wiki/Pornography",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.040299245988862004,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Stanford University",
+      "title": "Stanford University",
+      "url": "https://en.wikipedia.org/wiki/Stanford_University",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.040299245988862004,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "TikTok",
+      "title": "TikTok",
+      "url": "https://en.wikipedia.org/wiki/TikTok",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.040299245988862004,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Tim Berners-Lee",
+      "title": "Tim Berners-Lee",
+      "url": "https://en.wikipedia.org/wiki/Tim_Berners-Lee",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.040299245988862004,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "World Wide Web",
+      "title": "World Wide Web",
+      "url": "https://en.wikipedia.org/wiki/World_Wide_Web",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.040299245988862004,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "XHamster",
+      "title": "XHamster",
+      "url": "https://en.wikipedia.org/wiki/XHamster",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.040299245988862004,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "XVideos",
+      "title": "XVideos",
+      "url": "https://en.wikipedia.org/wiki/XVideos",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.040299245988862004,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "YouTube",
+      "title": "YouTube",
+      "url": "https://en.wikipedia.org/wiki/YouTube",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.040299245988862004,
+      "betweenness": 0,
+      "communityId": 0
+    }
+  ],
+  "edges": [
+    {
+      "source": "Internet",
+      "target": "Bangkok"
+    },
+    {
+      "source": "Internet",
+      "target": "Chicago"
+    },
+    {
+      "source": "Internet",
+      "target": "Child pornography"
+    },
+    {
+      "source": "Internet",
+      "target": "Claude Shannon"
+    },
+    {
+      "source": "Internet",
+      "target": "English Wikipedia"
+    },
+    {
+      "source": "Internet",
+      "target": "Firefox"
+    },
+    {
+      "source": "Internet",
+      "target": "Hedy Lamarr"
+    },
+    {
+      "source": "Internet",
+      "target": "HTTP"
+    },
+    {
+      "source": "Internet",
+      "target": "Los Angeles"
+    },
+    {
+      "source": "Internet",
+      "target": "Microsoft"
+    },
+    {
+      "source": "Internet",
+      "target": "Netflix"
+    },
+    {
+      "source": "Internet",
+      "target": "Network Time Protocol"
+    },
+    {
+      "source": "Internet",
+      "target": "New York City"
+    },
+    {
+      "source": "Internet",
+      "target": "Pornhub"
+    },
+    {
+      "source": "Internet",
+      "target": "Pornographic film"
+    },
+    {
+      "source": "Internet",
+      "target": "Pornography"
+    },
+    {
+      "source": "Internet",
+      "target": "Stanford University"
+    },
+    {
+      "source": "Internet",
+      "target": "TikTok"
+    },
+    {
+      "source": "Internet",
+      "target": "Tim Berners-Lee"
+    },
+    {
+      "source": "Internet",
+      "target": "World Wide Web"
+    },
+    {
+      "source": "Internet",
+      "target": "XHamster"
+    },
+    {
+      "source": "Internet",
+      "target": "XVideos"
+    },
+    {
+      "source": "Internet",
+      "target": "YouTube"
+    },
+    {
+      "source": "Los Angeles",
+      "target": "Bangkok"
+    },
+    {
+      "source": "Los Angeles",
+      "target": "Chicago"
+    }
+  ],
+  "partial": false,
+  "failedTitles": []
+}

@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 1,
+  "seedTitle": "Democracy",
+  "seedId": "Democracy",
+  "nodes": [
+    {
+      "id": "Abraham Lincoln",
+      "title": "Abraham Lincoln",
+      "url": "https://en.wikipedia.org/wiki/Abraham_Lincoln",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03901188890587056,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Afghanistan",
+      "title": "Afghanistan",
+      "url": "https://en.wikipedia.org/wiki/Afghanistan",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 2,
+      "pagerank": 0.04453855490537052,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Austria",
+      "title": "Austria",
+      "url": "https://en.wikipedia.org/wiki/Austria",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.04453855490537052,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Austria-Hungary",
+      "title": "Austria-Hungary",
+      "url": "https://en.wikipedia.org/wiki/Austria-Hungary",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03901188890587056,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Brazil",
+      "title": "Brazil",
+      "url": "https://en.wikipedia.org/wiki/Brazil",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03901188890587056,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Burkina Faso",
+      "title": "Burkina Faso",
+      "url": "https://en.wikipedia.org/wiki/Burkina_Faso",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 6,
+      "pagerank": 0.03901188890587056,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "California",
+      "title": "California",
+      "url": "https://en.wikipedia.org/wiki/California",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03901188890587056,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "China",
+      "title": "China",
+      "url": "https://en.wikipedia.org/wiki/China",
+      "depth": 1,
+      "inDegree": 3,
+      "outDegree": 0,
+      "pagerank": 0.06346743827572955,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Cuba",
+      "title": "Cuba",
+      "url": "https://en.wikipedia.org/wiki/Cuba",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.04453855490537052,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Democracy",
+      "title": "Democracy",
+      "url": "https://en.wikipedia.org/wiki/Democracy",
+      "depth": 0,
+      "inDegree": 0,
+      "outDegree": 22,
+      "pagerank": 0.03756068533613012,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Egypt",
+      "title": "Egypt",
+      "url": "https://en.wikipedia.org/wiki/Egypt",
+      "depth": 1,
+      "inDegree": 3,
+      "outDegree": 0,
+      "pagerank": 0.06346743827572955,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Greece",
+      "title": "Greece",
+      "url": "https://en.wikipedia.org/wiki/Greece",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.04453855490537052,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "House of Lords",
+      "title": "House of Lords",
+      "url": "https://en.wikipedia.org/wiki/House_of_Lords",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03901188890587056,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Internet",
+      "title": "Internet",
+      "url": "https://en.wikipedia.org/wiki/Internet",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 1,
+      "pagerank": 0.03901188890587056,
+      "betweenness": 0,
+      "communityId": 2
+    },
+    {
+      "id": "Isaac Newton",
+      "title": "Isaac Newton",
+      "url": "https://en.wikipedia.org/wiki/Isaac_Newton",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03901188890587056,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "London",
+      "title": "London",
+      "url": "https://en.wikipedia.org/wiki/London",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.07217188490287033,
+      "betweenness": 0,
+      "communityId": 2
+    },
+    {
+      "id": "Rodrigo Duterte",
+      "title": "Rodrigo Duterte",
+      "url": "https://en.wikipedia.org/wiki/Rodrigo_Duterte",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03901188890587056,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Roman Empire",
+      "title": "Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Roman_Empire",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03901188890587056,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Spain",
+      "title": "Spain",
+      "url": "https://en.wikipedia.org/wiki/Spain",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03901188890587056,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Spanish Civil War",
+      "title": "Spanish Civil War",
+      "url": "https://en.wikipedia.org/wiki/Spanish_Civil_War",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03901188890587056,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Switzerland",
+      "title": "Switzerland",
+      "url": "https://en.wikipedia.org/wiki/Switzerland",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03901188890587056,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Thomas Jefferson",
+      "title": "Thomas Jefferson",
+      "url": "https://en.wikipedia.org/wiki/Thomas_Jefferson",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03901188890587056,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Vladimir Lenin",
+      "title": "Vladimir Lenin",
+      "url": "https://en.wikipedia.org/wiki/Vladimir_Lenin",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03901188890587056,
+      "betweenness": 0,
+      "communityId": 0
+    }
+  ],
+  "edges": [
+    {
+      "source": "Afghanistan",
+      "target": "China"
+    },
+    {
+      "source": "Afghanistan",
+      "target": "Egypt"
+    },
+    {
+      "source": "Burkina Faso",
+      "target": "Afghanistan"
+    },
+    {
+      "source": "Burkina Faso",
+      "target": "Austria"
+    },
+    {
+      "source": "Burkina Faso",
+      "target": "China"
+    },
+    {
+      "source": "Burkina Faso",
+      "target": "Cuba"
+    },
+    {
+      "source": "Burkina Faso",
+      "target": "Egypt"
+    },
+    {
+      "source": "Burkina Faso",
+      "target": "Greece"
+    },
+    {
+      "source": "Democracy",
+      "target": "Abraham Lincoln"
+    },
+    {
+      "source": "Democracy",
+      "target": "Afghanistan"
+    },
+    {
+      "source": "Democracy",
+      "target": "Austria"
+    },
+    {
+      "source": "Democracy",
+      "target": "Austria-Hungary"
+    },
+    {
+      "source": "Democracy",
+      "target": "Brazil"
+    },
+    {
+      "source": "Democracy",
+      "target": "Burkina Faso"
+    },
+    {
+      "source": "Democracy",
+      "target": "California"
+    },
+    {
+      "source": "Democracy",
+      "target": "China"
+    },
+    {
+      "source": "Democracy",
+      "target": "Cuba"
+    },
+    {
+      "source": "Democracy",
+      "target": "Egypt"
+    },
+    {
+      "source": "Democracy",
+      "target": "Greece"
+    },
+    {
+      "source": "Democracy",
+      "target": "House of Lords"
+    },
+    {
+      "source": "Democracy",
+      "target": "Internet"
+    },
+    {
+      "source": "Democracy",
+      "target": "Isaac Newton"
+    },
+    {
+      "source": "Democracy",
+      "target": "London"
+    },
+    {
+      "source": "Democracy",
+      "target": "Rodrigo Duterte"
+    },
+    {
+      "source": "Democracy",
+      "target": "Roman Empire"
+    },
+    {
+      "source": "Democracy",
+      "target": "Spain"
+    },
+    {
+      "source": "Democracy",
+      "target": "Spanish Civil War"
+    },
+    {
+      "source": "Democracy",
+      "target": "Switzerland"
+    },
+    {
+      "source": "Democracy",
+      "target": "Thomas Jefferson"
+    },
+    {
+      "source": "Democracy",
+      "target": "Vladimir Lenin"
+    },
+    {
+      "source": "Internet",
+      "target": "London"
+    }
+  ],
+  "partial": false,
+  "failedTitles": []
+}

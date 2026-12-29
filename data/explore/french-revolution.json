@@ -1,0 +1,379 @@
+{
+  "schemaVersion": 1,
+  "seedTitle": "French Revolution",
+  "seedId": "French Revolution",
+  "nodes": [
+    {
+      "id": "Battle of Waterloo",
+      "title": "Battle of Waterloo",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Benjamin Franklin",
+      "title": "Benjamin Franklin",
+      "url": "https://en.wikipedia.org/wiki/Benjamin_Franklin",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.07212705431172277,
+      "betweenness": 0,
+      "communityId": 2
+    },
+    {
+      "id": "Charlemagne",
+      "title": "Charlemagne",
+      "url": "https://en.wikipedia.org/wiki/Charlemagne",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 2,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Crusades",
+      "title": "Crusades",
+      "url": "https://en.wikipedia.org/wiki/Crusades",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.05555729733508556,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "French Revolution",
+      "title": "French Revolution",
+      "url": "https://en.wikipedia.org/wiki/French_Revolution",
+      "depth": 0,
+      "inDegree": 1,
+      "outDegree": 23,
+      "pagerank": 0.053577300825776275,
+      "betweenness": 0.04150197628458498,
+      "communityId": 0
+    },
+    {
+      "id": "Hundred Years' War",
+      "title": "Hundred Years' War",
+      "url": "https://en.wikipedia.org/wiki/Hundred_Years'_War",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Immanuel Kant",
+      "title": "Immanuel Kant",
+      "url": "https://en.wikipedia.org/wiki/Immanuel_Kant",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 1,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 2
+    },
+    {
+      "id": "Karl Marx",
+      "title": "Karl Marx",
+      "url": "https://en.wikipedia.org/wiki/Karl_Marx",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Louis XIV",
+      "title": "Louis XIV",
+      "url": "https://en.wikipedia.org/wiki/Louis_XIV",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Louis XVI",
+      "title": "Louis XVI",
+      "url": "https://en.wikipedia.org/wiki/Louis_XVI",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Middle Ages",
+      "title": "Middle Ages",
+      "url": "https://en.wikipedia.org/wiki/Middle_Ages",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Niccolò Machiavelli",
+      "title": "Niccolò Machiavelli",
+      "url": "https://en.wikipedia.org/wiki/Niccol%C3%B2_Machiavelli",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Pope Benedict XVI",
+      "title": "Pope Benedict XVI",
+      "url": "https://en.wikipedia.org/wiki/Pope_Benedict_XVI",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Pope Francis",
+      "title": "Pope Francis",
+      "url": "https://en.wikipedia.org/wiki/Pope_Francis",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Pope John Paul II",
+      "title": "Pope John Paul II",
+      "url": "https://en.wikipedia.org/wiki/Pope_John_Paul_II",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Pope Leo XIV",
+      "title": "Pope Leo XIV",
+      "url": "https://en.wikipedia.org/wiki/Pope_Leo_XIV",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Roman Empire",
+      "title": "Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Roman_Empire",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Russian Empire",
+      "title": "Russian Empire",
+      "url": "https://en.wikipedia.org/wiki/Russian_Empire",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Spain",
+      "title": "Spain",
+      "url": "https://en.wikipedia.org/wiki/Spain",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Spanish Civil War",
+      "title": "Spanish Civil War",
+      "url": "https://en.wikipedia.org/wiki/Spanish_Civil_War",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Thirty Years' War",
+      "title": "Thirty Years' War",
+      "url": "https://en.wikipedia.org/wiki/Thirty_Years'_War",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Thomas Aquinas",
+      "title": "Thomas Aquinas",
+      "url": "https://en.wikipedia.org/wiki/Thomas_Aquinas",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Thomas Jefferson",
+      "title": "Thomas Jefferson",
+      "url": "https://en.wikipedia.org/wiki/Thomas_Jefferson",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Vladimir Lenin",
+      "title": "Vladimir Lenin",
+      "url": "https://en.wikipedia.org/wiki/Vladimir_Lenin",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 0
+    }
+  ],
+  "edges": [
+    {
+      "source": "Charlemagne",
+      "target": "Crusades"
+    },
+    {
+      "source": "Charlemagne",
+      "target": "French Revolution"
+    },
+    {
+      "source": "French Revolution",
+      "target": "Battle of Waterloo"
+    },
+    {
+      "source": "French Revolution",
+      "target": "Benjamin Franklin"
+    },
+    {
+      "source": "French Revolution",
+      "target": "Charlemagne"
+    },
+    {
+      "source": "French Revolution",
+      "target": "Crusades"
+    },
+    {
+      "source": "French Revolution",
+      "target": "Hundred Years' War"
+    },
+    {
+      "source": "French Revolution",
+      "target": "Immanuel Kant"
+    },
+    {
+      "source": "French Revolution",
+      "target": "Karl Marx"
+    },
+    {
+      "source": "French Revolution",
+      "target": "Louis XIV"
+    },
+    {
+      "source": "French Revolution",
+      "target": "Louis XVI"
+    },
+    {
+      "source": "French Revolution",
+      "target": "Middle Ages"
+    },
+    {
+      "source": "French Revolution",
+      "target": "Niccolò Machiavelli"
+    },
+    {
+      "source": "French Revolution",
+      "target": "Pope Benedict XVI"
+    },
+    {
+      "source": "French Revolution",
+      "target": "Pope Francis"
+    },
+    {
+      "source": "French Revolution",
+      "target": "Pope John Paul II"
+    },
+    {
+      "source": "French Revolution",
+      "target": "Pope Leo XIV"
+    },
+    {
+      "source": "French Revolution",
+      "target": "Roman Empire"
+    },
+    {
+      "source": "French Revolution",
+      "target": "Russian Empire"
+    },
+    {
+      "source": "French Revolution",
+      "target": "Spain"
+    },
+    {
+      "source": "French Revolution",
+      "target": "Spanish Civil War"
+    },
+    {
+      "source": "French Revolution",
+      "target": "Thirty Years' War"
+    },
+    {
+      "source": "French Revolution",
+      "target": "Thomas Aquinas"
+    },
+    {
+      "source": "French Revolution",
+      "target": "Thomas Jefferson"
+    },
+    {
+      "source": "French Revolution",
+      "target": "Vladimir Lenin"
+    },
+    {
+      "source": "Immanuel Kant",
+      "target": "Benjamin Franklin"
+    }
+  ],
+  "partial": false,
+  "failedTitles": []
+}

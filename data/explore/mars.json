@@ -1,0 +1,357 @@
+{
+  "schemaVersion": 1,
+  "seedTitle": "Mars",
+  "seedId": "Mars",
+  "nodes": [
+    {
+      "id": "2001 Mars Odyssey",
+      "title": "2001 Mars Odyssey",
+      "url": "https://en.wikipedia.org/wiki/2001_Mars_Odyssey",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04079785504756417,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Ancient Egypt",
+      "title": "Ancient Egypt",
+      "url": "https://en.wikipedia.org/wiki/Ancient_Egypt",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 2,
+      "pagerank": 0.04079785504756417,
+      "betweenness": 0,
+      "communityId": 2
+    },
+    {
+      "id": "Ancient Greece",
+      "title": "Ancient Greece",
+      "url": "https://en.wikipedia.org/wiki/Ancient_Greece",
+      "depth": 1,
+      "inDegree": 3,
+      "outDegree": 0,
+      "pagerank": 0.07547595006123992,
+      "betweenness": 0,
+      "communityId": 2
+    },
+    {
+      "id": "Ancient Rome",
+      "title": "Ancient Rome",
+      "url": "https://en.wikipedia.org/wiki/Ancient_Rome",
+      "depth": 1,
+      "inDegree": 3,
+      "outDegree": 0,
+      "pagerank": 0.07547595006123992,
+      "betweenness": 0,
+      "communityId": 2
+    },
+    {
+      "id": "Carl Sagan",
+      "title": "Carl Sagan",
+      "url": "https://en.wikipedia.org/wiki/Carl_Sagan",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.07547595006123992,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "East Asia",
+      "title": "East Asia",
+      "url": "https://en.wikipedia.org/wiki/East_Asia",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04079785504756417,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "H. G. Wells",
+      "title": "H. G. Wells",
+      "url": "https://en.wikipedia.org/wiki/H._G._Wells",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 1,
+      "pagerank": 0.04079785504756417,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Horus",
+      "title": "Horus",
+      "url": "https://en.wikipedia.org/wiki/Horus",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04079785504756417,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "India",
+      "title": "India",
+      "url": "https://en.wikipedia.org/wiki/India",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04079785504756417,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Iron",
+      "title": "Iron",
+      "url": "https://en.wikipedia.org/wiki/Iron",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 2,
+      "pagerank": 0.04079785504756417,
+      "betweenness": 0,
+      "communityId": 2
+    },
+    {
+      "id": "Mars",
+      "title": "Mars",
+      "url": "https://en.wikipedia.org/wiki/Mars",
+      "depth": 0,
+      "inDegree": 0,
+      "outDegree": 21,
+      "pagerank": 0.039210758960125394,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Mercury (planet)",
+      "title": "Mercury (planet)",
+      "url": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04079785504756417,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Milky Way",
+      "title": "Milky Way",
+      "url": "https://en.wikipedia.org/wiki/Milky_Way",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04079785504756417,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Neptune",
+      "title": "Neptune",
+      "url": "https://en.wikipedia.org/wiki/Neptune",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04079785504756417,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Oxygen",
+      "title": "Oxygen",
+      "url": "https://en.wikipedia.org/wiki/Oxygen",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04079785504756417,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Plate tectonics",
+      "title": "Plate tectonics",
+      "url": "https://en.wikipedia.org/wiki/Plate_tectonics",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04079785504756417,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Pluto",
+      "title": "Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04079785504756417,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Public domain",
+      "title": "Public domain",
+      "url": "https://en.wikipedia.org/wiki/Public_domain",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04079785504756417,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Universe",
+      "title": "Universe",
+      "url": "https://en.wikipedia.org/wiki/Universe",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04079785504756417,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Uranus",
+      "title": "Uranus",
+      "url": "https://en.wikipedia.org/wiki/Uranus",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04079785504756417,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Venus",
+      "title": "Venus",
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04079785504756417,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "X (social network)",
+      "title": "X (social network)",
+      "url": "https://en.wikipedia.org/wiki/X_(social_network)",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04079785504756417,
+      "betweenness": 0,
+      "communityId": 0
+    }
+  ],
+  "edges": [
+    {
+      "source": "Ancient Egypt",
+      "target": "Ancient Greece"
+    },
+    {
+      "source": "Ancient Egypt",
+      "target": "Ancient Rome"
+    },
+    {
+      "source": "H. G. Wells",
+      "target": "Carl Sagan"
+    },
+    {
+      "source": "Iron",
+      "target": "Ancient Greece"
+    },
+    {
+      "source": "Iron",
+      "target": "Ancient Rome"
+    },
+    {
+      "source": "Mars",
+      "target": "2001 Mars Odyssey"
+    },
+    {
+      "source": "Mars",
+      "target": "Ancient Egypt"
+    },
+    {
+      "source": "Mars",
+      "target": "Ancient Greece"
+    },
+    {
+      "source": "Mars",
+      "target": "Ancient Rome"
+    },
+    {
+      "source": "Mars",
+      "target": "Carl Sagan"
+    },
+    {
+      "source": "Mars",
+      "target": "East Asia"
+    },
+    {
+      "source": "Mars",
+      "target": "H. G. Wells"
+    },
+    {
+      "source": "Mars",
+      "target": "Horus"
+    },
+    {
+      "source": "Mars",
+      "target": "India"
+    },
+    {
+      "source": "Mars",
+      "target": "Iron"
+    },
+    {
+      "source": "Mars",
+      "target": "Mercury (planet)"
+    },
+    {
+      "source": "Mars",
+      "target": "Milky Way"
+    },
+    {
+      "source": "Mars",
+      "target": "Neptune"
+    },
+    {
+      "source": "Mars",
+      "target": "Oxygen"
+    },
+    {
+      "source": "Mars",
+      "target": "Plate tectonics"
+    },
+    {
+      "source": "Mars",
+      "target": "Pluto"
+    },
+    {
+      "source": "Mars",
+      "target": "Public domain"
+    },
+    {
+      "source": "Mars",
+      "target": "Universe"
+    },
+    {
+      "source": "Mars",
+      "target": "Uranus"
+    },
+    {
+      "source": "Mars",
+      "target": "Venus"
+    },
+    {
+      "source": "Mars",
+      "target": "X (social network)"
+    }
+  ],
+  "partial": false,
+  "failedTitles": []
+}

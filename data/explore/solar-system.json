@@ -1,0 +1,360 @@
+{
+  "schemaVersion": 1,
+  "seedTitle": "Solar System",
+  "seedId": "Solar System",
+  "nodes": [
+    {
+      "id": "Aurora",
+      "title": "Aurora",
+      "url": "https://en.wikipedia.org/wiki/Aurora",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04199422108438828,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Carl Sagan",
+      "title": "Carl Sagan",
+      "url": "https://en.wikipedia.org/wiki/Carl_Sagan",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04199422108438828,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Galileo Galilei",
+      "title": "Galileo Galilei",
+      "url": "https://en.wikipedia.org/wiki/Galileo_Galilei",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04199422108438828,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Halley's Comet",
+      "title": "Halley's Comet",
+      "url": "https://en.wikipedia.org/wiki/Halley's_Comet",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04199422108438828,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Hubble Space Telescope",
+      "title": "Hubble Space Telescope",
+      "url": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.059841745888038395,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Hydrogen",
+      "title": "Hydrogen",
+      "url": "https://en.wikipedia.org/wiki/Hydrogen",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 2,
+      "pagerank": 0.04199422108438828,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "John Locke",
+      "title": "John Locke",
+      "url": "https://en.wikipedia.org/wiki/John_Locke",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04199422108438828,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Jupiter",
+      "title": "Jupiter",
+      "url": "https://en.wikipedia.org/wiki/Jupiter",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.059841745888038395,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Mercury (planet)",
+      "title": "Mercury (planet)",
+      "url": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04199422108438828,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Milky Way",
+      "title": "Milky Way",
+      "url": "https://en.wikipedia.org/wiki/Milky_Way",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04199422108438828,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Neptune",
+      "title": "Neptune",
+      "url": "https://en.wikipedia.org/wiki/Neptune",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04199422108438828,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Newton's laws of motion",
+      "title": "Newton's laws of motion",
+      "url": "https://en.wikipedia.org/wiki/Newton's_laws_of_motion",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04199422108438828,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Nicolaus Copernicus",
+      "title": "Nicolaus Copernicus",
+      "url": "https://en.wikipedia.org/wiki/Nicolaus_Copernicus",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04199422108438828,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Pluto",
+      "title": "Pluto",
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04199422108438828,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Proxima Centauri",
+      "title": "Proxima Centauri",
+      "url": "https://en.wikipedia.org/wiki/Proxima_Centauri",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04199422108438828,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Public domain",
+      "title": "Public domain",
+      "url": "https://en.wikipedia.org/wiki/Public_domain",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04199422108438828,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Renaissance",
+      "title": "Renaissance",
+      "url": "https://en.wikipedia.org/wiki/Renaissance",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04199422108438828,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Richard Feynman",
+      "title": "Richard Feynman",
+      "url": "https://en.wikipedia.org/wiki/Richard_Feynman",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04199422108438828,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Solar System",
+      "title": "Solar System",
+      "url": "https://en.wikipedia.org/wiki/Solar_System",
+      "depth": 0,
+      "inDegree": 0,
+      "outDegree": 22,
+      "pagerank": 0.04043208653615707,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Stanford University",
+      "title": "Stanford University",
+      "url": "https://en.wikipedia.org/wiki/Stanford_University",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04199422108438828,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Universe",
+      "title": "Universe",
+      "url": "https://en.wikipedia.org/wiki/Universe",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04199422108438828,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Uranus",
+      "title": "Uranus",
+      "url": "https://en.wikipedia.org/wiki/Uranus",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04199422108438828,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Venus",
+      "title": "Venus",
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04199422108438828,
+      "betweenness": 0,
+      "communityId": 0
+    }
+  ],
+  "edges": [
+    {
+      "source": "Hydrogen",
+      "target": "Hubble Space Telescope"
+    },
+    {
+      "source": "Hydrogen",
+      "target": "Jupiter"
+    },
+    {
+      "source": "Solar System",
+      "target": "Aurora"
+    },
+    {
+      "source": "Solar System",
+      "target": "Carl Sagan"
+    },
+    {
+      "source": "Solar System",
+      "target": "Galileo Galilei"
+    },
+    {
+      "source": "Solar System",
+      "target": "Halley's Comet"
+    },
+    {
+      "source": "Solar System",
+      "target": "Hubble Space Telescope"
+    },
+    {
+      "source": "Solar System",
+      "target": "Hydrogen"
+    },
+    {
+      "source": "Solar System",
+      "target": "John Locke"
+    },
+    {
+      "source": "Solar System",
+      "target": "Jupiter"
+    },
+    {
+      "source": "Solar System",
+      "target": "Mercury (planet)"
+    },
+    {
+      "source": "Solar System",
+      "target": "Milky Way"
+    },
+    {
+      "source": "Solar System",
+      "target": "Neptune"
+    },
+    {
+      "source": "Solar System",
+      "target": "Newton's laws of motion"
+    },
+    {
+      "source": "Solar System",
+      "target": "Nicolaus Copernicus"
+    },
+    {
+      "source": "Solar System",
+      "target": "Pluto"
+    },
+    {
+      "source": "Solar System",
+      "target": "Proxima Centauri"
+    },
+    {
+      "source": "Solar System",
+      "target": "Public domain"
+    },
+    {
+      "source": "Solar System",
+      "target": "Renaissance"
+    },
+    {
+      "source": "Solar System",
+      "target": "Richard Feynman"
+    },
+    {
+      "source": "Solar System",
+      "target": "Stanford University"
+    },
+    {
+      "source": "Solar System",
+      "target": "Universe"
+    },
+    {
+      "source": "Solar System",
+      "target": "Uranus"
+    },
+    {
+      "source": "Solar System",
+      "target": "Venus"
+    }
+  ],
+  "partial": false,
+  "failedTitles": []
+}

@@ -151,6 +151,11 @@ function Sidebar({ data, onNodeSelect, onCommunitySelect, focusedNode, focusedCo
               placeholder="Search this graph"
               className="atlas-filter"
             />
+            <p className="metric-caption">
+              {activeTab === 'bridges'
+                ? 'Bridge score: how often a page sits on the shortest routes between other pages.'
+                : 'PageRank: how strongly the rest of this map points to a page.'}
+            </p>
             <div className="space-y-1">
               {filterNodes.map((node, index) => {
                 const value = activeTab === 'bridges' ? node.betweenness : node.pagerank;

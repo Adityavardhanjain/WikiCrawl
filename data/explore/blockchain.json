@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "seedTitle": "Blockchain",
+  "seedId": "Blockchain",
+  "nodes": [
+    {
+      "id": "2008 financial crisis",
+      "title": "2008 financial crisis",
+      "url": "https://en.wikipedia.org/wiki/2008_financial_crisis",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.044199674014399816,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Accenture",
+      "title": "Accenture",
+      "url": "https://en.wikipedia.org/wiki/Accenture",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.044199674014399816,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Adam Back",
+      "title": "Adam Back",
+      "url": "https://en.wikipedia.org/wiki/Adam_Back",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.044199674014399816,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Blockchain",
+      "title": "Blockchain",
+      "url": "https://en.wikipedia.org/wiki/Blockchain",
+      "depth": 0,
+      "inDegree": 1,
+      "outDegree": 20,
+      "pagerank": 0.07843643145180179,
+      "betweenness": 0.049999999999999996,
+      "communityId": 0
+    },
+    {
+      "id": "Harvard University",
+      "title": "Harvard University",
+      "url": "https://en.wikipedia.org/wiki/Harvard_University",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.044199674014399816,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Internet",
+      "title": "Internet",
+      "url": "https://en.wikipedia.org/wiki/Internet",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.08176976227460134,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "JPMorgan Chase",
+      "title": "JPMorgan Chase",
+      "url": "https://en.wikipedia.org/wiki/JPMorgan_Chase",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.044199674014399816,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Massachusetts Institute of Technology",
+      "title": "Massachusetts Institute of Technology",
+      "url": "https://en.wikipedia.org/wiki/Massachusetts_Institute_of_Technology",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.044199674014399816,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Mathematics",
+      "title": "Mathematics",
+      "url": "https://en.wikipedia.org/wiki/Mathematics",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 1,
+      "pagerank": 0.044199674014399816,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Mercedes-Benz",
+      "title": "Mercedes-Benz",
+      "url": "https://en.wikipedia.org/wiki/Mercedes-Benz",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.044199674014399816,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Philosophy",
+      "title": "Philosophy",
+      "url": "https://en.wikipedia.org/wiki/Philosophy",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.044199674014399816,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Proof of work",
+      "title": "Proof of work",
+      "url": "https://en.wikipedia.org/wiki/Proof_of_work",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.044199674014399816,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "QR code",
+      "title": "QR code",
+      "url": "https://en.wikipedia.org/wiki/QR_code",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.044199674014399816,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Ross Ulbricht",
+      "title": "Ross Ulbricht",
+      "url": "https://en.wikipedia.org/wiki/Ross_Ulbricht",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.044199674014399816,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Satoshi Nakamoto",
+      "title": "Satoshi Nakamoto",
+      "url": "https://en.wikipedia.org/wiki/Satoshi_Nakamoto",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.044199674014399816,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Top-level domain",
+      "title": "Top-level domain",
+      "url": "https://en.wikipedia.org/wiki/Top-level_domain",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.044199674014399816,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "United States dollar",
+      "title": "United States dollar",
+      "url": "https://en.wikipedia.org/wiki/United_States_dollar",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.044199674014399816,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "University of California, Berkeley",
+      "title": "University of California, Berkeley",
+      "url": "https://en.wikipedia.org/wiki/University_of_California%2C_Berkeley",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 1,
+      "pagerank": 0.044199674014399816,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "University of Cambridge",
+      "title": "University of Cambridge",
+      "url": "https://en.wikipedia.org/wiki/University_of_Cambridge",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.044199674014399816,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Valve Corporation",
+      "title": "Valve Corporation",
+      "url": "https://en.wikipedia.org/wiki/Valve_Corporation",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.044199674014399816,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Walmart",
+      "title": "Walmart",
+      "url": "https://en.wikipedia.org/wiki/Walmart",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.044199674014399816,
+      "betweenness": 0,
+      "communityId": 0
+    }
+  ],
+  "edges": [
+    {
+      "source": "Blockchain",
+      "target": "2008 financial crisis"
+    },
+    {
+      "source": "Blockchain",
+      "target": "Accenture"
+    },
+    {
+      "source": "Blockchain",
+      "target": "Adam Back"
+    },
+    {
+      "source": "Blockchain",
+      "target": "Harvard University"
+    },
+    {
+      "source": "Blockchain",
+      "target": "Internet"
+    },
+    {
+      "source": "Blockchain",
+      "target": "JPMorgan Chase"
+    },
+    {
+      "source": "Blockchain",
+      "target": "Massachusetts Institute of Technology"
+    },
+    {
+      "source": "Blockchain",
+      "target": "Mathematics"
+    },
+    {
+      "source": "Blockchain",
+      "target": "Mercedes-Benz"
+    },
+    {
+      "source": "Blockchain",
+      "target": "Philosophy"
+    },
+    {
+      "source": "Blockchain",
+      "target": "Proof of work"
+    },
+    {
+      "source": "Blockchain",
+      "target": "QR code"
+    },
+    {
+      "source": "Blockchain",
+      "target": "Ross Ulbricht"
+    },
+    {
+      "source": "Blockchain",
+      "target": "Satoshi Nakamoto"
+    },
+    {
+      "source": "Blockchain",
+      "target": "Top-level domain"
+    },
+    {
+      "source": "Blockchain",
+      "target": "United States dollar"
+    },
+    {
+      "source": "Blockchain",
+      "target": "University of California, Berkeley"
+    },
+    {
+      "source": "Blockchain",
+      "target": "University of Cambridge"
+    },
+    {
+      "source": "Blockchain",
+      "target": "Valve Corporation"
+    },
+    {
+      "source": "Blockchain",
+      "target": "Walmart"
+    },
+    {
+      "source": "Mathematics",
+      "target": "Internet"
+    },
+    {
+      "source": "University of California, Berkeley",
+      "target": "Blockchain"
+    }
+  ],
+  "partial": false,
+  "failedTitles": []
+}

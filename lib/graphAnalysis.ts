@@ -4,11 +4,13 @@ import louvain from 'graphology-communities-louvain';
 import shortestPath from 'graphology-shortest-path';
 import type { WikiNode, Community, CrawlResult } from '@/types/graph';
 
+// Ordered so the largest communities (which take the first colours) never resemble
+// the coral root node. Warm, coral-like colours come last.
 const COMMUNITY_COLORS = [
-  '#e76f51', '#2a9d8f', '#457b9d', '#f4a261', '#84a59d',
-  '#c06c84', '#6d597a', '#5f8d89', '#d1495b', '#4f6d7a',
-  '#7a9e9f', '#bc6c25', '#386641', '#577590', '#b56576',
-  '#588157', '#7b6d8d', '#3d5a80', '#cb997e', '#52796f',
+  '#2a9d8f', '#457b9d', '#84a59d', '#6d597a', '#588157',
+  '#3d5a80', '#7a9e9f', '#386641', '#577590', '#7b6d8d',
+  '#4f6d7a', '#5f8d89', '#52796f', '#bc6c25', '#cb997e',
+  '#f4a261', '#b56576', '#c06c84', '#d1495b', '#e76f51',
 ];
 
 export interface GraphAnalysisResult {

@@ -1,40 +1,114 @@
+<div align="center">
+
 # WikiCrawl
 
-**Turn Wikipedia into an interactive map of knowledge.**
+**Wikipedia, mapped.** Type any article and watch its links grow into an interactive knowledge graph.
 
-WikiCrawl transforms the links surrounding a Wikipedia article into an interactive, explorable graph. Search for a topic, watch the crawl unfold in real time, and discover how articles connect across Wikipedia.
+[**Try it live**](https://wiki-crawl.vercel.app) · [**Today's rabbit hole**](https://wiki-crawl.vercel.app/?daily=1) · [**Browse 36 topics**](https://wiki-crawl.vercel.app/explore) · [Report a bug](https://github.com/Adityavardhanjain/WikiCrawl/issues)
 
-[**Try WikiCrawl**](https://wiki-crawl.vercel.app) · [Report a Bug](https://github.com/Adityavardhanjain/WikiCrawl/issues) · [View Source](https://github.com/Adityavardhanjain/WikiCrawl)
+[![GitHub stars](https://img.shields.io/github/stars/Adityavardhanjain/WikiCrawl?style=flat&logo=github&label=stars)](https://github.com/Adityavardhanjain/WikiCrawl/stargazers)
+[![CI](https://img.shields.io/github/actions/workflow/status/Adityavardhanjain/WikiCrawl/ci.yml?branch=main&label=CI)](https://github.com/Adityavardhanjain/WikiCrawl/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/github/license/Adityavardhanjain/WikiCrawl)](LICENSE)
+![Next.js 16](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
+![Free to run](https://img.shields.io/badge/hosting-free_tier-brightgreen)
 
-![CI](https://img.shields.io/github/actions/workflow/status/Adityavardhanjain/WikiCrawl/ci.yml?branch=main\&label=CI) ![License](https://img.shields.io/github/license/Adityavardhanjain/WikiCrawl)
+<img src="docs/screenshot-landing.png" alt="WikiCrawl landing page with a live map of today's topic, search, and one-click example topics" width="860">
 
-![WikiCrawl displaying an interactive Wikipedia link graph with community colors, crawl controls, and a page atlas](docs/wikicrawl-preview.png)
+</div>
 
-## Overview
+## Why WikiCrawl?
 
-Wikipedia contains millions of interconnected articles. WikiCrawl makes those connections tangible by turning article links into a graph you can navigate, analyze, and explore.
+Wikipedia is the largest hyperlinked body of knowledge ever written, yet you only ever see it one page at a time. WikiCrawl zooms out. Pick a starting article and it follows the links, groups related pages into clusters, ranks the pages that hold the map together, and lets you click into any connection to read **why** two pages are linked.
 
-Starting from a Wikipedia article, WikiCrawl follows outgoing links up to a configurable depth, constructs a directed graph, and streams results to the browser as the crawl progresses.
+* **Instant to start.** 36 curated topics open from saved maps in under a second, with no waiting on Wikipedia. Search anything else and the crawl streams in live.
+* **More than a pretty picture.** PageRank, bridge pages, community detection, shortest paths, and the actual sentence in the source article that creates each link.
+* **Yours to keep.** Share a short link with a preview image, download a PNG, or export JSON, CSV, or GraphML for your own analysis.
+* **Built to be free to run.** No accounts, no paid APIs, and every optional service falls back gracefully when its free quota runs out.
 
-### Features
+<p align="center">
+  <img src="docs/screenshot-graph.png" alt="An interactive WikiCrawl graph of Quantum mechanics with colour-coded clusters and the Atlas sidebar" width="620">
+  &nbsp;
+  <img src="docs/screenshot-mobile.png" alt="WikiCrawl on a phone" width="190">
+</p>
 
-* **Live crawling:** Watch pages, connections, and crawl progress appear as results arrive.
-* **Configurable exploration:** Choose a starting article, a crawl depth of 1–3 hops, and a page limit between 50 and 500.
-* **Interactive graph visualization:** Navigate the graph with zoom, fit-to-view, reset, and edge-display controls.
-* **Community and depth coloring:** Color nodes by detected community or distance from the starting article.
-* **Page inspection:** Select a node to explore its summary, graph metrics, community assignment, and connected pages.
-* **Relationship context:** Inspect a directed connection on demand to see WikiCrawl's interpretation, whether Wikipedia establishes the link in the lead, article body, or See also section, and the supporting source passage when available.
-* **Clickstream data:** Import a monthly English Wikipedia clickstream file locally and inspect reported navigation counts for directed links in the current graph.
-* **Share and export:** Copy a link containing the completed graph or download a PNG of the current graph view after it finishes arranging.
-* **Incremental expansion:** Crawl outward from a selected page and merge newly discovered pages into the existing graph.
-* **Deeper exploration:** Restart from the original seed with a greater crawl depth and a chosen page limit.
-* **Shortest-path discovery:** Find a shortest route between pages already present in the graph.
+## Try it in ten seconds
 
-Graph metrics and community assignments are calculated over the crawled subgraph, not the entirety of Wikipedia. Although crawl edges preserve link direction, shortest-path search treats connections as undirected.
+| Start here | What you'll see |
+| --- | --- |
+| [Black holes](https://wiki-crawl.vercel.app/?topic=black-holes) | General relativity, gravitational waves, and quantum mechanics meeting at one hub |
+| [Artificial intelligence](https://wiki-crawl.vercel.app/?topic=artificial-intelligence) | How machine learning, robotics, and neuroscience pull on each other |
+| [Cold War](https://wiki-crawl.vercel.app/?topic=cold-war) | Diplomacy, nuclear strategy, and the space race as one connected story |
+| [Silk Road](https://wiki-crawl.vercel.app/?topic=silk-road) | Empires, cities, and trade routes across continents |
+| [A random rabbit hole](https://wiki-crawl.vercel.app/?random=1) | Whatever the dice pick |
 
-To use clickstream data, download an English Wikipedia monthly `clickstream-enwiki` TSV.GZ file from [Wikimedia's clickstream dumps](https://dumps.wikimedia.org/other/clickstream/). Select a page in the graph, open **Clickstream data** in its details, and choose the file. The file is streamed locally in the browser; it is not uploaded or persisted. Inspect a connection to see its reported monthly count. Wikimedia excludes pairs with 10 or fewer observations, so an absent count is not necessarily zero. Only links in the graph at import time are matched; import again after expanding the graph. Gzip support requires a browser with `DecompressionStream`, or the file can be decompressed before importing.
+On mobile you can install WikiCrawl to your home screen (it is a PWA) and get shortcuts for today's topic and a random one.
 
-Once the graph finishes arranging, use the graph's link and download buttons to copy a self-contained snapshot link or save the current graph view as a PNG. Links include the graph, positions and color mode, including expansions, but not locally imported clickstream data or the current selection. They do not rely on server storage. Browsers must support gzip compression streams, and some graphs are too large for a link; in that case, use the screenshot instead. Long links may also be truncated by some messaging services.
+## Features
+
+* **Live streaming crawl:** Choose a depth of 1 to 3 hops and 50 to 500 pages, and watch nodes and links appear as they arrive.
+* **Community and depth colouring:** See clusters of related pages, or distance from your starting article.
+* **Page inspector:** Summary, thumbnail, PageRank, cluster, and every connected page.
+* **Why are these linked?** Open a connection to see whether Wikipedia links it from the lead, the article body, or "See also", with the supporting passage.
+* **Shortest paths:** Shift-click two nodes, or search for a target, to see the route between them.
+* **Expand anywhere:** Crawl outward from any node and merge the result into the map.
+* **Daily and random rabbit holes**, a visit streak, and a "pick up where you left off" list, all stored only in your browser.
+* **Share and export:** Short links with a graph-specific preview card, PNG download, and JSON, CSV, and GraphML exports.
+* **Clickstream overlay:** Import a Wikimedia clickstream file locally to see real navigation counts on links.
+* **Fast and accessible:** Server-sent events, a Web Worker layout, visible focus rings, reduced-motion support, and animations designed to stay above 24 fps.
+
+Graph metrics and communities describe the **crawled sample**, not all of Wikipedia. Crawl edges keep link direction, while shortest-path search treats links as undirected.
+
+<details>
+<summary>Using the clickstream overlay</summary>
+
+Download an English Wikipedia monthly `clickstream-enwiki` TSV.GZ file from [Wikimedia's clickstream dumps](https://dumps.wikimedia.org/other/clickstream/). Select a page in the graph, open **Clickstream data** in its details, and choose the file. It is streamed locally in your browser and never uploaded or stored. Wikimedia omits pairs with 10 or fewer observations, so a missing count is not necessarily zero. Only links in the graph at import time are matched, so import again after expanding.
+
+</details>
+
+## Share links and exports
+
+Once a graph finishes arranging, the share buttons copy a short link such as `/g/AbCdEfGh12` whose preview card shows the actual graph. Short links need a free Supabase table (see [`supabase/migrations`](supabase/migrations/20261229_shared_graphs.sql)). If it is not set up, is paused, or is out of quota, WikiCrawl automatically falls back to a self-contained link that holds the whole graph in the URL, so sharing never breaks. The sidebar exports the current graph as JSON, CSV (nodes and edges), or GraphML for tools like Gephi.
+
+## Tech stack
+
+| Layer | Choice |
+| --- | --- |
+| App | Next.js 16 (App Router), React 18, TypeScript, Tailwind CSS with an OKLCH token system |
+| Graph | [Sigma.js](https://www.sigmajs.org/) (WebGL) and [Graphology](https://graphology.github.io/): ForceAtlas2 layout in a Web Worker, Louvain communities, PageRank, betweenness |
+| Data | MediaWiki Action and REST APIs, with an SQLite cache and in-memory fallback |
+| Streaming | Server-sent events from a bounded, rate-limited crawler |
+| Hosting | Vercel free tier, with optional Supabase (free) for short links and anonymous analytics |
+| Quality | Vitest and Testing Library (200+ tests), ESLint, strict TypeScript, GitHub Actions CI |
+
+## Run it locally
+
+```bash
+git clone https://github.com/Adityavardhanjain/WikiCrawl.git
+cd WikiCrawl
+npm ci
+npm run dev
+```
+
+Open <http://localhost:3000>. Node 22 is recommended. Everything works without any environment variables; see [Configuration](#configuration) for the optional ones.
+
+## Roadmap and good first issues
+
+Ideas that would make WikiCrawl better, all open for contributions:
+
+* A "six degrees" challenge: find the shortest path between any two articles.
+* Compare two topics and highlight what they share.
+* Other Wikipedia languages.
+* An embeddable widget for blogs and classrooms.
+* Larger pre-crawled maps for more curated topics (`npm run generate:explore`).
+
+Have a better idea? [Open an issue](https://github.com/Adityavardhanjain/WikiCrawl/issues).
+
+## Support the project
+
+If WikiCrawl sent you down a good rabbit hole, a **star on GitHub** helps other curious people find it. Sharing a map you liked helps even more.
+
+---
 
 ## Architecture
 
@@ -207,6 +281,7 @@ All environment variables are optional.
 | `WIKI_CONTACT`         | Contact information included in the Wikimedia API user agent           | Not set                                                   |
 | `CRAWL_CONCURRENCY`    | Requested crawler concurrency, capped by the server at 3               | `3`                                                       |
 | `WIKICRAWL_DB_PATH`    | SQLite database location                                               | `./wiki-crawl.db` locally; `/tmp/wiki-crawl.db` on Vercel |
+| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | Optional. Enable short share links (`/g/<id>`) and anonymous crawl analytics. Run the SQL in `supabase/migrations` once. Without them sharing falls back to long links | Not set |
 | `NEXT_PUBLIC_SITE_URL` | Public origin used for canonical metadata, sitemap discovery, and share-image URLs | `https://wiki-crawl.vercel.app`                  |
 
 ### Local environment
@@ -223,7 +298,7 @@ Replace the contact value with your own contact information if you wish to provi
 
 ### Metadata and assets
 
-The favicon, Open Graph image, and Twitter image are generated by Next.js from files in `app/`. The project does not require a `public/` directory or checked-in image binaries for these assets.
+The Open Graph and Twitter images, per-map share cards (`/g/<id>`), and PWA app icons (`/icons/<size>`) are generated by Next.js from files in `app/`. Only the favicon lives in `public/`. `docs/social-preview.png` is the image to upload under **Settings > Social preview** on GitHub.
 
 ## Testing and Quality Checks
 

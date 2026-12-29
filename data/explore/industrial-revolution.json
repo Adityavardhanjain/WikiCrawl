@@ -1,0 +1,383 @@
+{
+  "schemaVersion": 1,
+  "seedTitle": "Industrial Revolution",
+  "seedId": "Industrial Revolution",
+  "nodes": [
+    {
+      "id": "Alexander Hamilton",
+      "title": "Alexander Hamilton",
+      "url": "https://en.wikipedia.org/wiki/Alexander_Hamilton",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.05555729733508556,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Austria-Hungary",
+      "title": "Austria-Hungary",
+      "url": "https://en.wikipedia.org/wiki/Austria-Hungary",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Ayn Rand",
+      "title": "Ayn Rand",
+      "url": "https://en.wikipedia.org/wiki/Ayn_Rand",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 2,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Birmingham",
+      "title": "Birmingham",
+      "url": "https://en.wikipedia.org/wiki/Birmingham",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.05555729733508556,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Black Death",
+      "title": "Black Death",
+      "url": "https://en.wikipedia.org/wiki/Black_Death",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Byzantine Empire",
+      "title": "Byzantine Empire",
+      "url": "https://en.wikipedia.org/wiki/Byzantine_Empire",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Charles Dickens",
+      "title": "Charles Dickens",
+      "url": "https://en.wikipedia.org/wiki/Charles_Dickens",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.05555729733508556,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "China",
+      "title": "China",
+      "url": "https://en.wikipedia.org/wiki/China",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "East India Company",
+      "title": "East India Company",
+      "url": "https://en.wikipedia.org/wiki/East_India_Company",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Europe",
+      "title": "Europe",
+      "url": "https://en.wikipedia.org/wiki/Europe",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "European Union",
+      "title": "European Union",
+      "url": "https://en.wikipedia.org/wiki/European_Union",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Gilded Age",
+      "title": "Gilded Age",
+      "url": "https://en.wikipedia.org/wiki/Gilded_Age",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Greek alphabet",
+      "title": "Greek alphabet",
+      "url": "https://en.wikipedia.org/wiki/Greek_alphabet",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Gregorian calendar",
+      "title": "Gregorian calendar",
+      "url": "https://en.wikipedia.org/wiki/Gregorian_calendar",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Henry VIII",
+      "title": "Henry VIII",
+      "url": "https://en.wikipedia.org/wiki/Henry_VIII",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Industrial Revolution",
+      "title": "Industrial Revolution",
+      "url": "https://en.wikipedia.org/wiki/Industrial_Revolution",
+      "depth": 0,
+      "inDegree": 1,
+      "outDegree": 23,
+      "pagerank": 0.05357730082577628,
+      "betweenness": 0.04150197628458498,
+      "communityId": 0
+    },
+    {
+      "id": "Manchester",
+      "title": "Manchester",
+      "url": "https://en.wikipedia.org/wiki/Manchester",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 2,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Native Americans in the United States",
+      "title": "Native Americans in the United States",
+      "url": "https://en.wikipedia.org/wiki/Native_Americans_in_the_United_States",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Renaissance",
+      "title": "Renaissance",
+      "url": "https://en.wikipedia.org/wiki/Renaissance",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Roman Empire",
+      "title": "Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Roman_Empire",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Roman Republic",
+      "title": "Roman Republic",
+      "url": "https://en.wikipedia.org/wiki/Roman_Republic",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Russian Empire",
+      "title": "Russian Empire",
+      "url": "https://en.wikipedia.org/wiki/Russian_Empire",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Thirty Years' War",
+      "title": "Thirty Years' War",
+      "url": "https://en.wikipedia.org/wiki/Thirty_Years'_War",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Tuberculosis",
+      "title": "Tuberculosis",
+      "url": "https://en.wikipedia.org/wiki/Tuberculosis",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03898754035844835,
+      "betweenness": 0,
+      "communityId": 0
+    }
+  ],
+  "edges": [
+    {
+      "source": "Ayn Rand",
+      "target": "Alexander Hamilton"
+    },
+    {
+      "source": "Ayn Rand",
+      "target": "Industrial Revolution"
+    },
+    {
+      "source": "Industrial Revolution",
+      "target": "Alexander Hamilton"
+    },
+    {
+      "source": "Industrial Revolution",
+      "target": "Austria-Hungary"
+    },
+    {
+      "source": "Industrial Revolution",
+      "target": "Ayn Rand"
+    },
+    {
+      "source": "Industrial Revolution",
+      "target": "Birmingham"
+    },
+    {
+      "source": "Industrial Revolution",
+      "target": "Black Death"
+    },
+    {
+      "source": "Industrial Revolution",
+      "target": "Byzantine Empire"
+    },
+    {
+      "source": "Industrial Revolution",
+      "target": "Charles Dickens"
+    },
+    {
+      "source": "Industrial Revolution",
+      "target": "China"
+    },
+    {
+      "source": "Industrial Revolution",
+      "target": "East India Company"
+    },
+    {
+      "source": "Industrial Revolution",
+      "target": "Europe"
+    },
+    {
+      "source": "Industrial Revolution",
+      "target": "European Union"
+    },
+    {
+      "source": "Industrial Revolution",
+      "target": "Gilded Age"
+    },
+    {
+      "source": "Industrial Revolution",
+      "target": "Greek alphabet"
+    },
+    {
+      "source": "Industrial Revolution",
+      "target": "Gregorian calendar"
+    },
+    {
+      "source": "Industrial Revolution",
+      "target": "Henry VIII"
+    },
+    {
+      "source": "Industrial Revolution",
+      "target": "Manchester"
+    },
+    {
+      "source": "Industrial Revolution",
+      "target": "Native Americans in the United States"
+    },
+    {
+      "source": "Industrial Revolution",
+      "target": "Renaissance"
+    },
+    {
+      "source": "Industrial Revolution",
+      "target": "Roman Empire"
+    },
+    {
+      "source": "Industrial Revolution",
+      "target": "Roman Republic"
+    },
+    {
+      "source": "Industrial Revolution",
+      "target": "Russian Empire"
+    },
+    {
+      "source": "Industrial Revolution",
+      "target": "Thirty Years' War"
+    },
+    {
+      "source": "Industrial Revolution",
+      "target": "Tuberculosis"
+    },
+    {
+      "source": "Manchester",
+      "target": "Birmingham"
+    },
+    {
+      "source": "Manchester",
+      "target": "Charles Dickens"
+    }
+  ],
+  "partial": false,
+  "failedTitles": []
+}

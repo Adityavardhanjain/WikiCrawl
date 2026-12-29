@@ -206,7 +206,7 @@ export function SeedSearch({ onSearch, isLoading }: SeedSearchProps) {
               setShowSuggestions(false);
             }}
             onKeyDown={handleKeyDown}
-            placeholder="Search any article"
+            placeholder="Search Wikipedia"
             className="seed-search-input"
             disabled={isLoading}
           />
@@ -302,7 +302,8 @@ export function SeedSearch({ onSearch, isLoading }: SeedSearchProps) {
               <svg className="h-4 w-4 shrink-0" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
               </svg>
-              <span>Map topic</span>
+              <span className="label-long">Map topic</span>
+              <span className="label-short">Map</span>
             </>
           )}
         </button>

@@ -25,6 +25,8 @@ import {
 } from '@/lib/savedTopics';
 import { readRecentMaps, rememberMap, type RecentMap } from '@/lib/recentMaps';
 import { trackEvent } from '@/lib/track';
+import { recordVisit } from '@/lib/visitStreak';
+import { HeroGraph } from './components/HeroGraph';
 
 // Dynamically import GraphCanvas to avoid SSR issues with WebGL/Sigma
 const GraphCanvas = dynamic(
@@ -234,6 +236,7 @@ export default function Home() {
   const [recentMaps, setRecentMaps] = useState<RecentMap[]>([]);
   const [currentTopicSlug, setCurrentTopicSlug] = useState<string | null>(null);
   const [dailyTopic, setDailyTopic] = useState<ExploreTopic | null>(null);
+  const [streak, setStreak] = useState(0);
   const openSavedTopicRef = useRef<(slug: string, source: 'landing' | 'random' | 'daily' | 'link') => Promise<void>>(async () => undefined);
   const [notFound, setNotFound] = useState<{ title: string; suggestions: string[] } | null>(null);
   const [expandedNodeIds, setExpandedNodeIds] = useState<Set<string>>(new Set());
@@ -582,6 +585,13 @@ export default function Home() {
   }, [handleSearch, queryClient, resetViewState]);
   openSavedTopicRef.current = openSavedTopic;
 
+  // The snapshot notice is informational: let it get out of the way on its own.
+  useEffect(() => {
+    if (!snapshotTitle) return;
+    const timer = window.setTimeout(() => setSnapshotTitle(null), 9000);
+    return () => window.clearTimeout(timer);
+  }, [snapshotTitle]);
+
   const openExample = useCallback((title: string) => {
     const topic = findSavedTopic(title);
     if (topic) void openSavedTopic(topic.slug, 'landing');
@@ -775,9 +785,19 @@ const handleCloseSelection = useCallback(() => {
     setDepth(urlDepth);
     setMaxNodes(urlMaxNodes);
 
-    const topicSlug = new URLSearchParams(window.location.search).get('topic');
+    const query = new URLSearchParams(window.location.search);
+    const topicSlug = query.get('topic');
     if (topicSlug && getExploreTopic(topicSlug)) {
       void openSavedTopicRef.current(topicSlug, 'link');
+      return;
+    }
+    // Entry points used by the installed app's shortcuts and by shared "today" links.
+    if (query.get('daily') === '1') {
+      void openSavedTopicRef.current(pickDailyTopic().slug, 'daily');
+      return;
+    }
+    if (query.get('random') === '1') {
+      void openSavedTopicRef.current(pickRandomTopic(null).slug, 'random');
       return;
     }
 
@@ -796,6 +816,7 @@ const handleCloseSelection = useCallback(() => {
     setRecentMaps(readRecentMaps());
     // Picked after mount so the statically built page never bakes in a stale day.
     setDailyTopic(pickDailyTopic());
+    setStreak(recordVisit().streak);
   }, []);
 
   useEffect(() => {
@@ -828,8 +849,13 @@ const handleCloseSelection = useCallback(() => {
             <div className="app-brand">
               <Link href="/" className="app-home-link" aria-label="Return to WikiCrawl home" onNavigate={handleReturnHome}>
                 <span className="app-brand-mark" aria-hidden="true">
-                  <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                  <svg className="h-6 w-6" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <path d="M8 9l8 7M24 9l-8 7M8 23l8-7M24 23l-8-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                    <circle cx="7" cy="8" r="3" fill="currentColor" />
+                    <circle cx="25" cy="8" r="3" fill="currentColor" />
+                    <circle cx="7" cy="24" r="3" fill="currentColor" />
+                    <circle cx="25" cy="24" r="3" fill="currentColor" />
+                    <circle cx="16" cy="16" r="4.5" fill="#ee8266" stroke="currentColor" strokeWidth="1.5" />
                   </svg>
                 </span>
               </Link>
@@ -854,6 +880,7 @@ const handleCloseSelection = useCallback(() => {
               </div>
             </div>
 
+            {displayData && (
             <div className="mode-switch" role="group" aria-label="Graph color mode">
               <button
                 type="button"
@@ -872,6 +899,7 @@ const handleCloseSelection = useCallback(() => {
                 Depth
               </button>
             </div>
+            )}
           </div>
 
           {/* Search and controls */}
@@ -895,7 +923,7 @@ const handleCloseSelection = useCallback(() => {
                   maxNodes={maxNodes}
                   onDepthChange={setDepth}
                   onMaxNodesChange={setMaxNodes}
-                  onGoDeeper={handleGoDeeper}
+                  onGoDeeper={displayData ? handleGoDeeper : undefined}
                   canGoDeeper={Boolean(submittedRequest && submittedRequest.depth < 3)}
                   nextDepth={Math.min(3, Math.max(depth, (submittedRequest?.depth ?? depth) + 1))}
                   isAtMaxDepth={submittedRequest?.depth === 3}
@@ -1106,6 +1134,16 @@ const handleCloseSelection = useCallback(() => {
                 <p className="eyebrow">Wikipedia, mapped</p>
                 <h1 id="welcome-title">Explore Wikipedia as a knowledge graph.</h1>
                 <p>WikiCrawl follows article links from a topic you choose, then maps the pages and connections in an interactive graph. Follow an idea beyond its first link and find a Wikipedia rabbit hole of your own.</p>
+                <div className="landing-hero">
+                  {dailyTopic && (
+                    <HeroGraph
+                      topic={dailyTopic}
+                      streak={streak}
+                      disabled={savedLoading}
+                      onOpen={(slug) => void openSavedTopic(slug, 'daily')}
+                    />
+                  )}
+                </div>
                 <div className="landing-examples" role="group" aria-label="Example topics">
                   <span className="eyebrow">Start with</span>
                   {exampleTopics.map((topic) => (
@@ -1116,16 +1154,6 @@ const handleCloseSelection = useCallback(() => {
                 </div>
                 <div className="landing-examples" role="group" aria-label="Surprise me">
                   <span className="eyebrow">Or let it pick</span>
-                  {dailyTopic && (
-                    <button
-                      type="button"
-                      className="btn btn-sm btn-primary"
-                      disabled={savedLoading}
-                      onClick={() => void openSavedTopic(dailyTopic.slug, 'daily')}
-                    >
-                      Today&apos;s rabbit hole · {dailyTopic.title}
-                    </button>
-                  )}
                   <button
                     type="button"
                     className="btn btn-sm btn-secondary"
@@ -1139,7 +1167,7 @@ const handleCloseSelection = useCallback(() => {
                   <div className="landing-examples" role="group" aria-label="Recent maps">
                     <span className="eyebrow">Pick up where you left off</span>
                     {recentMaps.map((recent) => (
-                      <button key={recent.title} type="button" className="btn btn-sm btn-ghost" disabled={savedLoading} onClick={() => openRecent(recent.title)}>
+                      <button key={recent.title} type="button" className="btn btn-sm btn-secondary" disabled={savedLoading} onClick={() => openRecent(recent.title)}>
                         {recent.title}
                       </button>
                     ))}
@@ -1153,7 +1181,7 @@ const handleCloseSelection = useCallback(() => {
                   <h2 id="popular-explorations-heading">Popular explorations</h2>
                   <p>Choose an article, set a crawl depth, and WikiCrawl gathers a bounded sample of linked pages while preserving link direction and graph metrics.</p>
                   <ul className="landing-links">
-                    {exploreTopics.slice(0, 6).map((topic) => (
+                    {exploreTopics.slice(0, 12).map((topic) => (
                       <li key={topic.slug}>
                         <Link href={`/explore/${topic.slug}`}>{topic.title}<span aria-hidden="true"> ↗</span></Link>
                       </li>

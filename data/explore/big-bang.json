@@ -1,0 +1,400 @@
+{
+  "schemaVersion": 1,
+  "seedTitle": "Big Bang",
+  "seedId": "Big Bang",
+  "nodes": [
+    {
+      "id": "Abiogenesis",
+      "title": "Abiogenesis",
+      "url": "https://en.wikipedia.org/wiki/Abiogenesis",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.05778676470903855,
+      "betweenness": 0,
+      "communityId": 2
+    },
+    {
+      "id": "Albert Einstein",
+      "title": "Albert Einstein",
+      "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.043999023064520366,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Amazon (company)",
+      "title": "Amazon (company)",
+      "url": "https://en.wikipedia.org/wiki/Amazon_(company)",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04055208765339082,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Belgium",
+      "title": "Belgium",
+      "url": "https://en.wikipedia.org/wiki/Belgium",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04055208765339082,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Big Bang",
+      "title": "Big Bang",
+      "url": "https://en.wikipedia.org/wiki/Big_Bang",
+      "depth": 0,
+      "inDegree": 1,
+      "outDegree": 22,
+      "pagerank": 0.042362298813940547,
+      "betweenness": 0.025974025974025976,
+      "communityId": 0
+    },
+    {
+      "id": "Dark energy",
+      "title": "Dark energy",
+      "url": "https://en.wikipedia.org/wiki/Dark_energy",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.043999023064520366,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Dark matter",
+      "title": "Dark matter",
+      "url": "https://en.wikipedia.org/wiki/Dark_matter",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 10,
+      "pagerank": 0.04055208765339082,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Evolution",
+      "title": "Evolution",
+      "url": "https://en.wikipedia.org/wiki/Evolution",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 2,
+      "pagerank": 0.04055208765339082,
+      "betweenness": 0,
+      "communityId": 2
+    },
+    {
+      "id": "Galileo Galilei",
+      "title": "Galileo Galilei",
+      "url": "https://en.wikipedia.org/wiki/Galileo_Galilei",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.043999023064520366,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Gravity",
+      "title": "Gravity",
+      "url": "https://en.wikipedia.org/wiki/Gravity",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.043999023064520366,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Harvard University",
+      "title": "Harvard University",
+      "url": "https://en.wikipedia.org/wiki/Harvard_University",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.057786764709038554,
+      "betweenness": 0,
+      "communityId": 2
+    },
+    {
+      "id": "Moon",
+      "title": "Moon",
+      "url": "https://en.wikipedia.org/wiki/Moon",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04055208765339082,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Multiverse",
+      "title": "Multiverse",
+      "url": "https://en.wikipedia.org/wiki/Multiverse",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04055208765339082,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "NASA",
+      "title": "NASA",
+      "url": "https://en.wikipedia.org/wiki/NASA",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.043999023064520366,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Neutron star",
+      "title": "Neutron star",
+      "url": "https://en.wikipedia.org/wiki/Neutron_star",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.043999023064520366,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Nicolaus Copernicus",
+      "title": "Nicolaus Copernicus",
+      "url": "https://en.wikipedia.org/wiki/Nicolaus_Copernicus",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.043999023064520366,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Normal distribution",
+      "title": "Normal distribution",
+      "url": "https://en.wikipedia.org/wiki/Normal_distribution",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04055208765339082,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Planck units",
+      "title": "Planck units",
+      "url": "https://en.wikipedia.org/wiki/Planck_units",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04055208765339082,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Plasma (physics)",
+      "title": "Plasma (physics)",
+      "url": "https://en.wikipedia.org/wiki/Plasma_(physics)",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.043999023064520366,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Roger Penrose",
+      "title": "Roger Penrose",
+      "url": "https://en.wikipedia.org/wiki/Roger_Penrose",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.043999023064520366,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Russia",
+      "title": "Russia",
+      "url": "https://en.wikipedia.org/wiki/Russia",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04055208765339082,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Temperature",
+      "title": "Temperature",
+      "url": "https://en.wikipedia.org/wiki/Temperature",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04055208765339082,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "The New York Times",
+      "title": "The New York Times",
+      "url": "https://en.wikipedia.org/wiki/The_New_York_Times",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04055208765339082,
+      "betweenness": 0,
+      "communityId": 0
+    }
+  ],
+  "edges": [
+    {
+      "source": "Big Bang",
+      "target": "Abiogenesis"
+    },
+    {
+      "source": "Big Bang",
+      "target": "Albert Einstein"
+    },
+    {
+      "source": "Big Bang",
+      "target": "Amazon (company)"
+    },
+    {
+      "source": "Big Bang",
+      "target": "Belgium"
+    },
+    {
+      "source": "Big Bang",
+      "target": "Dark energy"
+    },
+    {
+      "source": "Big Bang",
+      "target": "Dark matter"
+    },
+    {
+      "source": "Big Bang",
+      "target": "Evolution"
+    },
+    {
+      "source": "Big Bang",
+      "target": "Galileo Galilei"
+    },
+    {
+      "source": "Big Bang",
+      "target": "Gravity"
+    },
+    {
+      "source": "Big Bang",
+      "target": "Harvard University"
+    },
+    {
+      "source": "Big Bang",
+      "target": "Moon"
+    },
+    {
+      "source": "Big Bang",
+      "target": "Multiverse"
+    },
+    {
+      "source": "Big Bang",
+      "target": "NASA"
+    },
+    {
+      "source": "Big Bang",
+      "target": "Neutron star"
+    },
+    {
+      "source": "Big Bang",
+      "target": "Nicolaus Copernicus"
+    },
+    {
+      "source": "Big Bang",
+      "target": "Normal distribution"
+    },
+    {
+      "source": "Big Bang",
+      "target": "Planck units"
+    },
+    {
+      "source": "Big Bang",
+      "target": "Plasma (physics)"
+    },
+    {
+      "source": "Big Bang",
+      "target": "Roger Penrose"
+    },
+    {
+      "source": "Big Bang",
+      "target": "Russia"
+    },
+    {
+      "source": "Big Bang",
+      "target": "Temperature"
+    },
+    {
+      "source": "Big Bang",
+      "target": "The New York Times"
+    },
+    {
+      "source": "Dark matter",
+      "target": "Albert Einstein"
+    },
+    {
+      "source": "Dark matter",
+      "target": "Big Bang"
+    },
+    {
+      "source": "Dark matter",
+      "target": "Dark energy"
+    },
+    {
+      "source": "Dark matter",
+      "target": "Galileo Galilei"
+    },
+    {
+      "source": "Dark matter",
+      "target": "Gravity"
+    },
+    {
+      "source": "Dark matter",
+      "target": "NASA"
+    },
+    {
+      "source": "Dark matter",
+      "target": "Neutron star"
+    },
+    {
+      "source": "Dark matter",
+      "target": "Nicolaus Copernicus"
+    },
+    {
+      "source": "Dark matter",
+      "target": "Plasma (physics)"
+    },
+    {
+      "source": "Dark matter",
+      "target": "Roger Penrose"
+    },
+    {
+      "source": "Evolution",
+      "target": "Abiogenesis"
+    },
+    {
+      "source": "Evolution",
+      "target": "Harvard University"
+    }
+  ],
+  "partial": false,
+  "failedTitles": []
+}

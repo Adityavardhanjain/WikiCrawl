@@ -124,6 +124,7 @@ export function GraphCanvas({
   const [containerReady, setContainerReady] = useState(false);
   const [showAllEdges, setShowAllEdges] = useState(false);
   const [showArrows, setShowArrows] = useState(false);
+  const [legendOpen, setLegendOpen] = useState(false);
   const [arrivalsActive, setArrivalsActive] = useState(false);
   const [shareBusy, setShareBusy] = useState(false);
   const [shareMessage, setShareMessage] = useState('');
@@ -229,6 +230,8 @@ export function GraphCanvas({
       labelGridCellSize: compactLabels ? 220 : 90,
       defaultEdgeColor: EDGE_NORMAL,
       defaultNodeColor: NODE_TEAL,
+      // Extra room around the graph so overlays (notices, toolbar) don't sit on nodes after Fit.
+      stagePadding: 64,
       minCameraRatio: 0.22,
       maxCameraRatio: 4,
       hideLabelsOnMove: true,
@@ -875,46 +878,60 @@ export function GraphCanvas({
       )}
 
       <div
-        className="graph-legend graph-overlay"
+        className={`graph-legend graph-overlay ${legendOpen ? 'is-open' : ''}`}
         onPointerDown={(event) => event.stopPropagation()}
         onWheel={(event) => event.stopPropagation()}
       >
-        <div className="legend-title">Exploration map</div>
-        <div className="legend-row">
-          <span className="legend-swatch legend-swatch-root" aria-hidden="true" />
-          <span>Root</span>
-        </div>
-        {colorMode === 'community' ? (
-          <div className="graph-legend-detail mt-1 space-y-0.5">
-            {data.communities.slice(0, 8).map((community) => {
-              const topNode = data.nodes.find((node) => node.id === community.topPages[0]);
-              return (
-                <button
-                  key={community.id}
-                  type="button"
-                  className="row legend-row"
-                  onClick={() => topNode && onNodeClick(topNode)}
-                >
-                  <span
-                    className="legend-swatch"
-                    style={{ backgroundColor: getCommunityColor(community.id, Math.max(data.communities.length, 1)) }}
-                  />
-                  <span className="min-w-0 truncate">{community.label}</span>
-                  <span className="legend-count">{community.size}</span>
-                </button>
-              );
-            })}
-          </div>
-        ) : (
-          <div className="graph-legend-detail my-2">
-            <div className="depth-ramp" aria-hidden="true" />
-            <div className="depth-ramp-scale"><span>1 hop</span><span>3 hops</span></div>
+        <button
+          type="button"
+          className="legend-toggle"
+          aria-expanded={legendOpen}
+          aria-controls="graph-legend-body"
+          onClick={() => setLegendOpen((open) => !open)}
+        >
+          <span className="legend-title">Exploration map</span>
+          <span className="legend-chevron" aria-hidden="true">{legendOpen ? '−' : '+'}</span>
+        </button>
+        {legendOpen && (
+          <div id="graph-legend-body" className="legend-body">
+            <div className="legend-row">
+              <span className="legend-swatch legend-swatch-root" aria-hidden="true" />
+              <span>Root</span>
+            </div>
+            {colorMode === 'community' ? (
+              <div className="graph-legend-detail mt-1 space-y-0.5">
+                {data.communities.slice(0, 8).map((community) => {
+                  const topNode = data.nodes.find((node) => node.id === community.topPages[0]);
+                  return (
+                    <button
+                      key={community.id}
+                      type="button"
+                      className="row legend-row"
+                      onClick={() => topNode && onNodeClick(topNode)}
+                    >
+                      <span
+                        className="legend-swatch"
+                        style={{ backgroundColor: getCommunityColor(community.id, Math.max(data.communities.length, 1)) }}
+                      />
+                      <span className="min-w-0 truncate">{community.label}</span>
+                      <span className="legend-count">{community.size}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="graph-legend-detail my-2">
+                <div className="depth-ramp" aria-hidden="true" />
+                <div className="depth-ramp-scale"><span>1 hop</span><span>3 hops</span></div>
+              </div>
+            )}
+            <div className="legend-row mt-1">
+              <span className="legend-swatch legend-swatch-focus" aria-hidden="true" />
+              <span>Focus</span>
+            </div>
+            <p className="legend-hint">Hover for a summary, click to inspect, shift-click two nodes for a path, scroll to zoom.</p>
           </div>
         )}
-        <div className="legend-row mt-1">
-          <span className="legend-swatch legend-swatch-focus" aria-hidden="true" />
-          <span>Focus</span>
-        </div>
       </div>
 
       {communityLabels.map((community) => (
@@ -927,19 +944,6 @@ export function GraphCanvas({
           {community.label} <span className="legend-count font-mono">({community.size})</span>
         </div>
       ))}
-
-      <div
-        className="graph-gesture-key graph-overlay max-sm:hidden"
-        onPointerDown={(event) => event.stopPropagation()}
-        onWheel={(event) => event.stopPropagation()}
-      >
-        <div className="legend-title">Controls</div>
-        <div className="space-y-1 text-paper-muted">
-          <p>Hover for summary</p>
-          <p>Click to inspect</p>
-          <p>Scroll to zoom</p>
-        </div>
-      </div>
 
       {hoveredNode && (
         <div

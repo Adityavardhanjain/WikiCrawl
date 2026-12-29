@@ -1,0 +1,432 @@
+{
+  "schemaVersion": 1,
+  "seedTitle": "Photosynthesis",
+  "seedId": "Photosynthesis",
+  "nodes": [
+    {
+      "id": "Ape",
+      "title": "Ape",
+      "url": "https://en.wikipedia.org/wiki/Ape",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03862803429001259,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Apex predator",
+      "title": "Apex predator",
+      "url": "https://en.wikipedia.org/wiki/Apex_predator",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.042732261725862364,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Archaea",
+      "title": "Archaea",
+      "url": "https://en.wikipedia.org/wiki/Archaea",
+      "depth": 1,
+      "inDegree": 4,
+      "outDegree": 0,
+      "pagerank": 0.0561606453329774,
+      "betweenness": 0,
+      "communityId": 2
+    },
+    {
+      "id": "Arthropod",
+      "title": "Arthropod",
+      "url": "https://en.wikipedia.org/wiki/Arthropod",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.042732261725862364,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Atmosphere of Earth",
+      "title": "Atmosphere of Earth",
+      "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Earth",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03862803429001259,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Carbon",
+      "title": "Carbon",
+      "url": "https://en.wikipedia.org/wiki/Carbon",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.04508778190143261,
+      "betweenness": 0,
+      "communityId": 2
+    },
+    {
+      "id": "Carbon dioxide",
+      "title": "Carbon dioxide",
+      "url": "https://en.wikipedia.org/wiki/Carbon_dioxide",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.045596670285707595,
+      "betweenness": 0,
+      "communityId": 2
+    },
+    {
+      "id": "Carnivore",
+      "title": "Carnivore",
+      "url": "https://en.wikipedia.org/wiki/Carnivore",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 8,
+      "pagerank": 0.03862803429001259,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Cell (biology)",
+      "title": "Cell (biology)",
+      "url": "https://en.wikipedia.org/wiki/Cell_(biology)",
+      "depth": 1,
+      "inDegree": 3,
+      "outDegree": 6,
+      "pagerank": 0.049192009337282384,
+      "betweenness": 0.03787878787878788,
+      "communityId": 2
+    },
+    {
+      "id": "Citric acid cycle",
+      "title": "Citric acid cycle",
+      "url": "https://en.wikipedia.org/wiki/Citric_acid_cycle",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03862803429001259,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "DNA",
+      "title": "DNA",
+      "url": "https://en.wikipedia.org/wiki/DNA",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 6,
+      "pagerank": 0.045596670285707595,
+      "betweenness": 0.003246753246753247,
+      "communityId": 2
+    },
+    {
+      "id": "Electromagnetic spectrum",
+      "title": "Electromagnetic spectrum",
+      "url": "https://en.wikipedia.org/wiki/Electromagnetic_spectrum",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03862803429001259,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Eukaryote",
+      "title": "Eukaryote",
+      "url": "https://en.wikipedia.org/wiki/Eukaryote",
+      "depth": 1,
+      "inDegree": 4,
+      "outDegree": 0,
+      "pagerank": 0.0561606453329774,
+      "betweenness": 0,
+      "communityId": 2
+    },
+    {
+      "id": "Evolution",
+      "title": "Evolution",
+      "url": "https://en.wikipedia.org/wiki/Evolution",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.04508778190143261,
+      "betweenness": 0,
+      "communityId": 2
+    },
+    {
+      "id": "Fruit",
+      "title": "Fruit",
+      "url": "https://en.wikipedia.org/wiki/Fruit",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.042732261725862364,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Hadean",
+      "title": "Hadean",
+      "url": "https://en.wikipedia.org/wiki/Hadean",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03862803429001259,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Mesozoic",
+      "title": "Mesozoic",
+      "url": "https://en.wikipedia.org/wiki/Mesozoic",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.042732261725862364,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Oxygen",
+      "title": "Oxygen",
+      "url": "https://en.wikipedia.org/wiki/Oxygen",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.045596670285707595,
+      "betweenness": 0,
+      "communityId": 2
+    },
+    {
+      "id": "Photon",
+      "title": "Photon",
+      "url": "https://en.wikipedia.org/wiki/Photon",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03862803429001259,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Photosynthesis",
+      "title": "Photosynthesis",
+      "url": "https://en.wikipedia.org/wiki/Photosynthesis",
+      "depth": 0,
+      "inDegree": 2,
+      "outDegree": 22,
+      "pagerank": 0.04785198792177923,
+      "betweenness": 0.08658008658008658,
+      "communityId": 0
+    },
+    {
+      "id": "Proton",
+      "title": "Proton",
+      "url": "https://en.wikipedia.org/wiki/Proton",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.04508778190143261,
+      "betweenness": 0,
+      "communityId": 2
+    },
+    {
+      "id": "Sponge",
+      "title": "Sponge",
+      "url": "https://en.wikipedia.org/wiki/Sponge",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03862803429001259,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Tree",
+      "title": "Tree",
+      "url": "https://en.wikipedia.org/wiki/Tree",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03862803429001259,
+      "betweenness": 0,
+      "communityId": 0
+    }
+  ],
+  "edges": [
+    {
+      "source": "Carnivore",
+      "target": "Apex predator"
+    },
+    {
+      "source": "Carnivore",
+      "target": "Archaea"
+    },
+    {
+      "source": "Carnivore",
+      "target": "Arthropod"
+    },
+    {
+      "source": "Carnivore",
+      "target": "Cell (biology)"
+    },
+    {
+      "source": "Carnivore",
+      "target": "Eukaryote"
+    },
+    {
+      "source": "Carnivore",
+      "target": "Fruit"
+    },
+    {
+      "source": "Carnivore",
+      "target": "Mesozoic"
+    },
+    {
+      "source": "Carnivore",
+      "target": "Photosynthesis"
+    },
+    {
+      "source": "Cell (biology)",
+      "target": "Archaea"
+    },
+    {
+      "source": "Cell (biology)",
+      "target": "Carbon dioxide"
+    },
+    {
+      "source": "Cell (biology)",
+      "target": "DNA"
+    },
+    {
+      "source": "Cell (biology)",
+      "target": "Eukaryote"
+    },
+    {
+      "source": "Cell (biology)",
+      "target": "Oxygen"
+    },
+    {
+      "source": "Cell (biology)",
+      "target": "Photosynthesis"
+    },
+    {
+      "source": "DNA",
+      "target": "Archaea"
+    },
+    {
+      "source": "DNA",
+      "target": "Carbon"
+    },
+    {
+      "source": "DNA",
+      "target": "Cell (biology)"
+    },
+    {
+      "source": "DNA",
+      "target": "Eukaryote"
+    },
+    {
+      "source": "DNA",
+      "target": "Evolution"
+    },
+    {
+      "source": "DNA",
+      "target": "Proton"
+    },
+    {
+      "source": "Photosynthesis",
+      "target": "Ape"
+    },
+    {
+      "source": "Photosynthesis",
+      "target": "Apex predator"
+    },
+    {
+      "source": "Photosynthesis",
+      "target": "Archaea"
+    },
+    {
+      "source": "Photosynthesis",
+      "target": "Arthropod"
+    },
+    {
+      "source": "Photosynthesis",
+      "target": "Atmosphere of Earth"
+    },
+    {
+      "source": "Photosynthesis",
+      "target": "Carbon"
+    },
+    {
+      "source": "Photosynthesis",
+      "target": "Carbon dioxide"
+    },
+    {
+      "source": "Photosynthesis",
+      "target": "Carnivore"
+    },
+    {
+      "source": "Photosynthesis",
+      "target": "Cell (biology)"
+    },
+    {
+      "source": "Photosynthesis",
+      "target": "Citric acid cycle"
+    },
+    {
+      "source": "Photosynthesis",
+      "target": "DNA"
+    },
+    {
+      "source": "Photosynthesis",
+      "target": "Electromagnetic spectrum"
+    },
+    {
+      "source": "Photosynthesis",
+      "target": "Eukaryote"
+    },
+    {
+      "source": "Photosynthesis",
+      "target": "Evolution"
+    },
+    {
+      "source": "Photosynthesis",
+      "target": "Fruit"
+    },
+    {
+      "source": "Photosynthesis",
+      "target": "Hadean"
+    },
+    {
+      "source": "Photosynthesis",
+      "target": "Mesozoic"
+    },
+    {
+      "source": "Photosynthesis",
+      "target": "Oxygen"
+    },
+    {
+      "source": "Photosynthesis",
+      "target": "Photon"
+    },
+    {
+      "source": "Photosynthesis",
+      "target": "Proton"
+    },
+    {
+      "source": "Photosynthesis",
+      "target": "Sponge"
+    },
+    {
+      "source": "Photosynthesis",
+      "target": "Tree"
+    }
+  ],
+  "partial": false,
+  "failedTitles": []
+}

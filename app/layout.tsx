@@ -16,8 +16,10 @@ export const metadata: Metadata = {
   title: 'WikiCrawl — Explore Wikipedia as an Interactive Knowledge Graph',
   metadataBase: SITE_URL,
   applicationName: 'WikiCrawl',
+  appleWebApp: { capable: true, title: 'WikiCrawl', statusBarStyle: 'black-translucent' },
   icons: {
     icon: [{ url: '/favicon.svg', type: 'image/svg+xml', sizes: '64x64' }],
+    apple: [{ url: '/icons/180', sizes: '180x180', type: 'image/png' }],
   },
   description: 'Explore Wikipedia as an interactive knowledge graph. Follow article links, discover unexpected connections, and find your next Wikipedia rabbit hole with WikiCrawl.',
   keywords: [

@@ -1,0 +1,411 @@
+{
+  "schemaVersion": 1,
+  "seedTitle": "Periodic table",
+  "seedId": "Periodic table",
+  "nodes": [
+    {
+      "id": "Alchemy",
+      "title": "Alchemy",
+      "url": "https://en.wikipedia.org/wiki/Alchemy",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 1,
+      "pagerank": 0.04527219784991219,
+      "betweenness": 0,
+      "communityId": 2
+    },
+    {
+      "id": "Aluminium",
+      "title": "Aluminium",
+      "url": "https://en.wikipedia.org/wiki/Aluminium",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.0362032134101801,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Antimony",
+      "title": "Antimony",
+      "url": "https://en.wikipedia.org/wiki/Antimony",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.0362032134101801,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Carbon",
+      "title": "Carbon",
+      "url": "https://en.wikipedia.org/wiki/Carbon",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.04527219784991219,
+      "betweenness": 0,
+      "communityId": 2
+    },
+    {
+      "id": "Chemistry",
+      "title": "Chemistry",
+      "url": "https://en.wikipedia.org/wiki/Chemistry",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 7,
+      "pagerank": 0.07468353063520133,
+      "betweenness": 0.043478260869565216,
+      "communityId": 2
+    },
+    {
+      "id": "Diamond",
+      "title": "Diamond",
+      "url": "https://en.wikipedia.org/wiki/Diamond",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.04527219784991219,
+      "betweenness": 0,
+      "communityId": 2
+    },
+    {
+      "id": "Helium",
+      "title": "Helium",
+      "url": "https://en.wikipedia.org/wiki/Helium",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.04527219784991219,
+      "betweenness": 0,
+      "communityId": 2
+    },
+    {
+      "id": "Max Planck",
+      "title": "Max Planck",
+      "url": "https://en.wikipedia.org/wiki/Max_Planck",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 3,
+      "pagerank": 0.0362032134101801,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Niels Bohr",
+      "title": "Niels Bohr",
+      "url": "https://en.wikipedia.org/wiki/Niels_Bohr",
+      "depth": 1,
+      "inDegree": 3,
+      "outDegree": 0,
+      "pagerank": 0.05552989676864255,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Nitrogen",
+      "title": "Nitrogen",
+      "url": "https://en.wikipedia.org/wiki/Nitrogen",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.04527219784991219,
+      "betweenness": 0,
+      "communityId": 2
+    },
+    {
+      "id": "Oganesson",
+      "title": "Oganesson",
+      "url": "https://en.wikipedia.org/wiki/Oganesson",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.0362032134101801,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Periodic table",
+      "title": "Periodic table",
+      "url": "https://en.wikipedia.org/wiki/Periodic_table",
+      "depth": 0,
+      "inDegree": 1,
+      "outDegree": 23,
+      "pagerank": 0.04365877094625263,
+      "betweenness": 0.06324110671936758,
+      "communityId": 0
+    },
+    {
+      "id": "Potassium",
+      "title": "Potassium",
+      "url": "https://en.wikipedia.org/wiki/Potassium",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.0362032134101801,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Quantum mechanics",
+      "title": "Quantum mechanics",
+      "url": "https://en.wikipedia.org/wiki/Quantum_mechanics",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.04646091232891046,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Radon",
+      "title": "Radon",
+      "url": "https://en.wikipedia.org/wiki/Radon",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.0362032134101801,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Raman spectroscopy",
+      "title": "Raman spectroscopy",
+      "url": "https://en.wikipedia.org/wiki/Raman_spectroscopy",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.0362032134101801,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Rare-earth element",
+      "title": "Rare-earth element",
+      "url": "https://en.wikipedia.org/wiki/Rare-earth_element",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.0362032134101801,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Schrödinger equation",
+      "title": "Schrödinger equation",
+      "url": "https://en.wikipedia.org/wiki/Schr%C3%B6dinger_equation",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.04646091232891046,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Semiconductor",
+      "title": "Semiconductor",
+      "url": "https://en.wikipedia.org/wiki/Semiconductor",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.0362032134101801,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Silicon",
+      "title": "Silicon",
+      "url": "https://en.wikipedia.org/wiki/Silicon",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.0362032134101801,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Silver",
+      "title": "Silver",
+      "url": "https://en.wikipedia.org/wiki/Silver",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.0362032134101801,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Sodium",
+      "title": "Sodium",
+      "url": "https://en.wikipedia.org/wiki/Sodium",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.0362032134101801,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Tin",
+      "title": "Tin",
+      "url": "https://en.wikipedia.org/wiki/Tin",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.0362032134101801,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Titanium",
+      "title": "Titanium",
+      "url": "https://en.wikipedia.org/wiki/Titanium",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.0362032134101801,
+      "betweenness": 0,
+      "communityId": 0
+    }
+  ],
+  "edges": [
+    {
+      "source": "Alchemy",
+      "target": "Chemistry"
+    },
+    {
+      "source": "Chemistry",
+      "target": "Alchemy"
+    },
+    {
+      "source": "Chemistry",
+      "target": "Carbon"
+    },
+    {
+      "source": "Chemistry",
+      "target": "Diamond"
+    },
+    {
+      "source": "Chemistry",
+      "target": "Helium"
+    },
+    {
+      "source": "Chemistry",
+      "target": "Niels Bohr"
+    },
+    {
+      "source": "Chemistry",
+      "target": "Nitrogen"
+    },
+    {
+      "source": "Chemistry",
+      "target": "Periodic table"
+    },
+    {
+      "source": "Max Planck",
+      "target": "Niels Bohr"
+    },
+    {
+      "source": "Max Planck",
+      "target": "Quantum mechanics"
+    },
+    {
+      "source": "Max Planck",
+      "target": "Schrödinger equation"
+    },
+    {
+      "source": "Periodic table",
+      "target": "Alchemy"
+    },
+    {
+      "source": "Periodic table",
+      "target": "Aluminium"
+    },
+    {
+      "source": "Periodic table",
+      "target": "Antimony"
+    },
+    {
+      "source": "Periodic table",
+      "target": "Carbon"
+    },
+    {
+      "source": "Periodic table",
+      "target": "Chemistry"
+    },
+    {
+      "source": "Periodic table",
+      "target": "Diamond"
+    },
+    {
+      "source": "Periodic table",
+      "target": "Helium"
+    },
+    {
+      "source": "Periodic table",
+      "target": "Max Planck"
+    },
+    {
+      "source": "Periodic table",
+      "target": "Niels Bohr"
+    },
+    {
+      "source": "Periodic table",
+      "target": "Nitrogen"
+    },
+    {
+      "source": "Periodic table",
+      "target": "Oganesson"
+    },
+    {
+      "source": "Periodic table",
+      "target": "Potassium"
+    },
+    {
+      "source": "Periodic table",
+      "target": "Quantum mechanics"
+    },
+    {
+      "source": "Periodic table",
+      "target": "Radon"
+    },
+    {
+      "source": "Periodic table",
+      "target": "Raman spectroscopy"
+    },
+    {
+      "source": "Periodic table",
+      "target": "Rare-earth element"
+    },
+    {
+      "source": "Periodic table",
+      "target": "Schrödinger equation"
+    },
+    {
+      "source": "Periodic table",
+      "target": "Semiconductor"
+    },
+    {
+      "source": "Periodic table",
+      "target": "Silicon"
+    },
+    {
+      "source": "Periodic table",
+      "target": "Silver"
+    },
+    {
+      "source": "Periodic table",
+      "target": "Sodium"
+    },
+    {
+      "source": "Periodic table",
+      "target": "Tin"
+    },
+    {
+      "source": "Periodic table",
+      "target": "Titanium"
+    }
+  ],
+  "partial": false,
+  "failedTitles": []
+}

@@ -1,0 +1,419 @@
+{
+  "schemaVersion": 1,
+  "seedTitle": "DNA",
+  "seedId": "DNA",
+  "nodes": [
+    {
+      "id": "Acid",
+      "title": "Acid",
+      "url": "https://en.wikipedia.org/wiki/Acid",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 3,
+      "pagerank": 0.051453222238434515,
+      "betweenness": 0.04150197628458498,
+      "communityId": 2
+    },
+    {
+      "id": "Bacteria",
+      "title": "Bacteria",
+      "url": "https://en.wikipedia.org/wiki/Bacteria",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03610753443288726,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Bessel function",
+      "title": "Bessel function",
+      "url": "https://en.wikipedia.org/wiki/Bessel_function",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03610753443288726,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Biochemistry",
+      "title": "Biochemistry",
+      "url": "https://en.wikipedia.org/wiki/Biochemistry",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 5,
+      "pagerank": 0.03610753443288726,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Biology",
+      "title": "Biology",
+      "url": "https://en.wikipedia.org/wiki/Biology",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.042245809555106165,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Blood",
+      "title": "Blood",
+      "url": "https://en.wikipedia.org/wiki/Blood",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 2,
+      "pagerank": 0.03610753443288726,
+      "betweenness": 0,
+      "communityId": 2
+    },
+    {
+      "id": "Brain",
+      "title": "Brain",
+      "url": "https://en.wikipedia.org/wiki/Brain",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 3,
+      "pagerank": 0.03610753443288726,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Cancer",
+      "title": "Cancer",
+      "url": "https://en.wikipedia.org/wiki/Cancer",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03610753443288726,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Carbohydrate",
+      "title": "Carbohydrate",
+      "url": "https://en.wikipedia.org/wiki/Carbohydrate",
+      "depth": 1,
+      "inDegree": 3,
+      "outDegree": 0,
+      "pagerank": 0.056824093082707985,
+      "betweenness": 0,
+      "communityId": 2
+    },
+    {
+      "id": "Carbon",
+      "title": "Carbon",
+      "url": "https://en.wikipedia.org/wiki/Carbon",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.042245809555106165,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Cell (biology)",
+      "title": "Cell (biology)",
+      "url": "https://en.wikipedia.org/wiki/Cell_(biology)",
+      "depth": 1,
+      "inDegree": 3,
+      "outDegree": 0,
+      "pagerank": 0.057591497360653415,
+      "betweenness": 0,
+      "communityId": 2
+    },
+    {
+      "id": "CNN",
+      "title": "CNN",
+      "url": "https://en.wikipedia.org/wiki/CNN",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03610753443288726,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Computer science",
+      "title": "Computer science",
+      "url": "https://en.wikipedia.org/wiki/Computer_science",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.046337992969918765,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "DNA",
+      "title": "DNA",
+      "url": "https://en.wikipedia.org/wiki/DNA",
+      "depth": 0,
+      "inDegree": 3,
+      "outDegree": 23,
+      "pagerank": 0.06466474781435601,
+      "betweenness": 0.15019762845849802,
+      "communityId": 0
+    },
+    {
+      "id": "Genetic engineering",
+      "title": "Genetic engineering",
+      "url": "https://en.wikipedia.org/wiki/Genetic_engineering",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.046337992969918765,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Meiosis",
+      "title": "Meiosis",
+      "url": "https://en.wikipedia.org/wiki/Meiosis",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03610753443288726,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Merriam-Webster",
+      "title": "Merriam-Webster",
+      "url": "https://en.wikipedia.org/wiki/Merriam-Webster",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03610753443288726,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Meteorite",
+      "title": "Meteorite",
+      "url": "https://en.wikipedia.org/wiki/Meteorite",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03610753443288726,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Polyhedron",
+      "title": "Polyhedron",
+      "url": "https://en.wikipedia.org/wiki/Polyhedron",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03610753443288726,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Polymer",
+      "title": "Polymer",
+      "url": "https://en.wikipedia.org/wiki/Polymer",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03610753443288726,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Polymerase chain reaction",
+      "title": "Polymerase chain reaction",
+      "url": "https://en.wikipedia.org/wiki/Polymerase_chain_reaction",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03610753443288726,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Red giant",
+      "title": "Red giant",
+      "url": "https://en.wikipedia.org/wiki/Red_giant",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03610753443288726,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Reproduction",
+      "title": "Reproduction",
+      "url": "https://en.wikipedia.org/wiki/Reproduction",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03610753443288726,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "RNA",
+      "title": "RNA",
+      "url": "https://en.wikipedia.org/wiki/RNA",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.050685817960489085,
+      "betweenness": 0,
+      "communityId": 2
+    }
+  ],
+  "edges": [
+    {
+      "source": "Acid",
+      "target": "Carbohydrate"
+    },
+    {
+      "source": "Acid",
+      "target": "DNA"
+    },
+    {
+      "source": "Acid",
+      "target": "RNA"
+    },
+    {
+      "source": "Biochemistry",
+      "target": "Biology"
+    },
+    {
+      "source": "Biochemistry",
+      "target": "Carbohydrate"
+    },
+    {
+      "source": "Biochemistry",
+      "target": "Carbon"
+    },
+    {
+      "source": "Biochemistry",
+      "target": "Cell (biology)"
+    },
+    {
+      "source": "Biochemistry",
+      "target": "DNA"
+    },
+    {
+      "source": "Blood",
+      "target": "Acid"
+    },
+    {
+      "source": "Blood",
+      "target": "Cell (biology)"
+    },
+    {
+      "source": "Brain",
+      "target": "Computer science"
+    },
+    {
+      "source": "Brain",
+      "target": "DNA"
+    },
+    {
+      "source": "Brain",
+      "target": "Genetic engineering"
+    },
+    {
+      "source": "DNA",
+      "target": "Acid"
+    },
+    {
+      "source": "DNA",
+      "target": "Bacteria"
+    },
+    {
+      "source": "DNA",
+      "target": "Bessel function"
+    },
+    {
+      "source": "DNA",
+      "target": "Biochemistry"
+    },
+    {
+      "source": "DNA",
+      "target": "Biology"
+    },
+    {
+      "source": "DNA",
+      "target": "Blood"
+    },
+    {
+      "source": "DNA",
+      "target": "Brain"
+    },
+    {
+      "source": "DNA",
+      "target": "Cancer"
+    },
+    {
+      "source": "DNA",
+      "target": "Carbohydrate"
+    },
+    {
+      "source": "DNA",
+      "target": "Carbon"
+    },
+    {
+      "source": "DNA",
+      "target": "Cell (biology)"
+    },
+    {
+      "source": "DNA",
+      "target": "CNN"
+    },
+    {
+      "source": "DNA",
+      "target": "Computer science"
+    },
+    {
+      "source": "DNA",
+      "target": "Genetic engineering"
+    },
+    {
+      "source": "DNA",
+      "target": "Meiosis"
+    },
+    {
+      "source": "DNA",
+      "target": "Merriam-Webster"
+    },
+    {
+      "source": "DNA",
+      "target": "Meteorite"
+    },
+    {
+      "source": "DNA",
+      "target": "Polyhedron"
+    },
+    {
+      "source": "DNA",
+      "target": "Polymer"
+    },
+    {
+      "source": "DNA",
+      "target": "Polymerase chain reaction"
+    },
+    {
+      "source": "DNA",
+      "target": "Red giant"
+    },
+    {
+      "source": "DNA",
+      "target": "Reproduction"
+    },
+    {
+      "source": "DNA",
+      "target": "RNA"
+    }
+  ],
+  "partial": false,
+  "failedTitles": []
+}

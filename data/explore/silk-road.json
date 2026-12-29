@@ -1,0 +1,420 @@
+{
+  "schemaVersion": 1,
+  "seedTitle": "Silk Road",
+  "seedId": "Silk Road",
+  "nodes": [
+    {
+      "id": "Abbasid Caliphate",
+      "title": "Abbasid Caliphate",
+      "url": "https://en.wikipedia.org/wiki/Abbasid_Caliphate",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03831074706797315,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Abrahamic religions",
+      "title": "Abrahamic religions",
+      "url": "https://en.wikipedia.org/wiki/Abrahamic_religions",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.04192901115885812,
+      "betweenness": 0,
+      "communityId": 2
+    },
+    {
+      "id": "Afghanistan",
+      "title": "Afghanistan",
+      "url": "https://en.wikipedia.org/wiki/Afghanistan",
+      "depth": 1,
+      "inDegree": 3,
+      "outDegree": 5,
+      "pagerank": 0.05545427666399204,
+      "betweenness": 0.012987012987012988,
+      "communityId": 1
+    },
+    {
+      "id": "Africa",
+      "title": "Africa",
+      "url": "https://en.wikipedia.org/wiki/Africa",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.04192901115885812,
+      "betweenness": 0,
+      "communityId": 2
+    },
+    {
+      "id": "Alexandria",
+      "title": "Alexandria",
+      "url": "https://en.wikipedia.org/wiki/Alexandria",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03831074706797315,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Anatolia",
+      "title": "Anatolia",
+      "url": "https://en.wikipedia.org/wiki/Anatolia",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.04192901115885812,
+      "betweenness": 0,
+      "communityId": 2
+    },
+    {
+      "id": "Ancient Egypt",
+      "title": "Ancient Egypt",
+      "url": "https://en.wikipedia.org/wiki/Ancient_Egypt",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03831074706797315,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Ancient Greece",
+      "title": "Ancient Greece",
+      "url": "https://en.wikipedia.org/wiki/Ancient_Greece",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.04773830320796729,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Ancient Rome",
+      "title": "Ancient Rome",
+      "url": "https://en.wikipedia.org/wiki/Ancient_Rome",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03831074706797315,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Aramaic",
+      "title": "Aramaic",
+      "url": "https://en.wikipedia.org/wiki/Aramaic",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.05183601257310706,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "ASEAN",
+      "title": "ASEAN",
+      "url": "https://en.wikipedia.org/wiki/ASEAN",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03831074706797315,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Ashoka",
+      "title": "Ashoka",
+      "url": "https://en.wikipedia.org/wiki/Ashoka",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 3,
+      "pagerank": 0.04773830320796729,
+      "betweenness": 0.004329004329004329,
+      "communityId": 1
+    },
+    {
+      "id": "Asia",
+      "title": "Asia",
+      "url": "https://en.wikipedia.org/wiki/Asia",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 9,
+      "pagerank": 0.03831074706797315,
+      "betweenness": 0,
+      "communityId": 2
+    },
+    {
+      "id": "Augustus",
+      "title": "Augustus",
+      "url": "https://en.wikipedia.org/wiki/Augustus",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03831074706797315,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Azerbaijan",
+      "title": "Azerbaijan",
+      "url": "https://en.wikipedia.org/wiki/Azerbaijan",
+      "depth": 1,
+      "inDegree": 3,
+      "outDegree": 0,
+      "pagerank": 0.05135656729885227,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Babylon",
+      "title": "Babylon",
+      "url": "https://en.wikipedia.org/wiki/Babylon",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03831074706797315,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Bangladesh",
+      "title": "Bangladesh",
+      "url": "https://en.wikipedia.org/wiki/Bangladesh",
+      "depth": 1,
+      "inDegree": 4,
+      "outDegree": 0,
+      "pagerank": 0.06488183280398618,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Beijing",
+      "title": "Beijing",
+      "url": "https://en.wikipedia.org/wiki/Beijing",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.04192901115885812,
+      "betweenness": 0,
+      "communityId": 2
+    },
+    {
+      "id": "Black Death",
+      "title": "Black Death",
+      "url": "https://en.wikipedia.org/wiki/Black_Death",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.04192901115885812,
+      "betweenness": 0,
+      "communityId": 2
+    },
+    {
+      "id": "Byzantine Empire",
+      "title": "Byzantine Empire",
+      "url": "https://en.wikipedia.org/wiki/Byzantine_Empire",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03831074706797315,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Caspian Sea",
+      "title": "Caspian Sea",
+      "url": "https://en.wikipedia.org/wiki/Caspian_Sea",
+      "depth": 1,
+      "inDegree": 3,
+      "outDegree": 0,
+      "pagerank": 0.05135656729885227,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Catholic Church",
+      "title": "Catholic Church",
+      "url": "https://en.wikipedia.org/wiki/Catholic_Church",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03831074706797315,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Silk Road",
+      "title": "Silk Road",
+      "url": "https://en.wikipedia.org/wiki/Silk_Road",
+      "depth": 0,
+      "inDegree": 0,
+      "outDegree": 22,
+      "pagerank": 0.036885610471252925,
+      "betweenness": 0,
+      "communityId": 0
+    }
+  ],
+  "edges": [
+    {
+      "source": "Afghanistan",
+      "target": "Ancient Greece"
+    },
+    {
+      "source": "Afghanistan",
+      "target": "Ashoka"
+    },
+    {
+      "source": "Afghanistan",
+      "target": "Azerbaijan"
+    },
+    {
+      "source": "Afghanistan",
+      "target": "Bangladesh"
+    },
+    {
+      "source": "Afghanistan",
+      "target": "Caspian Sea"
+    },
+    {
+      "source": "Ashoka",
+      "target": "Afghanistan"
+    },
+    {
+      "source": "Ashoka",
+      "target": "Aramaic"
+    },
+    {
+      "source": "Ashoka",
+      "target": "Bangladesh"
+    },
+    {
+      "source": "Asia",
+      "target": "Abrahamic religions"
+    },
+    {
+      "source": "Asia",
+      "target": "Afghanistan"
+    },
+    {
+      "source": "Asia",
+      "target": "Africa"
+    },
+    {
+      "source": "Asia",
+      "target": "Anatolia"
+    },
+    {
+      "source": "Asia",
+      "target": "Azerbaijan"
+    },
+    {
+      "source": "Asia",
+      "target": "Bangladesh"
+    },
+    {
+      "source": "Asia",
+      "target": "Beijing"
+    },
+    {
+      "source": "Asia",
+      "target": "Black Death"
+    },
+    {
+      "source": "Asia",
+      "target": "Caspian Sea"
+    },
+    {
+      "source": "Silk Road",
+      "target": "Abbasid Caliphate"
+    },
+    {
+      "source": "Silk Road",
+      "target": "Abrahamic religions"
+    },
+    {
+      "source": "Silk Road",
+      "target": "Afghanistan"
+    },
+    {
+      "source": "Silk Road",
+      "target": "Africa"
+    },
+    {
+      "source": "Silk Road",
+      "target": "Alexandria"
+    },
+    {
+      "source": "Silk Road",
+      "target": "Anatolia"
+    },
+    {
+      "source": "Silk Road",
+      "target": "Ancient Egypt"
+    },
+    {
+      "source": "Silk Road",
+      "target": "Ancient Greece"
+    },
+    {
+      "source": "Silk Road",
+      "target": "Ancient Rome"
+    },
+    {
+      "source": "Silk Road",
+      "target": "Aramaic"
+    },
+    {
+      "source": "Silk Road",
+      "target": "ASEAN"
+    },
+    {
+      "source": "Silk Road",
+      "target": "Ashoka"
+    },
+    {
+      "source": "Silk Road",
+      "target": "Asia"
+    },
+    {
+      "source": "Silk Road",
+      "target": "Augustus"
+    },
+    {
+      "source": "Silk Road",
+      "target": "Azerbaijan"
+    },
+    {
+      "source": "Silk Road",
+      "target": "Babylon"
+    },
+    {
+      "source": "Silk Road",
+      "target": "Bangladesh"
+    },
+    {
+      "source": "Silk Road",
+      "target": "Beijing"
+    },
+    {
+      "source": "Silk Road",
+      "target": "Black Death"
+    },
+    {
+      "source": "Silk Road",
+      "target": "Byzantine Empire"
+    },
+    {
+      "source": "Silk Road",
+      "target": "Caspian Sea"
+    },
+    {
+      "source": "Silk Road",
+      "target": "Catholic Church"
+    }
+  ],
+  "partial": false,
+  "failedTitles": []
+}

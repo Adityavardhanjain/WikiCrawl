@@ -6,9 +6,14 @@ export function ContentPage({ children }: { children: React.ReactNode }) {
       <header className="content-header">
         <Link className="content-brand" href="/" aria-label="WikiCrawl home">
           <span className="content-brand-mark" aria-hidden="true">
-            <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
-            </svg>
+            <svg className="h-5 w-5" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M8 9l8 7M24 9l-8 7M8 23l8-7M24 23l-8-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              <circle cx="7" cy="8" r="3" fill="currentColor" />
+              <circle cx="25" cy="8" r="3" fill="currentColor" />
+              <circle cx="7" cy="24" r="3" fill="currentColor" />
+              <circle cx="25" cy="24" r="3" fill="currentColor" />
+              <circle cx="16" cy="16" r="4.5" fill="#ee8266" stroke="currentColor" strokeWidth="1.5" />
+                  </svg>
           </span>
           WikiCrawl
         </Link>

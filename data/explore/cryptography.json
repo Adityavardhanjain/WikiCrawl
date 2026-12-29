@@ -1,0 +1,380 @@
+{
+  "schemaVersion": 1,
+  "seedTitle": "Cryptography",
+  "seedId": "Cryptography",
+  "nodes": [
+    {
+      "id": "ARM architecture family",
+      "title": "ARM architecture family",
+      "url": "https://en.wikipedia.org/wiki/ARM_architecture_family",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.039689287933679325,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Computer security",
+      "title": "Computer security",
+      "url": "https://en.wikipedia.org/wiki/Computer_security",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 3,
+      "pagerank": 0.051206086452362166,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Cryptography",
+      "title": "Cryptography",
+      "url": "https://en.wikipedia.org/wiki/Cryptography",
+      "depth": 0,
+      "inDegree": 2,
+      "outDegree": 22,
+      "pagerank": 0.06326953609164034,
+      "betweenness": 0.07900432900432901,
+      "communityId": 0
+    },
+    {
+      "id": "E-commerce",
+      "title": "E-commerce",
+      "url": "https://en.wikipedia.org/wiki/E-commerce",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 4,
+      "pagerank": 0.05419715483936208,
+      "betweenness": 0.0010822510822510823,
+      "communityId": 1
+    },
+    {
+      "id": "Enigma machine",
+      "title": "Enigma machine",
+      "url": "https://en.wikipedia.org/wiki/Enigma_machine",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.039689287933679325,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Espionage",
+      "title": "Espionage",
+      "url": "https://en.wikipedia.org/wiki/Espionage",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.039689287933679325,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Extortion",
+      "title": "Extortion",
+      "url": "https://en.wikipedia.org/wiki/Extortion",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.039689287933679325,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Information",
+      "title": "Information",
+      "url": "https://en.wikipedia.org/wiki/Information",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.039689287933679325,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Information theory",
+      "title": "Information theory",
+      "url": "https://en.wikipedia.org/wiki/Information_theory",
+      "depth": 1,
+      "inDegree": 3,
+      "outDegree": 0,
+      "pagerank": 0.06571395335804492,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Intel",
+      "title": "Intel",
+      "url": "https://en.wikipedia.org/wiki/Intel",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.039689287933679325,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Kama Sutra",
+      "title": "Kama Sutra",
+      "url": "https://en.wikipedia.org/wiki/Kama_Sutra",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.039689287933679325,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Kazakhstan",
+      "title": "Kazakhstan",
+      "url": "https://en.wikipedia.org/wiki/Kazakhstan",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.039689287933679325,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Linux kernel",
+      "title": "Linux kernel",
+      "url": "https://en.wikipedia.org/wiki/Linux_kernel",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.039689287933679325,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Number theory",
+      "title": "Number theory",
+      "url": "https://en.wikipedia.org/wiki/Number_theory",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.051206086452362166,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Numbers station",
+      "title": "Numbers station",
+      "url": "https://en.wikipedia.org/wiki/Numbers_station",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.039689287933679325,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Numerology",
+      "title": "Numerology",
+      "url": "https://en.wikipedia.org/wiki/Numerology",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.039689287933679325,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Pig Latin",
+      "title": "Pig Latin",
+      "url": "https://en.wikipedia.org/wiki/Pig_Latin",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.039689287933679325,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Polymath",
+      "title": "Polymath",
+      "url": "https://en.wikipedia.org/wiki/Polymath",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.039689287933679325,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Post-quantum cryptography",
+      "title": "Post-quantum cryptography",
+      "url": "https://en.wikipedia.org/wiki/Post-quantum_cryptography",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.039689287933679325,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "The New York Times",
+      "title": "The New York Times",
+      "url": "https://en.wikipedia.org/wiki/The_New_York_Times",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.039689287933679325,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Thomas Jefferson",
+      "title": "Thomas Jefferson",
+      "url": "https://en.wikipedia.org/wiki/Thomas_Jefferson",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.039689287933679325,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Vietnam",
+      "title": "Vietnam",
+      "url": "https://en.wikipedia.org/wiki/Vietnam",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.039689287933679325,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Vigenère cipher",
+      "title": "Vigenère cipher",
+      "url": "https://en.wikipedia.org/wiki/Vigen%C3%A8re_cipher",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.039689287933679325,
+      "betweenness": 0,
+      "communityId": 0
+    }
+  ],
+  "edges": [
+    {
+      "source": "Computer security",
+      "target": "Cryptography"
+    },
+    {
+      "source": "Computer security",
+      "target": "E-commerce"
+    },
+    {
+      "source": "Computer security",
+      "target": "Information theory"
+    },
+    {
+      "source": "Cryptography",
+      "target": "ARM architecture family"
+    },
+    {
+      "source": "Cryptography",
+      "target": "Computer security"
+    },
+    {
+      "source": "Cryptography",
+      "target": "E-commerce"
+    },
+    {
+      "source": "Cryptography",
+      "target": "Enigma machine"
+    },
+    {
+      "source": "Cryptography",
+      "target": "Espionage"
+    },
+    {
+      "source": "Cryptography",
+      "target": "Extortion"
+    },
+    {
+      "source": "Cryptography",
+      "target": "Information"
+    },
+    {
+      "source": "Cryptography",
+      "target": "Information theory"
+    },
+    {
+      "source": "Cryptography",
+      "target": "Intel"
+    },
+    {
+      "source": "Cryptography",
+      "target": "Kama Sutra"
+    },
+    {
+      "source": "Cryptography",
+      "target": "Kazakhstan"
+    },
+    {
+      "source": "Cryptography",
+      "target": "Linux kernel"
+    },
+    {
+      "source": "Cryptography",
+      "target": "Number theory"
+    },
+    {
+      "source": "Cryptography",
+      "target": "Numbers station"
+    },
+    {
+      "source": "Cryptography",
+      "target": "Numerology"
+    },
+    {
+      "source": "Cryptography",
+      "target": "Pig Latin"
+    },
+    {
+      "source": "Cryptography",
+      "target": "Polymath"
+    },
+    {
+      "source": "Cryptography",
+      "target": "Post-quantum cryptography"
+    },
+    {
+      "source": "Cryptography",
+      "target": "The New York Times"
+    },
+    {
+      "source": "Cryptography",
+      "target": "Thomas Jefferson"
+    },
+    {
+      "source": "Cryptography",
+      "target": "Vietnam"
+    },
+    {
+      "source": "Cryptography",
+      "target": "Vigenère cipher"
+    },
+    {
+      "source": "E-commerce",
+      "target": "Computer security"
+    },
+    {
+      "source": "E-commerce",
+      "target": "Cryptography"
+    },
+    {
+      "source": "E-commerce",
+      "target": "Information theory"
+    },
+    {
+      "source": "E-commerce",
+      "target": "Number theory"
+    }
+  ],
+  "partial": false,
+  "failedTitles": []
+}

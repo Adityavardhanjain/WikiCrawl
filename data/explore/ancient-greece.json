@@ -1,0 +1,404 @@
+{
+  "schemaVersion": 1,
+  "seedTitle": "Ancient Greece",
+  "seedId": "Ancient Greece",
+  "nodes": [
+    {
+      "id": "Achaemenid Empire",
+      "title": "Achaemenid Empire",
+      "url": "https://en.wikipedia.org/wiki/Achaemenid_Empire",
+      "depth": 1,
+      "inDegree": 3,
+      "outDegree": 0,
+      "pagerank": 0.05856393048435198,
+      "betweenness": 0,
+      "communityId": 2
+    },
+    {
+      "id": "Afghanistan",
+      "title": "Afghanistan",
+      "url": "https://en.wikipedia.org/wiki/Afghanistan",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 3,
+      "pagerank": 0.04563421574977483,
+      "betweenness": 0,
+      "communityId": 2
+    },
+    {
+      "id": "Age of Enlightenment",
+      "title": "Age of Enlightenment",
+      "url": "https://en.wikipedia.org/wiki/Age_of_Enlightenment",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.04563421574977483,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Ancient Egypt",
+      "title": "Ancient Egypt",
+      "url": "https://en.wikipedia.org/wiki/Ancient_Egypt",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 5,
+      "pagerank": 0.03900363611745372,
+      "betweenness": 0,
+      "communityId": 2
+    },
+    {
+      "id": "Ancient Greece",
+      "title": "Ancient Greece",
+      "url": "https://en.wikipedia.org/wiki/Ancient_Greece",
+      "depth": 0,
+      "inDegree": 2,
+      "outDegree": 22,
+      "pagerank": 0.056385359255973225,
+      "betweenness": 0.07792207792207792,
+      "communityId": 0
+    },
+    {
+      "id": "Augustus",
+      "title": "Augustus",
+      "url": "https://en.wikipedia.org/wiki/Augustus",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.04563421574977483,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Byzantine Empire",
+      "title": "Byzantine Empire",
+      "url": "https://en.wikipedia.org/wiki/Byzantine_Empire",
+      "depth": 1,
+      "inDegree": 3,
+      "outDegree": 0,
+      "pagerank": 0.05226479538209594,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Cleopatra",
+      "title": "Cleopatra",
+      "url": "https://en.wikipedia.org/wiki/Cleopatra",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03900363611745372,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Constantine the Great",
+      "title": "Constantine the Great",
+      "url": "https://en.wikipedia.org/wiki/Constantine_the_Great",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 5,
+      "pagerank": 0.03900363611745372,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Cyprus",
+      "title": "Cyprus",
+      "url": "https://en.wikipedia.org/wiki/Cyprus",
+      "depth": 1,
+      "inDegree": 3,
+      "outDegree": 0,
+      "pagerank": 0.05856393048435198,
+      "betweenness": 0,
+      "communityId": 2
+    },
+    {
+      "id": "Greece",
+      "title": "Greece",
+      "url": "https://en.wikipedia.org/wiki/Greece",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03900363611745372,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Greek alphabet",
+      "title": "Greek alphabet",
+      "url": "https://en.wikipedia.org/wiki/Greek_alphabet",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03900363611745372,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Gregorian calendar",
+      "title": "Gregorian calendar",
+      "url": "https://en.wikipedia.org/wiki/Gregorian_calendar",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03900363611745372,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "History",
+      "title": "History",
+      "url": "https://en.wikipedia.org/wiki/History",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03900363611745372,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Istanbul",
+      "title": "Istanbul",
+      "url": "https://en.wikipedia.org/wiki/Istanbul",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.04563421574977483,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Justinian I",
+      "title": "Justinian I",
+      "url": "https://en.wikipedia.org/wiki/Justinian_I",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.04563421574977483,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Middle Ages",
+      "title": "Middle Ages",
+      "url": "https://en.wikipedia.org/wiki/Middle_Ages",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03900363611745372,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Plato",
+      "title": "Plato",
+      "url": "https://en.wikipedia.org/wiki/Plato",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03900363611745372,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Pompeii",
+      "title": "Pompeii",
+      "url": "https://en.wikipedia.org/wiki/Pompeii",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03900363611745372,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Protestantism",
+      "title": "Protestantism",
+      "url": "https://en.wikipedia.org/wiki/Protestantism",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03900363611745372,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Renaissance",
+      "title": "Renaissance",
+      "url": "https://en.wikipedia.org/wiki/Renaissance",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03900363611745372,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Roman Empire",
+      "title": "Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Roman_Empire",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03900363611745372,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Spain",
+      "title": "Spain",
+      "url": "https://en.wikipedia.org/wiki/Spain",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03900363611745372,
+      "betweenness": 0,
+      "communityId": 0
+    }
+  ],
+  "edges": [
+    {
+      "source": "Afghanistan",
+      "target": "Achaemenid Empire"
+    },
+    {
+      "source": "Afghanistan",
+      "target": "Ancient Greece"
+    },
+    {
+      "source": "Afghanistan",
+      "target": "Cyprus"
+    },
+    {
+      "source": "Ancient Egypt",
+      "target": "Achaemenid Empire"
+    },
+    {
+      "source": "Ancient Egypt",
+      "target": "Afghanistan"
+    },
+    {
+      "source": "Ancient Egypt",
+      "target": "Ancient Greece"
+    },
+    {
+      "source": "Ancient Egypt",
+      "target": "Byzantine Empire"
+    },
+    {
+      "source": "Ancient Egypt",
+      "target": "Cyprus"
+    },
+    {
+      "source": "Ancient Greece",
+      "target": "Achaemenid Empire"
+    },
+    {
+      "source": "Ancient Greece",
+      "target": "Afghanistan"
+    },
+    {
+      "source": "Ancient Greece",
+      "target": "Age of Enlightenment"
+    },
+    {
+      "source": "Ancient Greece",
+      "target": "Ancient Egypt"
+    },
+    {
+      "source": "Ancient Greece",
+      "target": "Augustus"
+    },
+    {
+      "source": "Ancient Greece",
+      "target": "Byzantine Empire"
+    },
+    {
+      "source": "Ancient Greece",
+      "target": "Cleopatra"
+    },
+    {
+      "source": "Ancient Greece",
+      "target": "Constantine the Great"
+    },
+    {
+      "source": "Ancient Greece",
+      "target": "Cyprus"
+    },
+    {
+      "source": "Ancient Greece",
+      "target": "Greece"
+    },
+    {
+      "source": "Ancient Greece",
+      "target": "Greek alphabet"
+    },
+    {
+      "source": "Ancient Greece",
+      "target": "Gregorian calendar"
+    },
+    {
+      "source": "Ancient Greece",
+      "target": "History"
+    },
+    {
+      "source": "Ancient Greece",
+      "target": "Istanbul"
+    },
+    {
+      "source": "Ancient Greece",
+      "target": "Justinian I"
+    },
+    {
+      "source": "Ancient Greece",
+      "target": "Middle Ages"
+    },
+    {
+      "source": "Ancient Greece",
+      "target": "Plato"
+    },
+    {
+      "source": "Ancient Greece",
+      "target": "Pompeii"
+    },
+    {
+      "source": "Ancient Greece",
+      "target": "Protestantism"
+    },
+    {
+      "source": "Ancient Greece",
+      "target": "Renaissance"
+    },
+    {
+      "source": "Ancient Greece",
+      "target": "Roman Empire"
+    },
+    {
+      "source": "Ancient Greece",
+      "target": "Spain"
+    },
+    {
+      "source": "Constantine the Great",
+      "target": "Age of Enlightenment"
+    },
+    {
+      "source": "Constantine the Great",
+      "target": "Augustus"
+    },
+    {
+      "source": "Constantine the Great",
+      "target": "Byzantine Empire"
+    },
+    {
+      "source": "Constantine the Great",
+      "target": "Istanbul"
+    },
+    {
+      "source": "Constantine the Great",
+      "target": "Justinian I"
+    }
+  ],
+  "partial": false,
+  "failedTitles": []
+}

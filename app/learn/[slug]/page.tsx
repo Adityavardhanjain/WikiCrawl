@@ -60,10 +60,14 @@ export default async function LearnArticlePage({ params }: LearnRouteProps) {
   const canonicalUrl = `${SITE_ORIGIN}/learn/${article.slug}`;
   const structuredData = {
     '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: article.title,
+    '@type': 'Article',
+    headline: article.title,
     description: article.description,
     url: canonicalUrl,
+    mainEntityOfPage: canonicalUrl,
+    inLanguage: 'en',
+    author: { '@type': 'Person', name: 'Adityavardhan Jain' },
+    publisher: { '@type': 'Organization', name: 'WikiCrawl', url: SITE_ORIGIN },
     isPartOf: { '@type': 'WebSite', name: 'WikiCrawl', url: SITE_ORIGIN },
   };
   const breadcrumbData = {

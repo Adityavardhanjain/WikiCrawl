@@ -1,0 +1,383 @@
+{
+  "schemaVersion": 1,
+  "seedTitle": "Cold War",
+  "seedId": "Cold War",
+  "nodes": [
+    {
+      "id": "American Civil War",
+      "title": "American Civil War",
+      "url": "https://en.wikipedia.org/wiki/American_Civil_War",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03897986936408579,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Baháʼí Faith",
+      "title": "Baháʼí Faith",
+      "url": "https://en.wikipedia.org/wiki/Bah%C3%A1%CA%BC%C3%AD_Faith",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 1,
+      "pagerank": 0.03897986936408579,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Belgium",
+      "title": "Belgium",
+      "url": "https://en.wikipedia.org/wiki/Belgium",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03897986936408579,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Bobby Fischer",
+      "title": "Bobby Fischer",
+      "url": "https://en.wikipedia.org/wiki/Bobby_Fischer",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03897986936408579,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "China",
+      "title": "China",
+      "url": "https://en.wikipedia.org/wiki/China",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 3,
+      "pagerank": 0.03897986936408579,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Christianity",
+      "title": "Christianity",
+      "url": "https://en.wikipedia.org/wiki/Christianity",
+      "depth": 1,
+      "inDegree": 3,
+      "outDegree": 0,
+      "pagerank": 0.0831571696754902,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Cold War",
+      "title": "Cold War",
+      "url": "https://en.wikipedia.org/wiki/Cold_War",
+      "depth": 0,
+      "inDegree": 1,
+      "outDegree": 23,
+      "pagerank": 0.048241379236771485,
+      "betweenness": 0.03952569169960474,
+      "communityId": 0
+    },
+    {
+      "id": "Croatia",
+      "title": "Croatia",
+      "url": "https://en.wikipedia.org/wiki/Croatia",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03897986936408579,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Cuba",
+      "title": "Cuba",
+      "url": "https://en.wikipedia.org/wiki/Cuba",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.050024194441936884,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Fidel Castro",
+      "title": "Fidel Castro",
+      "url": "https://en.wikipedia.org/wiki/Fidel_Castro",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03897986936408579,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "George H. W. Bush",
+      "title": "George H. W. Bush",
+      "url": "https://en.wikipedia.org/wiki/George_H._W._Bush",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03897986936408579,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "George Orwell",
+      "title": "George Orwell",
+      "url": "https://en.wikipedia.org/wiki/George_Orwell",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03897986936408579,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Japan",
+      "title": "Japan",
+      "url": "https://en.wikipedia.org/wiki/Japan",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03897986936408579,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Lithuania",
+      "title": "Lithuania",
+      "url": "https://en.wikipedia.org/wiki/Lithuania",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03897986936408579,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Mohammed bin Salman",
+      "title": "Mohammed bin Salman",
+      "url": "https://en.wikipedia.org/wiki/Mohammed_bin_Salman",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03897986936408579,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "New Zealand",
+      "title": "New Zealand",
+      "url": "https://en.wikipedia.org/wiki/New_Zealand",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03897986936408579,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Roman Empire",
+      "title": "Roman Empire",
+      "url": "https://en.wikipedia.org/wiki/Roman_Empire",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03897986936408579,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Ronald Reagan",
+      "title": "Ronald Reagan",
+      "url": "https://en.wikipedia.org/wiki/Ronald_Reagan",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03897986936408579,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Saudi Arabia",
+      "title": "Saudi Arabia",
+      "url": "https://en.wikipedia.org/wiki/Saudi_Arabia",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03897986936408579,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "South Korea",
+      "title": "South Korea",
+      "url": "https://en.wikipedia.org/wiki/South_Korea",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03897986936408579,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Thailand",
+      "title": "Thailand",
+      "url": "https://en.wikipedia.org/wiki/Thailand",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03897986936408579,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "United States House of Representatives",
+      "title": "United States House of Representatives",
+      "url": "https://en.wikipedia.org/wiki/United_States_House_of_Representatives",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03897986936408579,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Washington, D.C.",
+      "title": "Washington, D.C.",
+      "url": "https://en.wikipedia.org/wiki/Washington%2C_D.C.",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03897986936408579,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Winston Churchill",
+      "title": "Winston Churchill",
+      "url": "https://en.wikipedia.org/wiki/Winston_Churchill",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.03897986936408579,
+      "betweenness": 0,
+      "communityId": 0
+    }
+  ],
+  "edges": [
+    {
+      "source": "Baháʼí Faith",
+      "target": "Christianity"
+    },
+    {
+      "source": "China",
+      "target": "Christianity"
+    },
+    {
+      "source": "China",
+      "target": "Cold War"
+    },
+    {
+      "source": "China",
+      "target": "Cuba"
+    },
+    {
+      "source": "Cold War",
+      "target": "American Civil War"
+    },
+    {
+      "source": "Cold War",
+      "target": "Baháʼí Faith"
+    },
+    {
+      "source": "Cold War",
+      "target": "Belgium"
+    },
+    {
+      "source": "Cold War",
+      "target": "Bobby Fischer"
+    },
+    {
+      "source": "Cold War",
+      "target": "China"
+    },
+    {
+      "source": "Cold War",
+      "target": "Christianity"
+    },
+    {
+      "source": "Cold War",
+      "target": "Croatia"
+    },
+    {
+      "source": "Cold War",
+      "target": "Cuba"
+    },
+    {
+      "source": "Cold War",
+      "target": "Fidel Castro"
+    },
+    {
+      "source": "Cold War",
+      "target": "George H. W. Bush"
+    },
+    {
+      "source": "Cold War",
+      "target": "George Orwell"
+    },
+    {
+      "source": "Cold War",
+      "target": "Japan"
+    },
+    {
+      "source": "Cold War",
+      "target": "Lithuania"
+    },
+    {
+      "source": "Cold War",
+      "target": "Mohammed bin Salman"
+    },
+    {
+      "source": "Cold War",
+      "target": "New Zealand"
+    },
+    {
+      "source": "Cold War",
+      "target": "Roman Empire"
+    },
+    {
+      "source": "Cold War",
+      "target": "Ronald Reagan"
+    },
+    {
+      "source": "Cold War",
+      "target": "Saudi Arabia"
+    },
+    {
+      "source": "Cold War",
+      "target": "South Korea"
+    },
+    {
+      "source": "Cold War",
+      "target": "Thailand"
+    },
+    {
+      "source": "Cold War",
+      "target": "United States House of Representatives"
+    },
+    {
+      "source": "Cold War",
+      "target": "Washington, D.C."
+    },
+    {
+      "source": "Cold War",
+      "target": "Winston Churchill"
+    }
+  ],
+  "partial": false,
+  "failedTitles": []
+}

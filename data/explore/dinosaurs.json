@@ -1,0 +1,364 @@
+{
+  "schemaVersion": 1,
+  "seedTitle": "Dinosaur",
+  "seedId": "Dinosaur",
+  "nodes": [
+    {
+      "id": "Africa",
+      "title": "Africa",
+      "url": "https://en.wikipedia.org/wiki/Africa",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04199422108438828,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Amsterdam",
+      "title": "Amsterdam",
+      "url": "https://en.wikipedia.org/wiki/Amsterdam",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 3,
+      "pagerank": 0.04199422108438828,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Animal",
+      "title": "Animal",
+      "url": "https://en.wikipedia.org/wiki/Animal",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04199422108438828,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Baltimore",
+      "title": "Baltimore",
+      "url": "https://en.wikipedia.org/wiki/Baltimore",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04199422108438828,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Beijing",
+      "title": "Beijing",
+      "url": "https://en.wikipedia.org/wiki/Beijing",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.05389257095348836,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Belgium",
+      "title": "Belgium",
+      "url": "https://en.wikipedia.org/wiki/Belgium",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.05389257095348836,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Berlin",
+      "title": "Berlin",
+      "url": "https://en.wikipedia.org/wiki/Berlin",
+      "depth": 1,
+      "inDegree": 2,
+      "outDegree": 0,
+      "pagerank": 0.05389257095348836,
+      "betweenness": 0,
+      "communityId": 1
+    },
+    {
+      "id": "Bible",
+      "title": "Bible",
+      "url": "https://en.wikipedia.org/wiki/Bible",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04199422108438828,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Blue whale",
+      "title": "Blue whale",
+      "url": "https://en.wikipedia.org/wiki/Blue_whale",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04199422108438828,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Dinosaur",
+      "title": "Dinosaur",
+      "url": "https://en.wikipedia.org/wiki/Dinosaur",
+      "depth": 0,
+      "inDegree": 0,
+      "outDegree": 22,
+      "pagerank": 0.04043208653615707,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Film",
+      "title": "Film",
+      "url": "https://en.wikipedia.org/wiki/Film",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04199422108438828,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "India",
+      "title": "India",
+      "url": "https://en.wikipedia.org/wiki/India",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04199422108438828,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Isaac Newton",
+      "title": "Isaac Newton",
+      "url": "https://en.wikipedia.org/wiki/Isaac_Newton",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04199422108438828,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Jules Verne",
+      "title": "Jules Verne",
+      "url": "https://en.wikipedia.org/wiki/Jules_Verne",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04199422108438828,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Jurassic Park",
+      "title": "Jurassic Park",
+      "url": "https://en.wikipedia.org/wiki/Jurassic_Park",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04199422108438828,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Jurassic Park (franchise)",
+      "title": "Jurassic Park (franchise)",
+      "url": "https://en.wikipedia.org/wiki/Jurassic_Park_(franchise)",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04199422108438828,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Photosynthesis",
+      "title": "Photosynthesis",
+      "url": "https://en.wikipedia.org/wiki/Photosynthesis",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04199422108438828,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Pittsburgh",
+      "title": "Pittsburgh",
+      "url": "https://en.wikipedia.org/wiki/Pittsburgh",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04199422108438828,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Scotland",
+      "title": "Scotland",
+      "url": "https://en.wikipedia.org/wiki/Scotland",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04199422108438828,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "The New York Times",
+      "title": "The New York Times",
+      "url": "https://en.wikipedia.org/wiki/The_New_York_Times",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04199422108438828,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Victorian era",
+      "title": "Victorian era",
+      "url": "https://en.wikipedia.org/wiki/Victorian_era",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04199422108438828,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Warsaw",
+      "title": "Warsaw",
+      "url": "https://en.wikipedia.org/wiki/Warsaw",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04199422108438828,
+      "betweenness": 0,
+      "communityId": 0
+    },
+    {
+      "id": "Washington, D.C.",
+      "title": "Washington, D.C.",
+      "url": "https://en.wikipedia.org/wiki/Washington%2C_D.C.",
+      "depth": 1,
+      "inDegree": 1,
+      "outDegree": 0,
+      "pagerank": 0.04199422108438828,
+      "betweenness": 0,
+      "communityId": 0
+    }
+  ],
+  "edges": [
+    {
+      "source": "Amsterdam",
+      "target": "Beijing"
+    },
+    {
+      "source": "Amsterdam",
+      "target": "Belgium"
+    },
+    {
+      "source": "Amsterdam",
+      "target": "Berlin"
+    },
+    {
+      "source": "Dinosaur",
+      "target": "Africa"
+    },
+    {
+      "source": "Dinosaur",
+      "target": "Amsterdam"
+    },
+    {
+      "source": "Dinosaur",
+      "target": "Animal"
+    },
+    {
+      "source": "Dinosaur",
+      "target": "Baltimore"
+    },
+    {
+      "source": "Dinosaur",
+      "target": "Beijing"
+    },
+    {
+      "source": "Dinosaur",
+      "target": "Belgium"
+    },
+    {
+      "source": "Dinosaur",
+      "target": "Berlin"
+    },
+    {
+      "source": "Dinosaur",
+      "target": "Bible"
+    },
+    {
+      "source": "Dinosaur",
+      "target": "Blue whale"
+    },
+    {
+      "source": "Dinosaur",
+      "target": "Film"
+    },
+    {
+      "source": "Dinosaur",
+      "target": "India"
+    },
+    {
+      "source": "Dinosaur",
+      "target": "Isaac Newton"
+    },
+    {
+      "source": "Dinosaur",
+      "target": "Jules Verne"
+    },
+    {
+      "source": "Dinosaur",
+      "target": "Jurassic Park"
+    },
+    {
+      "source": "Dinosaur",
+      "target": "Jurassic Park (franchise)"
+    },
+    {
+      "source": "Dinosaur",
+      "target": "Photosynthesis"
+    },
+    {
+      "source": "Dinosaur",
+      "target": "Pittsburgh"
+    },
+    {
+      "source": "Dinosaur",
+      "target": "Scotland"
+    },
+    {
+      "source": "Dinosaur",
+      "target": "The New York Times"
+    },
+    {
+      "source": "Dinosaur",
+      "target": "Victorian era"
+    },
+    {
+      "source": "Dinosaur",
+      "target": "Warsaw"
+    },
+    {
+      "source": "Dinosaur",
+      "target": "Washington, D.C."
+    }
+  ],
+  "partial": false,
+  "failedTitles": []
+}

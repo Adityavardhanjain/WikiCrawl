@@ -26,13 +26,31 @@ export const metadata: Metadata = {
 
 const categories = [...new Set(exploreTopics.map((topic) => topic.category))];
 
+const listData = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Explore Wikipedia Topics',
+  url: `${SITE_ORIGIN}/explore`,
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: exploreTopics.length,
+    itemListElement: exploreTopics.map((topic, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: topic.title,
+      url: `${SITE_ORIGIN}/explore/${topic.slug}`,
+    })),
+  },
+};
+
 export default function ExploreIndexPage() {
   return (
     <ContentPage>
       <main className="content-main">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(listData).replace(/</g, '\\u003c') }} />
         <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">Explore</span></nav>
         <header className="content-intro">
-          <p className="content-kicker">CURATED FIELD NOTES / 20 STARTING POINTS</p>
+          <p className="content-kicker">{`CURATED FIELD NOTES / ${exploreTopics.length} STARTING POINTS`}</p>
           <h1>Explore Wikipedia</h1>
           <p>Start with a subject, then follow the article links around it. Each topic opens in WikiCrawl’s live graph explorer, where you can choose the crawl depth and page limit.</p>
         </header>

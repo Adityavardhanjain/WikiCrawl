@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ContentPage } from '@/app/components/ContentPage';
 import { ExploreGraph } from '@/app/components/ExploreGraph';
+import { computeTopicInsights } from '@/lib/topicInsights';
 import { loadExploreGraph } from '@/lib/exploreData';
 import { exploreTopics, getExploreTopic } from '@/lib/exploreTopics';
 import { SITE_ORIGIN } from '@/lib/site';
@@ -53,7 +54,9 @@ export default async function ExploreTopicPage({ params }: TopicRouteProps) {
     description: topic.description,
     url: canonicalUrl,
     isPartOf: { '@type': 'WebSite', name: 'WikiCrawl', url: SITE_ORIGIN },
+    about: { '@type': 'Thing', name: topic.wikipediaTitle, sameAs: titleToUrl(topic.wikipediaTitle) },
   };
+  const insights = graph ? computeTopicInsights(graph) : null;
   const breadcrumbData = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -82,6 +85,26 @@ export default async function ExploreTopicPage({ params }: TopicRouteProps) {
           </div>
           <ExploreGraph data={graph} topicTitle={topic.title} />
         </section>
+
+        {insights && insights.hubs.length > 0 && (
+          <section className="content-section" aria-labelledby="insights-heading">
+            <p className="content-kicker">WHAT THE MAP SHOWS</p>
+            <h2 id="insights-heading">{topic.title} at a glance</h2>
+            <p>
+              In this saved crawl, {topic.wikipediaTitle} links out to {insights.pageCount - 1} related pages, with {insights.linkCount} links between all {insights.pageCount} pages.
+              {insights.bridge ? ` ${insights.bridge} sits on the most routes between the other pages, which makes it the strongest bridge between sub-topics.` : ''}
+            </p>
+            <ul className="insight-list">
+              {insights.hubs.slice(0, 3).map((hub) => (
+                <li key={hub.title}><strong>{hub.title}</strong> is linked from {hub.inDegree} other pages in the map.</li>
+              ))}
+              {insights.clusters.map((cluster) => (
+                <li key={cluster.label}>A cluster of {cluster.size} pages groups around <strong>{cluster.members.slice(0, 2).join(' and ')}</strong>{cluster.members.length > 2 ? `, alongside ${cluster.members.slice(2).join(' and ')}` : ''}.</li>
+              ))}
+            </ul>
+            <p className="concepts-note">These facts describe this bounded sample only, not all of Wikipedia.</p>
+          </section>
+        )}
 
         <div className="content-columns">
           <section className="content-section" aria-labelledby="about-heading">
